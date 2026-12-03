@@ -401,7 +401,7 @@ figure{margin:0}
 /* ============================================================
    QUOTE
    ============================================================ */
-.quote-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,3.4vw,54px);align-items:start}
+.quote-wrap{display:grid;grid-template-columns:.96fr 1.04fr;gap:clamp(24px,3.4vw,54px);align-items:start}
 .quote-side{background:linear-gradient(165deg,#162d4c,#0e2338);color:#fff;padding:clamp(30px,4vw,52px);border-radius:4px;position:relative;overflow:hidden}
 .quote-side::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(211,178,131,.25)}
 .quote-side h2{font-family:var(--serif);color:#fff;font-size:clamp(24px,2.9vw,34px);line-height:1.42;letter-spacing:-.02em}
@@ -768,4 +768,16 @@ figure{margin:0}
 @media (max-width:1020px){
   .prod-layout{grid-template-columns:1fr}
   .cat-side{display:none}
+}
+
+/* ---------- QUOTE 제목: 폰에서도 두 줄로 ---------- */
+@media (max-width:560px){
+  .quote-side{padding:26px 22px}
+  .quote-side h2{font-size:23px}
+}
+@media (max-width:374px){
+  .quote-side h2{font-size:22px}
+}
+@media (max-width:339px){
+  .quote-side h2{font-size:20px}
 }
