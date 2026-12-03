@@ -454,7 +454,12 @@ figure{margin:0}
 .visit-info .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .map-box{background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
 .map-box svg{width:100%;height:auto;display:block}
-.map-pin-note{font-size:11.5px;color:var(--muted);padding:14px 18px;border-top:1px solid var(--line-2);margin:0}
+.map-pin-note{font-size:11.5px;color:var(--muted);padding:14px 18px;border-top:1px solid var(--line-2);margin:0;line-height:1.7}
+.map-pin-note strong{color:var(--ink);font-weight:600}
+.map-frame{position:relative;flex:1 1 auto;min-height:clamp(260px,34vw,380px);background:#eef2f6}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:saturate(.95)}
+.map-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line-2);background:#fff}
+.map-nav .btn{flex:1 1 30%;justify-content:center;min-width:110px;white-space:nowrap}
 
 /* ============================================================
    FOOTER
