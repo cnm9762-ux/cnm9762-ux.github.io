@@ -591,11 +591,12 @@ figure{margin:0}
 .qf-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .qf-search input::placeholder{color:#9aa0a6;font-weight:400}
 .qf-search .qf-go{
-  flex:none;width:41px;height:41px;border-radius:3px;background:var(--navy);color:#fff;
-  display:grid;place-items:center;transition:background .3s;
+  flex:none;display:inline-flex;align-items:center;gap:5px;height:41px;padding:0 13px;border-radius:3px;
+  background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+  transition:background .3s;
 }
 .qf-search .qf-go:active{background:var(--navy-3)}
-.qf-search .qf-go svg{width:17px;height:17px}
+.qf-search .qf-go svg{width:15px;height:15px}
 .qf-chips{
   display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0;
   padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;

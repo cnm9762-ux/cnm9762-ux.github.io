@@ -424,31 +424,24 @@
     });
   }
 
-  /* hero search: filter live, then carry the shopper down to the results */
+  /* hero search: filter live as you type, but never move the page or drop the
+     keyboard while typing — a Korean jamo like ㅅ has to be able to grow into
+     수도. The page only jumps to the results on an explicit submit
+     (Enter / the phone keyboard's search key / the 검색 button). */
   if (qHero) {
     var heroTimer = null;
-    var heroScrolled = false;
     qHero.addEventListener('input', function () {
       if (qfForm) qfForm.classList.toggle('filled', !!qHero.value);
       clearTimeout(heroTimer);
       var v = qHero.value;
-      if (!v.trim()) heroScrolled = false;
-      heroTimer = setTimeout(function () {
-        applyQuery(v, qHero);
-        if (v.trim() && !heroScrolled) {
-          heroScrolled = true;
-          goToProducts();
-          if (document.activeElement === qHero) qHero.blur();
-        }
-      }, 250);
+      heroTimer = setTimeout(function () { applyQuery(v, qHero); }, 250);
     });
     if (qfForm) qfForm.addEventListener('submit', function (e) {
       e.preventDefault();
       clearTimeout(heroTimer);
       applyQuery(qHero.value, qHero);
-      heroScrolled = true;
-      goToProducts();
       if (document.activeElement === qHero) qHero.blur();
+      requestAnimationFrame(function () { requestAnimationFrame(goToProducts); });
     });
   }
 
