@@ -597,8 +597,8 @@ figure{margin:0}
 .qf-search .qf-go:active{background:var(--navy-3)}
 .qf-search .qf-go svg{width:17px;height:17px}
 .qf-chips{
-  display:flex;gap:7px;overflow-x:auto;margin:12px 0 0;
-  padding:1px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0;
+  padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 .qf-chips::-webkit-scrollbar{display:none}
 .qf-chip{
