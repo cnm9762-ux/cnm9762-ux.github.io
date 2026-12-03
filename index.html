@@ -100,6 +100,35 @@
       <p class="eyebrow">Bloom · New Collection</p>
       <h1><span class="num">1,489</span>가지 디테일이<br>주방의 완성도를<br>만듭니다.</h1>
       <span class="latin">The kitchen hardware collection</span>
+
+      <!-- 모바일 첫 화면 빠른 찾기 (PC에서는 숨김) -->
+      <div class="quickfind" id="quickFind">
+        <form class="qf-search" id="qfForm" role="search" aria-label="제품 검색">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <label class="only-sr" for="qHero">제품명·품목 검색</label>
+          <input id="qHero" type="search" placeholder="제품명·품목 검색 (예: 수전, 싱크볼)" autocomplete="off" enterkeyhint="search">
+          <button class="qf-go" type="submit" aria-label="검색 실행">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="qf-chips" role="group" aria-label="주요 카테고리 바로가기">
+          <button class="qf-chip" type="button" data-jump="ceramic">세라믹 상판 <b>18</b></button>
+          <button class="qf-chip" type="button" data-jump="hamann|싱크볼&amp;수입싱크볼">싱크볼</button>
+          <button class="qf-chip" type="button" data-jump="hamann|싱크 수전">수전</button>
+          <button class="qf-chip" type="button" data-jump="hamann|렌지후드">후드</button>
+          <button class="qf-chip" type="button" data-jump="hamann|가스쿡탑&amp;전기쿡탑">쿡탑</button>
+          <button class="qf-chip" type="button" data-jump="hamann|경첩">경첩·레일</button>
+          <button class="qf-chip" type="button" data-jump="hamann|가구 손잡이">손잡이</button>
+          <button class="qf-chip" type="button" data-jump="hamann|주방 악세사리">수납·악세사리</button>
+        </div>
+        <button class="qf-all" type="button" id="qfAll">
+          <span>전체 카테고리 보기</span>
+          <span class="rgt"><b id="qfAllN">35</b>개
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+      </div>
+
       <p class="lead">주방가구 하드웨어 1,489종을 블룸의 제품소개에 모두 담았습니다. 싱크 수전과 볼, 쿡탑·후드, 수납 악세사리부터 경첩·레일, 손잡이, 콘센트까지 — 상판을 고르는 일부터 마지막 마감재를 정하는 일까지 한자리에서 끝냅니다.</p>
       <div class="hero-btns">
         <a class="btn btn-gold" href="#collection" data-jump="hamann">
@@ -218,6 +247,10 @@
           <input id="q" type="search" placeholder="제품명 · 모델코드 · 카테고리 검색" autocomplete="off">
           <button type="button" id="qClear" aria-label="검색어 지우기">×</button>
         </div>
+        <button class="cat-open" id="catOpen" type="button" aria-haspopup="dialog" aria-controls="catSheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          카테고리 <span class="dot" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
 
@@ -446,6 +479,20 @@
   <div class="mbar-in">
     <a class="btn btn-navy" href="tel:01097623000">전화 상담</a>
     <a class="btn btn-line" href="#quote">견적 문의</a>
+  </div>
+</div>
+
+<!-- ================= MOBILE CATEGORY SHEET ================= -->
+<div class="sheet" id="catSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-panel">
+    <div class="sheet-top">
+      <strong id="sheetTitle">카테고리</strong>
+      <span id="sheetCount"></span>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetList"></div>
   </div>
 </div>
 
