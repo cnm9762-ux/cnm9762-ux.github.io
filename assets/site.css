@@ -712,8 +712,11 @@ figure{margin:0}
   .sheet-body .cs-group{position:sticky;top:0;z-index:2;padding:11px 18px;cursor:default}
   .sheet-body .srow[aria-current="true"]{background:var(--navy);color:#fff}
 }
-@media (max-width:359px){
+@media (max-width:374px){
   .assure h3{font-size:22px}
+}
+@media (max-width:339px){
+  .assure h3{font-size:20px}
 }
 @media (max-width:560px){
   :root{--hd-h:64px}
