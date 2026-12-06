@@ -538,8 +538,8 @@
     if (!sheetList) return;
     var list = sheetList;
     list.innerHTML = '';
-    function row(label, count, current, onPick) {
-      var b = el('button', 'srow');
+    function row(label, count, current, onPick, cls) {
+      var b = el('button', 'srow' + (cls ? ' ' + cls : ''));
       b.type = 'button';
       b.appendChild(el('span', null, label));
       if (count != null) b.appendChild(el('b', null, typeof count === 'number' ? count.toLocaleString('ko-KR') : count));
@@ -551,7 +551,7 @@
       });
       list.appendChild(b);
     }
-    row('신제품', countFor('new'), state.tab === 'new', function () { setTab('new'); });
+    row('신제품', countFor('new'), state.tab === 'new', function () { setTab('new'); }, 'snew');
     row('세라믹 상판', countFor('ceramic'), state.tab === 'ceramic', function () { setTab('ceramic'); });
     var g = el('div', 'cs-group');
     g.appendChild(el('span', null, '주방가구 하드웨어'));
