@@ -943,10 +943,10 @@ body.is-standalone .ftr-pwa{display:none}
   position:fixed;left:50%;top:calc(var(--hd-h) + 14px);z-index:560;
   display:flex;align-items:center;gap:9px;max-width:calc(100% - 28px);
   padding:11px 20px 11px 14px;border-radius:999px;
-  background:linear-gradient(140deg,#0f2338 0%,#162d4c 68%,#1e3d63 100%);
-  border:1px solid rgba(211,178,131,.46);color:#fff;
-  font-size:12.8px;font-weight:600;letter-spacing:-.02em;line-height:1.45;
-  box-shadow:0 18px 40px rgba(11,26,43,.32);
+  background:var(--paper);
+  border:1px solid rgba(178,140,88,.55);color:var(--navy);
+  font-size:12.8px;font-weight:700;letter-spacing:-.02em;line-height:1.45;
+  box-shadow:0 18px 40px rgba(11,26,43,.3);
   opacity:0;visibility:hidden;transform:translate(-50%,-10px);
   transition:opacity .3s var(--ease),transform .35s var(--ease-out),visibility .3s;
 }
