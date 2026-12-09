@@ -32,7 +32,7 @@
     hideTimer = window.setTimeout(function () {
       toastEl.classList.remove('on');
       window.setTimeout(function () { toastEl.hidden = true; }, 320);
-    }, 4200);
+    }, 6000);
   }
 
   /* ---------- 클립보드 복사 (구형 브라우저는 execCommand 폴백) ---------- */
