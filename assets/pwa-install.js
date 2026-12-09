@@ -44,7 +44,7 @@
   }
 
   /* ---------- 기종·브라우저 판별 ---------- */
-  var UA = window.navigator.userAgent || '';
+  var UA = window.__bloomUA || window.navigator.userAgent || '';
 
   function isIOS() {
     if (/iPad|iPhone|iPod/.test(UA)) return true;
