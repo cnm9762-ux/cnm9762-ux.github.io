@@ -70,6 +70,9 @@ window.addEventListener('beforeinstallprompt', function (e) {
       <button class="icon-btn" id="hdSearch" type="button" aria-label="제품 검색">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
+      <button class="icon-btn" id="hdShare" type="button" aria-label="홈페이지 주소를 카톡으로 전달하기" title="카톡으로 전달">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7l7.2-4.2M8.4 13.3l7.2 4.2"/></svg>
+      </button>
       <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
         <span class="burger-bars" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="burger-lbl">메뉴</span>
@@ -595,9 +598,16 @@ window.addEventListener('beforeinstallprompt', function (e) {
   </div>
 </div>
 
+<!-- ================= 공유(카톡 전달) 알림 ================= -->
+<div class="toast" id="shareToast" role="status" aria-live="polite" hidden>
+  <span class="toast-ic" aria-hidden="true">✓</span>
+  <span class="toast-txt" id="shareToastTxt"></span>
+</div>
+
 <script src="assets/products.js" charset="utf-8"></script>
 <script src="assets/site.js" charset="utf-8"></script>
 <script src="assets/pwa-install.js" charset="utf-8"></script>
+<script src="assets/share.js" charset="utf-8"></script>
 <script>
 /* PWA: 홈 화면에 추가했을 때 주소창 없는 앱으로 열리도록 서비스워커 등록 */
 if ('serviceWorker' in navigator) {
