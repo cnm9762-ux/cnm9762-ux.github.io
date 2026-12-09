@@ -468,6 +468,15 @@ figure{margin:0}
 .result-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .privacy-note{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.7}
 
+/* ---------- 견적: 1단계 바로 보내기 버튼 ---------- */
+.quote-actions{display:grid;gap:10px;margin-top:4px}
+.btn-lg{padding:17px 22px;font-size:15.5px}
+.btn-kakao{background:#fee500;color:#391b1b;font-weight:700;box-shadow:0 10px 24px rgba(254,229,0,.36)}
+.btn-kakao:hover{background:#ffe93d;transform:translateY(-2px);box-shadow:0 16px 32px rgba(254,229,0,.46)}
+.qa-ico{font-size:16px;line-height:1;flex:none}
+.quote-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quote-actions-row .btn{padding:14px 10px;font-size:13.5px;gap:7px}
+
 /* ============================================================
    VISIT
    ============================================================ */
@@ -964,4 +973,13 @@ body.is-standalone .ftr-pwa{display:none}
 @media (max-width:359px){
   .burger{padding:0 11px}
   .burger-lbl{display:none}
+}
+
+/* ---------- 견적 바로 보내기: 좁은 폰 화면 ---------- */
+@media (max-width:480px){
+  .btn-kakao.btn-lg{padding:16px 12px;font-size:14.6px;letter-spacing:-.02em}
+  .quote-actions-row .btn{padding:13px 6px;font-size:12.4px;gap:5px;white-space:normal;line-height:1.3}
+  .quote-actions-row .qa-ico{font-size:14px}
+  .quote-actions{gap:8px}
+  .quote-actions-row{gap:8px}
 }

@@ -752,7 +752,18 @@
     $('#fItem').value = item;
     closeModal(pModal);
     var target = document.getElementById('quote');
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    var jumped = false;
+    function goQuote() {
+      if (jumped) return;
+      jumped = true;
+      window.removeEventListener('popstate', goQuote);
+      window.requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+    /* 모달을 닫으며 되돌린 히스토리가 스크롤 위치를 복원하므로, 그 복원 뒤에 이동한다 */
+    window.addEventListener('popstate', goQuote);
+    window.setTimeout(goQuote, 600);
     setTimeout(function () { $('#fMemo').focus({ preventScroll: true }); }, reduce ? 0 : 640);
   });
 
@@ -763,12 +774,76 @@
   var phoneField = $('#phoneField');
   var result = $('#result');
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  /* 카톡 오픈채팅방 · 문자·메일 주소 */
+  var KAKAO_ROOM = 'https://open.kakao.com/o/sFq6pM0i';
+  var SMS_NO = '01097623000';
+  var MAIL_TO = 'cnm3000@naver.com';
+
+  /* ---------- 안내 토스트 ---------- */
+  var toastEl = $('#shareToast');
+  var toastTxt = $('#shareToastTxt');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl || !toastTxt) return;
+    toastTxt.textContent = msg;
+    toastEl.hidden = false;
+    window.requestAnimationFrame(function () {
+      window.setTimeout(function () { toastEl.classList.add('on'); }, 10);
+    });
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('on');
+      window.setTimeout(function () { toastEl.hidden = true; }, 320);
+    }, 5200);
+  }
+
+  /* ---------- 클립보드 복사 (구형·카톡 인앱은 execCommand 폴백) ---------- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done) {
+    function fallback() { done(legacyCopy(text)); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- 문자·메일 주소 만들기 ---------- */
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  }
+  function smsHref(body) {
+    /* iOS는 sms:번호&body=, 안드로이드는 sms:번호?body= */
+    return 'sms:' + SMS_NO + (isIOS() ? '&body=' : '?body=') + encodeURIComponent(body);
+  }
+  function mailHref(body, item) {
+    return 'mailto:' + MAIL_TO + '?subject=' +
+      encodeURIComponent('[블룸] 견적 문의 — ' + item) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* ---------- 입력값으로 문의 문구 만들기 (연락처 9~11자리 검증) ---------- */
+  function buildBody() {
     var phone = $('#fPhone').value.replace(/[^0-9]/g, '');
     var ok = phone.length >= 9 && phone.length <= 11;
     phoneField.classList.toggle('bad', !ok);
-    if (!ok) { $('#fPhone').focus(); return; }
+    if (!ok) { $('#fPhone').focus(); return null; }
 
     var item = $('#fItem').value.trim() || '아직 고르지 않음';
     var area = $('#fArea').value.trim() || '-';
@@ -783,26 +858,78 @@
       '위 내용으로 방문 실측 및 견적 부탁드립니다.'
     ].join('\n');
     $('#msg').value = body;
-    var enc = encodeURIComponent(body);
-    $('#smsBtn').href = 'sms:01097623000?body=' + enc;
-    $('#mailBtn').href = 'mailto:cnm3000@naver.com?subject=' +
-      encodeURIComponent('[블룸] 견적 문의 — ' + item) + '&body=' + enc;
+    $('#smsBtn').href = smsHref(body);
     result.classList.add('on');
+    return { body: body, item: item };
+  }
+
+  function revealResult() {
     result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  /* ---------- 1단계 바로 보내기 ---------- */
+  function sendQuote(ch) {
+    /* 카톡은 클릭 순간 새 창을 먼저 열어야 팝업 차단에 걸리지 않는다 */
+    var win = null;
+    if (ch === 'kakao') {
+      try { win = window.open('about:blank', '_blank'); } catch (err) { win = null; }
+    }
+
+    var q = buildBody();
+    if (!q) {
+      if (win) { try { win.close(); } catch (err) { } }
+      return;
+    }
+    revealResult();
+
+    if (ch === 'kakao') {
+      if (win) {
+        try {
+          win.location.replace(KAKAO_ROOM);
+          win.opener = null;
+        } catch (err) { win = null; }
+      }
+      copyText(q.body, function (ok) {
+        if (ok && win) showToast('문의 내용이 복사됐어요! 카톡방에 붙여넣기 후 전송해 주세요.');
+        else if (ok) showToast('문의 내용이 복사됐어요! 아래 「카톡방 열기」를 눌러 붙여넣기 해 주세요.');
+        else showToast('문구를 복사하지 못했어요. 아래 보낼 문구를 길게 눌러 복사해 주세요.');
+      });
+      return;
+    }
+
+    if (ch === 'sms') {
+      var sh = smsHref(q.body);
+      showToast('문자 앱에 문구가 채워졌어요. 그대로 전송해 주세요.');
+      window.location.href = sh;
+      return;
+    }
+
+    showToast('메일 앱에 문구가 채워졌어요. 그대로 전송해 주세요.');
+    window.location.href = mailHref(q.body, q.item);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    sendQuote('kakao');
   });
+  $('#smsSendBtn').addEventListener('click', function () { sendQuote('sms'); });
+  $('#mailSendBtn').addEventListener('click', function () { sendQuote('mail'); });
   $('#fPhone').addEventListener('input', function () { phoneField.classList.remove('bad'); });
 
   $('#copyBtn').addEventListener('click', function () {
     var btn = this, t = btn.textContent;
     var text = $('#msg').value;
-    function done() { btn.textContent = '복사되었습니다'; setTimeout(function () { btn.textContent = t; }, 1800); }
-    function fallback() {
-      var ta = $('#msg'); ta.select();
-      try { document.execCommand('copy'); done(); } catch (err) { }
+    if (!text) {
+      var q = buildBody();
+      if (!q) return;
+      text = q.body;
+      revealResult();
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else fallback();
+    copyText(text, function (ok) {
+      if (!ok) return;
+      btn.textContent = '복사되었습니다';
+      setTimeout(function () { btn.textContent = t; }, 1800);
+    });
   });
 
   var copyAddr = $('#copyAddr');
