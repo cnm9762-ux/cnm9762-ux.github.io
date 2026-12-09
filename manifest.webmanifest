@@ -1,0 +1,28 @@
+{
+  "name": "(주)블룸 · 주방·맞춤가구",
+  "short_name": "(주)블룸",
+  "description": "경남 창원 세라믹 주방 상판 제작·시공과 주방가구 하드웨어 1,490종. 무료 방문 실측 상담.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#162d4c",
+  "theme_color": "#162d4c",
+  "categories": ["shopping", "business", "lifestyle"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

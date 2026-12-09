@@ -29,7 +29,14 @@
  "vatID":"181-88-00587"
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23162d4c'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23d3b283' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23162d4c'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23d3b283' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="(주)블룸">
+<meta name="application-name" content="(주)블룸">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -556,5 +563,13 @@
 
 <script src="assets/products.js" charset="utf-8"></script>
 <script src="assets/site.js" charset="utf-8"></script>
+<script>
+/* PWA: 홈 화면에 추가했을 때 주소창 없는 앱으로 열리도록 서비스워커 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
