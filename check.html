@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>(주)블룸 시공 전 사양 체크 | Bloom built-in</title>
+<meta name="description" content="(주)블룸 시공 전 필수 사양을 한 번에 선택해 시공 전 최종 확인용으로 바로 전달해 보세요.">
+<meta name="theme-color" content="#14213D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="(주)블룸 시공 전 사양 체크">
+<meta property="og:description" content="상판·씽크볼·수전·후드·쿡탑·몰딩 등 시공 전 필수 사양을 간편하게 체크해 보내주세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213D'/%3E%3Cpath d='M8 20.5l8-7 8 7' fill='none' stroke='%23C59B5F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.5 19.5V24h11v-4.5' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#14213D;
+  --navy-2:#1e3160;
+  --navy-3:#2a4480;
+  --gold:#C59B5F;
+  --gold-2:#d9b782;
+  --gold-soft:#f6eee1;
+  --paper:#ffffff;
+  --bg:#f3f1ec;
+  --ink:#1b2233;
+  --ink-2:#465067;
+  --muted:#7a8396;
+  --line:#dfe3ea;
+  --line-2:#ebe6da;
+  --ok:#1e7a4b;
+  --radius:16px;
+  --sans:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input,textarea{font:inherit;color:inherit;font-family:inherit}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- brand header ---------- */
+.hero{
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(197,155,95,.22) 0%, rgba(197,155,95,0) 58%),
+    linear-gradient(165deg,#14213D 0%,#1a2c54 62%,#14213D 100%);
+  color:#fff;padding:calc(26px + env(safe-area-inset-top)) 20px 30px;
+  border-bottom:3px solid var(--gold);
+}
+.hero-in{max-width:640px;margin:0 auto}
+.hero-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.hero-logo svg{height:30px;width:auto;display:block;overflow:visible}
+.hero-logo .bloom-words{fill:#fff}
+.hero-logo .bloom-roof{stroke:var(--gold-2);fill:none}
+.hero-logo .tag{
+  margin-left:6px;padding:4px 10px;border:1px solid rgba(197,155,95,.65);border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gold-2);white-space:nowrap;
+}
+.hero h1{font-size:clamp(23px,6.2vw,29px);font-weight:800;letter-spacing:-.035em;line-height:1.3}
+.hero h1 .hl{color:var(--gold-2)}
+.hero .sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.82);line-height:1.55;font-weight:400}
+
+/* ---------- sticky progress ---------- */
+.prog{
+  position:sticky;top:0;z-index:60;
+  background:rgba(20,33,61,.97);
+  box-shadow:0 2px 10px rgba(20,33,61,.18);
+  padding:10px 20px 11px;
+}
+.prog-in{max-width:640px;margin:0 auto}
+.prog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+.prog-label{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.78);letter-spacing:.01em}
+.prog-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);
+  font-size:12.5px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;
+  transition:background .3s,color .3s;
+}
+.prog.complete .prog-badge{background:var(--gold);color:#14213D}
+.prog-track{height:5px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.prog-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .35s var(--ease)}
+
+/* ---------- page body ---------- */
+main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
+.card{
+  background:var(--paper);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:20px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,33,61,.04);
+}
+.card-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-bottom:4px}
+.card-title .bar{width:4px;height:17px;border-radius:2px;background:var(--gold);flex:none}
+.card-desc{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+
+/* ---------- basic info ---------- */
+.field{margin-top:12px}
+.field:first-of-type{margin-top:0}
+.field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.field label .opt{font-weight:500;color:var(--muted);font-size:12px;margin-left:3px}
+.field input{
+  width:100%;height:52px;padding:0 14px;font-size:16px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input::placeholder{color:#a3aab8}
+.field input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,33,61,.08);outline:none}
+.field input[type="date"]{min-height:52px;appearance:none;-webkit-appearance:none}
+
+/* ---------- questions ---------- */
+.q{padding:20px 0 22px;border-top:1px solid var(--line-2)}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.q-num{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+  transition:background .25s;
+}
+.q.done .q-num{background:var(--gold);color:var(--navy)}
+.q-title{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-title .req{font-size:11px;font-weight:700;color:var(--gold);border:1px solid rgba(197,155,95,.55);border-radius:999px;padding:1px 7px;letter-spacing:0}
+.q.invalid{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.chip{
+  min-height:54px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.3;
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;
+  transition:background .18s,border-color .18s,color .18s,transform .12s,box-shadow .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.chip:active{transform:scale(.975)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(20,33,61,.2)}
+.chip.on::before{content:"✓";font-weight:800;color:var(--gold-2)}
+.chip-custom{border-style:dashed;border-color:#cdb28a;color:#7a5a2a;background:#fffdf9}
+.chip-custom.on{background:var(--navy);border-style:solid;border-color:var(--navy);color:#fff}
+.chip-custom.on::before{color:var(--gold-2)}
+.chip-consult{border-color:#e3d6bd;background:var(--gold-soft);color:#7a5a2a}
+.chip-consult.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chip-consult.on::before{color:var(--navy)}
+.custom-wrap{margin-top:10px;animation:drop .22s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.custom-wrap input{
+  width:100%;height:52px;padding:0 14px;font-size:16px;
+  border:1.5px solid var(--navy);border-radius:12px;background:#fff;
+}
+.custom-wrap input::placeholder{color:#a3aab8}
+.custom-wrap input:focus{box-shadow:0 0 0 3px rgba(20,33,61,.1);outline:none}
+
+/* ---------- toggles ---------- */
+.togs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tog{position:relative}
+
+/* ---------- memo ---------- */
+.memo textarea{
+  width:100%;min-height:112px;padding:13px 14px;font-size:16px;line-height:1.6;resize:vertical;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;
+}
+.memo textarea::placeholder{color:#a3aab8}
+.memo textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,33,61,.08);outline:none}
+
+/* ---------- summary & send ---------- */
+.preview{background:#fff;border-color:#e3d8c3}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.preview-state{font-size:12px;font-weight:700;color:var(--muted)}
+.preview-state.ok{color:var(--ok)}
+pre#preview{
+  margin:0;padding:16px 15px;border-radius:12px;border:1px solid var(--line-2);background:#f8f6f1;
+  font-family:var(--sans);font-size:14px;line-height:1.72;color:#232b3e;white-space:pre-wrap;word-break:keep-all;
+  -webkit-user-select:text;user-select:text;letter-spacing:-.01em;
+}
+.send{margin-top:16px;display:grid;gap:10px}
+.btn{
+  width:100%;min-height:56px;padding:12px 16px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:16px;font-weight:800;letter-spacing:-.02em;
+  transition:transform .12s,box-shadow .2s,background .2s,opacity .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.985)}
+.btn-kakao{background:#FEE500;color:#191600;box-shadow:0 4px 14px rgba(254,229,0,.28)}
+.btn-sms{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(20,33,61,.22)}
+.btn-copy{background:#fff;color:var(--navy);border:1.5px solid #c8d0de}
+.btn-copy:active{background:#f2f5fa}
+.send-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center}
+
+.foot-links{display:grid;gap:9px;margin-top:16px}
+.link-btn{
+  width:100%;min-height:50px;padding:10px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14px;font-weight:700;color:var(--navy);letter-spacing:-.02em;
+  transition:background .2s,border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.link-btn:active{background:#f4f5f8}
+.link-btn.ghost{color:var(--ink-2);font-weight:600}
+
+/* ---------- more products banner ---------- */
+.more-banner{
+  display:block;margin-top:18px;padding:22px 20px 20px;border-radius:var(--radius);
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(197,155,95,.30) 0%, rgba(197,155,95,0) 60%),
+    linear-gradient(160deg,#14213D 0%,#1d3160 100%);
+  border:1px solid rgba(197,155,95,.55);color:#fff;text-align:center;
+  box-shadow:0 10px 26px rgba(20,33,61,.18);
+  transition:transform .15s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.more-banner:active{transform:scale(.985)}
+.more-kicker{
+  display:inline-block;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(197,155,95,.7);color:var(--gold-2);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-bottom:10px;
+}
+.more-title{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#fff}
+.more-desc{display:block;margin-top:7px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);font-weight:400}
+.more-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin-top:15px;
+  min-height:52px;padding:10px 16px;border-radius:12px;
+  background:linear-gradient(180deg,#d2ac74,#C59B5F);color:#14213D;
+  font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 6px 16px rgba(0,0,0,.2);
+}
+.copyright{text-align:center;font-size:11.5px;color:#97a0b2;margin-top:22px;line-height:1.6}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  z-index:200;max-width:min(92vw,520px);width:max-content;
+  background:rgba(20,33,61,.96);color:#fff;padding:13px 18px;border-radius:12px;
+  font-size:13.5px;font-weight:600;line-height:1.5;text-align:center;
+  box-shadow:0 10px 30px rgba(20,33,61,.32);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:520px){
+  .chips,.togs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.0 131.6 872.6 364.0" class="bloom-logo" aria-hidden="true" focusable="false"><g class="bloom-words"><path d="M0.0 200.0Q6.5 200.3 16.8 200.6Q27.1 200.8 37.3 200.8Q50.8 200.8 63.1 200.6Q75.4 200.3 80.5 200.3Q112.1 200.3 127.8 212.7Q143.5 225.1 143.5 244.6Q143.5 254.5 138.8 264.3Q134.2 274.0 123.7 281.8Q113.3 289.5 96.0 294.1V294.6Q119.8 297.2 133.3 304.8Q146.9 312.4 152.5 323.0Q158.2 333.6 158.2 345.2Q158.2 361.9 149.7 374.2Q141.2 386.4 125.3 393.2Q109.3 400.0 87.0 400.0Q80.8 400.0 68.2 399.6Q55.6 399.2 37.9 399.2Q27.1 399.2 16.8 399.3Q6.5 399.4 0.0 400.0V394.4Q9.6 393.8 14.4 392.1Q19.2 390.4 20.8 385.3Q22.3 380.2 22.3 370.1V229.9Q22.3 219.5 20.8 214.5Q19.2 209.6 14.3 207.8Q9.3 205.9 0.0 205.6ZM74.6 205.6Q62.4 205.6 58.6 210.5Q54.8 215.3 54.8 229.9V370.1Q54.8 379.9 56.5 385.0Q58.2 390.1 62.6 391.8Q66.9 393.5 75.4 393.5Q100.8 393.5 112.3 380.6Q123.7 367.8 123.7 344.1Q123.7 322.3 112.3 310.5Q100.8 298.6 74.6 298.6H47.2Q47.2 298.6 47.2 296.2Q47.2 293.8 47.2 293.8H71.5Q87.0 293.8 95.5 287.4Q104.0 281.1 107.1 270.5Q110.2 259.9 110.2 247.7Q110.2 226.8 102.0 216.2Q93.8 205.6 74.6 205.6Z"/><path d="M230.3 178.5V373.7Q230.3 385.6 235.0 389.8Q239.6 394.1 250.6 394.1V400.0Q245.8 399.7 235.7 399.3Q225.5 398.9 215.3 398.9Q205.2 398.9 194.9 399.3Q184.5 399.7 179.5 400.0V394.1Q190.5 394.1 195.1 389.8Q199.8 385.6 199.8 373.7V212.4Q199.8 199.7 195.6 193.6Q191.3 187.6 179.5 187.6V181.6Q188.5 182.5 197.0 182.5Q206.3 182.5 214.8 181.5Q223.2 180.5 230.3 178.5Z"/><path d="M338.9 250.3Q357.8 250.3 372.5 258.2Q387.2 266.1 395.9 283.1Q404.7 300.0 404.7 327.4Q404.7 354.8 395.9 371.6Q387.2 388.4 372.5 396.2Q357.8 404.0 338.9 404.0Q320.2 404.0 305.3 396.2Q290.3 388.4 281.7 371.6Q273.1 354.8 273.1 327.4Q273.1 300.0 281.7 283.1Q290.3 266.1 305.3 258.2Q320.2 250.3 338.9 250.3ZM338.9 255.9Q324.2 255.9 314.9 272.7Q305.5 289.5 305.5 327.4Q305.5 365.3 314.9 381.8Q324.2 398.3 338.9 398.3Q353.3 398.3 362.7 381.8Q372.2 365.3 372.2 327.4Q372.2 289.5 362.7 272.7Q353.3 255.9 338.9 255.9Z"/><path d="M499.4 250.3Q518.3 250.3 533.0 258.2Q547.7 266.1 556.5 283.1Q565.2 300.0 565.2 327.4Q565.2 354.8 556.5 371.6Q547.7 388.4 533.0 396.2Q518.3 404.0 499.4 404.0Q480.8 404.0 465.8 396.2Q450.8 388.4 442.2 371.6Q433.6 354.8 433.6 327.4Q433.6 300.0 442.2 283.1Q450.8 266.1 465.8 258.2Q480.8 250.3 499.4 250.3ZM499.4 255.9Q484.7 255.9 475.4 272.7Q466.1 289.5 466.1 327.4Q466.1 365.3 475.4 381.8Q484.7 398.3 499.4 398.3Q513.8 398.3 523.3 381.8Q532.7 365.3 532.7 327.4Q532.7 289.5 523.3 272.7Q513.8 255.9 499.4 255.9Z"/><path d="M685.6 250.3Q696.4 250.3 703.7 253.2Q711.1 256.2 715.6 261.3Q720.7 266.7 722.7 275.6Q724.6 284.5 724.6 298.0V373.7Q724.6 385.6 729.2 389.8Q733.7 394.1 744.4 394.1V400.0Q739.6 399.7 729.6 399.3Q719.5 398.9 709.9 398.9Q700.3 398.9 691.2 399.3Q682.0 399.7 677.2 400.0V394.1Q686.5 394.1 690.3 389.8Q694.1 385.6 694.1 373.7V290.1Q694.1 281.9 693.0 275.3Q691.9 268.6 687.8 264.5Q683.7 260.5 674.9 260.5Q665.0 260.5 657.3 266.4Q649.5 272.3 644.8 282.6Q640.2 292.9 640.2 305.6V373.7Q640.2 385.6 644.1 389.8Q648.1 394.1 657.1 394.1V400.0Q652.6 399.7 643.6 399.3Q634.5 398.9 624.9 398.9Q615.3 398.9 604.9 399.3Q594.4 399.7 589.3 400.0V394.1Q600.3 394.1 605.0 389.8Q609.7 385.6 609.7 373.7V285.0Q609.7 272.3 605.4 266.2Q601.2 260.2 589.3 260.2V254.2Q598.4 255.1 606.8 255.1Q616.4 255.1 624.8 254.1Q633.1 253.1 640.2 251.1V281.9Q647.5 265.0 659.8 257.6Q672.1 250.3 685.6 250.3ZM770.7 250.3Q781.4 250.3 788.8 253.2Q796.1 256.2 800.6 261.3Q805.7 266.7 807.7 275.6Q809.7 284.5 809.7 298.0V373.7Q809.7 385.6 814.3 389.8Q819.0 394.1 830.0 394.1V400.0Q825.2 399.7 815.0 399.3Q804.9 398.9 795.0 398.9Q785.4 398.9 776.2 399.3Q767.0 399.7 762.2 400.0V394.1Q771.5 394.1 775.3 389.8Q779.2 385.6 779.2 373.7V290.1Q779.2 281.9 778.0 275.3Q776.9 268.6 772.7 264.5Q768.4 260.5 759.4 260.5Q749.5 260.5 741.7 266.5Q734.0 272.6 729.3 282.9Q724.6 293.2 724.6 305.9L723.5 282.5Q731.1 263.8 744.0 257.1Q756.8 250.3 770.7 250.3Z"/><path d="M66.5 447.5Q66.5 474.6 47.4 474.6Q41.5 474.6 37.6 472.4Q33.7 470.3 31.3 465.6H31.2Q31.2 467.0 31.0 470.1Q30.8 473.1 30.7 473.6H22.4Q22.7 471.0 22.7 462.9V402.6H31.3V422.8Q31.3 426.0 31.1 430.2H31.3Q33.7 425.2 37.6 423.0Q41.6 420.9 47.4 420.9Q57.2 420.9 61.8 427.5Q66.5 434.1 66.5 447.5ZM57.4 447.8Q57.4 436.9 54.6 432.2Q51.7 427.5 45.2 427.5Q38.0 427.5 34.6 432.5Q31.3 437.5 31.3 448.3Q31.3 458.5 34.6 463.3Q37.8 468.2 45.1 468.2Q51.6 468.2 54.5 463.4Q57.4 458.6 57.4 447.8Z"/><path d="M88.6 421.8V454.7Q88.6 459.8 89.6 462.6Q90.6 465.4 92.8 466.7Q95.0 467.9 99.3 467.9Q105.5 467.9 109.1 463.7Q112.7 459.4 112.7 451.8V421.8H121.3V462.6Q121.3 471.6 121.6 473.6H113.5Q113.4 473.4 113.4 472.3Q113.3 471.3 113.2 469.9Q113.2 468.5 113.1 464.8H112.9Q110.0 470.1 106.1 472.3Q102.2 474.6 96.4 474.6Q87.9 474.6 83.9 470.3Q80.0 466.1 80.0 456.3V421.8Z"/><path d="M137.7 410.8V402.6H146.3V410.8ZM137.7 473.6V421.8H146.3V473.6Z"/><path d="M162.5 473.6V402.6H171.1V473.6Z"/><path d="M207.2 473.2Q203.0 474.4 198.5 474.4Q188.2 474.4 188.2 462.6V428.1H182.2V421.8H188.5L191.1 410.3H196.8V421.8H206.4V428.1H196.8V460.8Q196.8 464.5 198.0 466.0Q199.2 467.5 202.2 467.5Q204.0 467.5 207.2 466.9Z"/><path d="M215.3 451.4V443.8H239.2V451.4Z"/><path d="M253.2 410.8V402.6H261.8V410.8ZM253.2 473.6V421.8H261.8V473.6Z"/><path d="M310.9 473.6V440.8Q310.9 435.7 309.9 432.8Q308.9 430.0 306.7 428.8Q304.5 427.5 300.2 427.5Q294.0 427.5 290.4 431.8Q286.8 436.1 286.8 443.6V473.6H278.2V432.9Q278.2 423.9 277.9 421.8H286.1Q286.1 422.1 286.2 423.1Q286.2 424.2 286.3 425.6Q286.4 426.9 286.4 430.7H286.6Q289.6 425.3 293.5 423.1Q297.4 420.9 303.1 420.9Q311.7 420.9 315.6 425.1Q319.6 429.4 319.6 439.1V473.6Z"/></g><path class="bloom-roof" d="M317.9 200.0L572.7 141.6L856.6 224.8L856.6 400.0" fill="none" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="tag">BLOOM BUILT-IN</span>
+    </div>
+    <h1>(주)블룸 <span class="hl">시공 전 사양 체크</span></h1>
+    <p class="sub">선택하신 내용은 시공 전 최종 확인용으로 바로 전달됩니다</p>
+  </div>
+</header>
+
+<div class="prog" id="prog">
+  <div class="prog-in">
+    <div class="prog-top">
+      <span class="prog-label">필수 사양 선택</span>
+      <span class="prog-badge" id="progBadge">0/7 선택 완료</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<main>
+  <!-- 기본 정보 -->
+  <section class="card" aria-labelledby="basicTitle">
+    <h2 class="card-title" id="basicTitle"><span class="bar"></span>기본 정보</h2>
+    <p class="card-desc">모두 선택 입력입니다. 아시는 내용만 적어 주셔도 됩니다.</p>
+    <div class="field">
+      <label for="fSite">현장명 / 고객명 <span class="opt">(선택)</span></label>
+      <input id="fSite" type="text" placeholder="예: 창원 OO아파트 101동 1203호" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fPhone">연락처 <span class="opt">(선택)</span></label>
+      <input id="fPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel">
+    </div>
+    <div class="field">
+      <label for="fDate">희망 시공일 <span class="opt">(선택)</span></label>
+      <input id="fDate" type="date">
+    </div>
+  </section>
+
+  <!-- 필수 사양 -->
+  <section class="card" aria-labelledby="reqTitle">
+    <h2 class="card-title" id="reqTitle"><span class="bar"></span>필수 사양 <span style="font-size:12px;font-weight:700;color:var(--gold);margin-left:2px">7개 항목</span></h2>
+    <p class="card-desc">각 항목에서 하나만 선택해 주세요. 모르시는 항목은 <b>미정(상담)</b>을 선택하시면 상담 시 함께 정합니다.</p>
+    <div id="questions"></div>
+  </section>
+
+  <!-- 추가 옵션 -->
+  <section class="card" aria-labelledby="optTitle">
+    <h2 class="card-title" id="optTitle"><span class="bar"></span>추가 옵션</h2>
+    <p class="card-desc">원하시는 항목을 모두 선택해 주세요. (복수 선택 가능)</p>
+    <div class="togs" id="toggles" role="group" aria-labelledby="optTitle"></div>
+  </section>
+
+  <!-- 기타 요청사항 -->
+  <section class="card memo" aria-labelledby="memoTitle">
+    <h2 class="card-title" id="memoTitle"><span class="bar"></span>기타 요청사항</h2>
+    <p class="card-desc">그 밖에 전달하실 내용을 자유롭게 적어 주세요. (선택)</p>
+    <label class="only-sr" for="fMemo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">기타 요청사항</label>
+    <textarea id="fMemo" placeholder="예) 방문 실측 희망일, 기존 제품 재사용 여부 등 편하게 적어 주세요."></textarea>
+  </section>
+
+  <!-- 실시간 요약 & 전송 -->
+  <section class="card preview" aria-labelledby="previewTitle">
+    <div class="preview-head">
+      <h2 class="card-title" id="previewTitle" style="margin-bottom:0"><span class="bar"></span>실시간 선택 요약</h2>
+      <span class="preview-state" id="previewState">필수 7개 항목을 선택해 주세요</span>
+    </div>
+    <pre id="preview" aria-live="polite"></pre>
+
+    <div class="send">
+      <button type="button" class="btn btn-kakao" id="kakaoBtn">💬 복사 후 카톡으로 보내기</button>
+      <a class="btn btn-sms" id="smsBtn" href="sms:01097623000">📱 문자로 바로 보내기</a>
+      <button type="button" class="btn btn-copy" id="copyBtn">📋 선택 내용만 복사하기</button>
+    </div>
+    <p class="send-note">카톡 버튼은 내용을 복사한 뒤 카톡방을 열어 드립니다. 열린 대화창에 붙여넣기 후 전송해 주세요.<br>문자 버튼은 문자 앱에 내용이 채워진 채로 열립니다.</p>
+
+    <div class="foot-links">
+      <button type="button" class="link-btn ghost" id="shareBtn">🔗 링크 공유하기</button>
+    </div>
+  </section>
+
+  <!-- 더 많은 제품 배너 -->
+  <a class="more-banner" href="https://cnm9762-ux.github.io/" target="_blank" rel="noopener" aria-label="(주)블룸 공식 홈페이지에서 더 많은 제품 보기">
+    <span class="more-kicker">더 많은 것 보고 싶을 때</span>
+    <strong class="more-title">더 많은 제품이 궁금하시다면?</strong>
+    <span class="more-desc">세라믹 상판 18종 · 주방가구 하드웨어 1,491종을<br>블룸 공식 홈페이지에서 한자리에서 확인하세요.</span>
+    <span class="more-btn">(주)블룸 공식 홈페이지 바로가기 <span aria-hidden="true">→</span></span>
+  </a>
+
+  <p class="copyright">(주)블룸 Bloom built-in · 경남 창원시 의창구 동읍 동읍로19번길 14<br>T. 055-274-8989 · H. 010-9762-3000</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     데이터
+     ============================================================ */
+  var KAKAO_ROOM = 'https://open.kakao.com/o/sFq6pM0i';
+  var SMS_NO = '01097623000';
+
+  var QUESTIONS = [
+    { id: 'top',    label: '상판 종류',   options: ['인조대리석', '세라믹'],                                                      ph: '예: 그라니트, 엔지니어드 스톤 등' },
+    { id: 'thick',  label: '상판 두께',   options: ['12T', '24T', '50T'],                                                          ph: '예: 20T, 30T' },
+    { id: 'sink',   label: '씽크볼',      options: ['무포켓 850', '사각볼 860', '사각볼 깜뽀르떼 860'], customLabel: '기타(직접 입력)', ph: '예: 사각볼 780, 특수 규격' },
+    { id: 'faucet', label: '수도 (수전)', options: ['보급형', '중급형', '고급형'],                                               ph: '예: 수입 브랜드, 특정 모델명' },
+    { id: 'hood',   label: '후드',        options: ['슬림후드 600', '슬림후드 고압 600', '히든후드 600', '히든후드 900'],      customLabel: '기타(직접 입력)', ph: '예: 900 슬림후드, 매립형' },
+    { id: 'cook',   label: '쿡탑',        options: ['가스렌지', '전기렌지', '기존 제품 사용'],                                      ph: '예: 인덕션 3구, 하이라이트' },
+    { id: 'mold',   label: '몰딩',        options: ['무몰딩 50', '바깥몰딩 50'],                                                 customLabel: '기타(직접 입력)', ph: '예: 70, 아크릴 몰딩' }
+  ];
+
+  var EXTRA_OPTIONS = ['상부 조명', '건조선반', '로봇청소기장', '밥통장', '전자렌지장', '빌트인 식기세척기', '키친핏 냉장고장'];
+
+  /* 질문별 선택 상태: { kind: 'opt' | 'custom' | 'consult' | null, value: '', text: '' } */
+  var state = {};
+  var extras = {};
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var questionsEl = $('#questions');
+  var togglesEl = $('#toggles');
+  var previewEl = $('#preview');
+  var previewState = $('#previewState');
+  var progEl = $('#prog');
+  var progBadge = $('#progBadge');
+  var progFill = $('#progFill');
+  var smsBtn = $('#smsBtn');
+  var toastEl = $('#toast');
+  var toastTimer = null;
+
+  /* ============================================================
+     토스트
+     ============================================================ */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('on'); }, 3600);
+  }
+
+  /* ============================================================
+     클립보드 (구형·카톡 인앱은 execCommand 폴백)
+     ============================================================ */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    function fallback() { done(legacyCopy(text)); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  }
+  function smsHref(body) {
+    return 'sms:' + SMS_NO + (isIOS() ? '&body=' : '?body=') + encodeURIComponent(body);
+  }
+
+  /* ============================================================
+     질문 렌더링
+     ============================================================ */
+  QUESTIONS.forEach(function (q, qi) {
+    state[q.id] = { kind: null, value: '', text: '' };
+
+    var wrap = document.createElement('div');
+    wrap.className = 'q';
+    wrap.id = 'q-' + q.id;
+    wrap.dataset.q = q.id;
+
+    var head = document.createElement('div');
+    head.className = 'q-head';
+
+    var num = document.createElement('span');
+    num.className = 'q-num';
+    num.textContent = (qi + 1 < 10 ? '0' : '') + (qi + 1);
+
+    var title = document.createElement('h3');
+    title.className = 'q-title';
+    title.textContent = q.label;
+    var req = document.createElement('span');
+    req.className = 'req';
+    req.textContent = '필수';
+    title.appendChild(req);
+
+    head.appendChild(num);
+    head.appendChild(title);
+    wrap.appendChild(head);
+
+    var chips = document.createElement('div');
+    chips.className = 'chips';
+    chips.setAttribute('role', 'radiogroup');
+    chips.setAttribute('aria-label', q.label);
+
+    function makeChip(label, kind, value) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (kind === 'custom' ? ' chip-custom' : kind === 'consult' ? ' chip-consult' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.dataset.kind = kind;
+      if (value !== undefined) b.dataset.value = value;
+      b.textContent = label;
+      b.addEventListener('click', function () {
+        var st = state[q.id];
+        if (kind === 'opt') {
+          st.kind = 'opt'; st.value = value;
+        } else if (kind === 'consult') {
+          st.kind = 'consult'; st.value = '미정(상담)';
+        } else if (kind === 'custom') {
+          st.kind = 'custom'; st.value = '';
+          customWrap.hidden = false;
+          window.setTimeout(function () { customInput.focus({ preventScroll: false }); }, 40);
+        }
+        if (kind !== 'custom') customWrap.hidden = true;
+        syncQuestion(q);
+        refresh();
+      });
+      return b;
+    }
+
+    q.options.forEach(function (opt) {
+      chips.appendChild(makeChip(opt, 'opt', opt));
+    });
+    chips.appendChild(makeChip(q.customLabel || '직접 입력', 'custom'));
+    chips.appendChild(makeChip('미정(상담)', 'consult'));
+    wrap.appendChild(chips);
+
+    var customWrap = document.createElement('div');
+    customWrap.className = 'custom-wrap';
+    customWrap.hidden = true;
+    var customInput = document.createElement('input');
+    customInput.type = 'text';
+    customInput.setAttribute('aria-label', q.label + ' 직접 입력');
+    customInput.placeholder = q.ph;
+    customInput.autocomplete = 'off';
+    customInput.addEventListener('input', function () {
+      state[q.id].text = customInput.value;
+      refresh();
+      syncQuestion(q);
+    });
+    customWrap.appendChild(customInput);
+    wrap.appendChild(customWrap);
+
+    q._el = wrap;
+    q._chips = chips;
+    q._customWrap = customWrap;
+    q._customInput = customInput;
+    questionsEl.appendChild(wrap);
+  });
+
+  function syncQuestion(q) {
+    var st = state[q.id];
+    var chips = q._chips.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i];
+      var on = false;
+      if (st.kind === 'opt' && c.dataset.kind === 'opt' && c.dataset.value === st.value) on = true;
+      if (st.kind === 'custom' && c.dataset.kind === 'custom') on = true;
+      if (st.kind === 'consult' && c.dataset.kind === 'consult') on = true;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    q._el.classList.toggle('done', isAnswered(q));
+  }
+
+  /* ============================================================
+     추가 옵션 토글
+     ============================================================ */
+  EXTRA_OPTIONS.forEach(function (label) {
+    extras[label] = false;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip tog';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      extras[label] = !extras[label];
+      b.classList.toggle('on', extras[label]);
+      b.setAttribute('aria-pressed', extras[label] ? 'true' : 'false');
+      refresh();
+    });
+    togglesEl.appendChild(b);
+  });
+
+  /* ============================================================
+     값 계산 · 요약 생성
+     ============================================================ */
+  function isAnswered(q) {
+    var st = state[q.id];
+    if (!st || !st.kind) return false;
+    if (st.kind === 'consult' || st.kind === 'opt') return true;
+    if (st.kind === 'custom') return st.text.trim().length > 0;
+    return false;
+  }
+
+  function displayValue(q) {
+    var st = state[q.id];
+    if (!st || !st.kind) return '미선택';
+    if (st.kind === 'consult') return '미정(상담)';
+    if (st.kind === 'custom') {
+      var t = st.text.trim();
+      return t ? t : '직접 입력 (내용 필요)';
+    }
+    return st.value;
+  }
+
+  function answeredCount() {
+    var n = 0;
+    QUESTIONS.forEach(function (q) { if (isAnswered(q)) n++; });
+    return n;
+  }
+
+  function firstUnanswered() {
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (!isAnswered(QUESTIONS[i])) return QUESTIONS[i];
+    }
+    return null;
+  }
+
+  function buildSummary() {
+    var lines = ['[블룸 시공 전 사양 체크]'];
+
+    var site = $('#fSite').value.trim();
+    var phone = $('#fPhone').value.trim();
+    var date = $('#fDate').value;
+    if (site) lines.push('· 현장/고객명: ' + site);
+    if (phone) lines.push('· 연락처: ' + phone);
+    if (date) lines.push('· 희망 시공일: ' + date);
+    if (site || phone || date) lines.push('');
+
+    lines.push('[필수 사양]');
+    QUESTIONS.forEach(function (q) {
+      lines.push('· ' + q.label + ': ' + displayValue(q));
+    });
+
+    lines.push('');
+    lines.push('[추가 옵션]');
+    var picked = EXTRA_OPTIONS.filter(function (o) { return extras[o]; });
+    lines.push('· ' + (picked.length ? picked.join(', ') : '선택 없음'));
+
+    var memo = $('#fMemo').value.trim();
+    if (memo) {
+      lines.push('');
+      lines.push('[기타 요청사항]');
+      lines.push('· ' + memo.replace(/\r?\n/g, '\n  '));
+    }
+
+    lines.push('');
+    lines.push('※ 위 내용은 시공 전 최종 확인용입니다. — (주)블룸');
+    return lines.join('\n');
+  }
+
+  /* ============================================================
+     화면 갱신
+     ============================================================ */
+  function refresh() {
+    var n = answeredCount();
+    progBadge.textContent = n + '/7 선택 완료';
+    progEl.classList.toggle('complete', n === 7);
+    progFill.style.width = (n / 7 * 100) + '%';
+
+    var body = buildSummary();
+    previewEl.textContent = body;
+
+    if (n === 7) {
+      previewState.textContent = '7개 항목 모두 선택 완료 ✓';
+      previewState.classList.add('ok');
+    } else {
+      previewState.textContent = '필수 7개 항목 중 ' + (7 - n) + '개 남았습니다';
+      previewState.classList.remove('ok');
+    }
+
+    smsBtn.href = smsHref(body);
+  }
+
+  /* ============================================================
+     전송
+     ============================================================ */
+  function requireComplete() {
+    var miss = firstUnanswered();
+    if (!miss) return true;
+    showToast('아직 선택하지 않은 항목이 있습니다. 「' + miss.label + '」를 선택해 주세요.');
+    miss._el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    miss._el.classList.remove('invalid');
+    void miss._el.offsetWidth;
+    miss._el.classList.add('invalid');
+    return false;
+  }
+
+  $('#fSite').addEventListener('input', refresh);
+  $('#fPhone').addEventListener('input', refresh);
+  $('#fDate').addEventListener('input', refresh);
+  $('#fDate').addEventListener('change', refresh);
+  $('#fMemo').addEventListener('input', refresh);
+
+  /* 1) 복사 후 카톡으로 보내기 */
+  $('#kakaoBtn').addEventListener('click', function () {
+    if (!requireComplete()) return;
+    var text = buildSummary();
+    var win = null;
+    try { win = window.open('about:blank', '_blank'); } catch (e) { win = null; }
+    copyText(text, function (ok) {
+      if (win) {
+        try { win.location.replace(KAKAO_ROOM); win.opener = null; }
+        catch (e) { win = null; }
+      }
+      if (ok) showToast('선택한 내용이 복사됐어요! 카톡방에 붙여넣기 후 전송해 주세요.');
+      else showToast('복사하지 못했어요. 아래 「선택 내용만 복사하기」를 눌러 주세요.');
+      if (!win) {
+        if (ok) window.location.href = KAKAO_ROOM;
+      }
+    });
+  });
+
+  /* 2) 문자로 바로 보내기 */
+  smsBtn.addEventListener('click', function (e) {
+    if (!requireComplete()) { e.preventDefault(); return; }
+    smsBtn.href = smsHref(buildSummary());
+    showToast('문자 앱이 열리면 전송 버튼을 눌러 주세요.');
+  });
+
+  /* 3) 선택 내용만 복사하기 */
+  $('#copyBtn').addEventListener('click', function () {
+    if (!requireComplete()) return;
+    copyText(buildSummary(), function (ok) {
+      if (ok) showToast('선택한 내용이 복사됐어요. 카톡방이나 문자에 붙여넣어 주세요.');
+      else showToast('복사하지 못했어요. 미리보기 문구를 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+
+  /* 링크 공유 */
+  $('#shareBtn').addEventListener('click', function () {
+    var url = window.location.href;
+    if (navigator.share) {
+      navigator.share({
+        title: '(주)블룸 시공 전 사양 체크',
+        text: '가구 시공 전 필수 사양을 간편하게 체크해 보내주세요.',
+        url: url
+      }).catch(function () {});
+    } else {
+      copyText(url, function (ok) {
+        showToast(ok ? '링크가 복사됐어요!' : '주소창의 주소를 복사해 주세요.');
+      });
+    }
+  });
+
+  /* 초기 렌더 */
+  QUESTIONS.forEach(syncQuestion);
+  refresh();
+})();
+</script>
+</body>
+</html>
