@@ -902,7 +902,7 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
 
     toast(list.length > 1 ? list.length + "장 저장 중…" : "사진 저장 중…");
     var chain = Promise.resolve();
-    var added = 0;
+    var added = 0, failRead = 0, failStore = 0;
 
     list.forEach(function(file){
       chain = chain.then(function(){
@@ -919,17 +919,18 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
             photos[site.id].push(rec);
             photos[site.id].sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
             added++;
-          });
-        });
+          }, function(){ failStore++; });
+        }, function(){ failRead++; });
       });
     });
 
     chain.then(function(){
-      renderPhotos(site);
-      toast(added + "장 저장했어요 · 사진을 누르면 크게 보기");
-    }, function(){
+      var failed = failRead + failStore;
       if (added) renderPhotos(site);
-      toast("사진 저장이 안 됩니다 · 저장공간을 확인해 주세요");
+      if (!failed) toast(added + "장 저장했어요 · 사진을 누르면 크게 보기");
+      else if (added) toast(added + "장 저장 · " + failed + "장은 저장하지 못했어요");
+      else if (failStore) toast("사진 저장이 안 됩니다 · 폰 저장공간을 확인해 주세요");
+      else toast("사진을 읽지 못했어요 · 다른 사진으로 다시 시도해 주세요");
     });
   }
 
