@@ -276,6 +276,87 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
 }
 .addbtn:active{background:#f2f5fa}
 
+/* ───────── 현장 사진 (도면·출고 사진) ───────── */
+.phototab{position:relative}
+.pcnt{
+  display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;
+  padding:0 4px;border-radius:999px;background:var(--navy);color:#fff;
+  font-family:var(--mono);font-size:9.5px;font-weight:800;line-height:1;
+}
+.photo-input{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1}
+
+.photoblk{
+  margin:0 14px 12px;padding:10px 11px 11px;border-radius:12px;
+  background:#f5f8fd;border:1px solid #dbe3f0;
+}
+.photoblk[hidden]{display:none}
+.photohd{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#2b4b7d;letter-spacing:-.01em;margin-bottom:8px;line-height:1.4}
+.photohd .n{
+  display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+  padding:0 5px;border-radius:999px;background:#2b4b7d;color:#fff;
+  font-family:var(--mono);font-size:10px;font-weight:800;line-height:1;
+}
+.photohd .hint{font-weight:700;color:#7b8aa3}
+.photohd .add{
+  margin-left:auto;flex:0 0 auto;min-height:28px;padding:0 9px;border-radius:7px;
+  border:1px solid #c4d2e8;background:#fff;color:#2b4b7d;
+  font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;
+}
+.photohd .add:active{background:#eaf1fb}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pthumb{
+  position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;
+  border-radius:9px;overflow:hidden;background:#e3eaf4;border:1px solid #cfdaea;
+  -webkit-tap-highlight-color:transparent;
+}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pthumb i{
+  position:absolute;left:0;right:0;bottom:0;font-style:normal;
+  font-size:8.5px;font-weight:700;color:#fff;letter-spacing:-.01em;text-align:center;
+  padding:10px 2px 3px;background:linear-gradient(180deg,rgba(8,16,30,0),rgba(8,16,30,.76));
+}
+@media (min-width:980px){ .pgrid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+
+/* ───────── 사진 확대 보기 (전체 화면) ───────── */
+.viewer{position:fixed;inset:0;z-index:460;display:flex;flex-direction:column;background:#070c16;color:#fff}
+.viewer[hidden]{display:none}
+.vstage{
+  position:relative;flex:1 1 auto;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  touch-action:none;-webkit-user-select:none;user-select:none;
+}
+.vstage img{
+  display:block;max-width:100%;max-height:100%;
+  transform-origin:center center;will-change:transform;
+  -webkit-user-drag:none;user-select:none;
+}
+.vtop{
+  position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;
+  padding:calc(7px + env(safe-area-inset-top,0px)) 10px 12px;
+  background:linear-gradient(180deg,rgba(4,8,16,.88),rgba(4,8,16,0));
+}
+.vtitle{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;line-height:1.42;color:rgba(255,255,255,.66);letter-spacing:-.01em;word-break:keep-all;padding-left:2px}
+.vtitle b{display:block;font-size:13px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:1px}
+.vbtn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;font-size:17px;line-height:1;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  -webkit-tap-highlight-color:transparent;
+}
+.vbtn:active{background:rgba(255,255,255,.3)}
+.vbar{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;
+  padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(4,8,16,.92),rgba(4,8,16,0));
+}
+.vbar .vbtn{width:auto;min-width:46px;height:46px;padding:0 12px;border-radius:13px;font-size:13px;font-weight:800}
+.vbar .vnav{font-size:16px;min-width:46px;padding:0}
+.vbar .vnav[disabled]{opacity:.32}
+.vcount{flex:1 1 auto;text-align:center;font-family:var(--mono);font-size:11.5px;font-weight:700;color:rgba(255,255,255,.6)}
+.vdel{background:rgba(168,50,42,.88)}
+.vdel.arm{background:#a8322a;box-shadow:0 0 0 2px rgba(255,255,255,.42)}
+
 /* ───────── 전체 관리 ───────── */
 .manage{
   margin-top:16px;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--radius);
@@ -487,13 +568,13 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
 
   <section class="manage" aria-label="전체 현장 관리">
     <h3><span class="bar" aria-hidden="true"></span>전체 현장</h3>
-    <p>모든 현장의 진행 상황을 한 번에 복사해 대표님께 보고하거나, 체크를 모두 지울 수 있어요. 직접 추가한 품목·메모는 남습니다.</p>
+    <p>모든 현장의 진행 상황을 한 번에 복사해 대표님께 보고하거나, 체크를 모두 지울 수 있어요. 직접 추가한 품목·메모·사진은 남습니다.</p>
     <button type="button" class="btn btn-allreport" id="allReportBtn"><span aria-hidden="true">💬</span> 전체 현장 출고 확인 카톡/복사 보고</button>
     <button type="button" class="btn btn-allreset" id="resetAllBtn">↺ 전체 초기화</button>
   </section>
 
   <p class="foot">
-    품목을 찍으면 이 폰에만 바로 저장됩니다. 다른 사람 폰과는 따로 저장돼요.<br>
+    품목 체크와 도면·현장 사진은 이 폰에만 저장됩니다. 다른 사람 폰과는 따로 저장돼요.<br>
     현장이 바뀌거나 품목이 추가되면 김 박사에게 말씀해 주세요.
   </p>
 </main>
@@ -511,6 +592,26 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
       <button type="button" class="btn btn-copyagain" id="sheetAgain">📋 다시 복사</button>
       <button type="button" class="btn btn-close" id="sheetClose">닫기</button>
     </div>
+  </div>
+</div>
+
+<!-- 사진 선택(카메라·앨범) — 현장 카드의 📷 사진 버튼이 이 입력을 연다 -->
+<input type="file" id="photoInput" class="photo-input" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+
+<!-- ================= 사진 확대 보기 (전체 화면) ================= -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <div class="vtop">
+    <div class="vtitle" id="vtitle"></div>
+    <button type="button" class="vbtn" id="vclose" aria-label="사진 닫기">✕</button>
+  </div>
+  <div class="vstage" id="vstage">
+    <img id="vimg" alt="현장 사진" draggable="false">
+  </div>
+  <div class="vbar">
+    <button type="button" class="vbtn vnav" id="vprev" aria-label="이전 사진">‹</button>
+    <span class="vcount" id="vcount">1 / 1</span>
+    <button type="button" class="vbtn vnav" id="vnext" aria-label="다음 사진">›</button>
+    <button type="button" class="vbtn vdel" id="vdel">🗑 삭제</button>
   </div>
 </div>
 
@@ -666,6 +767,471 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
     toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2400);
   }
 
+  /* ─────────────────────── 현장 사진 (IndexedDB 저장) ───────────────────
+     사진은 localStorage(5MB)에 담기지 않으므로 IndexedDB 'bloom_ship_photos_v1'
+     에 현장 ID 별로 저장한다. 저장 전 Canvas로 긴 변 1400px · JPEG 0.82로
+     줄여 도면 글씨가 읽히 정도를 유지하면서 폰 저장공간을 적게 쓴다. */
+  var PDB_NAME = "bloom_ship_photos_v1";
+  var PDB_OS   = "photos";
+  var PHOTO_MAX = 1400;
+  var PHOTO_Q   = 0.82;
+
+  var photos = {};            /* siteId -> [{id, siteId, ts, w, h, blob}] */
+  var pdbPromise = null;
+  var photoBroken = false;
+
+  function pdb(){
+    if (!pdbPromise){
+      pdbPromise = new Promise(function(resolve, reject){
+        if (!window.indexedDB){ reject(new Error("no-idb")); return; }
+        var req;
+        try { req = window.indexedDB.open(PDB_NAME, 1); }
+        catch(e){ reject(e); return; }
+        req.onupgradeneeded = function(){
+          var db = req.result;
+          if (!db.objectStoreNames.contains(PDB_OS)){
+            var os = db.createObjectStore(PDB_OS, { keyPath:"id" });
+            os.createIndex("siteId", "siteId", { unique:false });
+          }
+        };
+        req.onsuccess = function(){ resolve(req.result); };
+        req.onerror = function(){ reject(req.error || new Error("idb-open")); };
+        req.onblocked = function(){ reject(new Error("idb-blocked")); };
+      });
+    }
+    return pdbPromise;
+  }
+
+  function pdbAll(){
+    return pdb().then(function(db){
+      return new Promise(function(resolve, reject){
+        var out = [];
+        var tx = db.transaction(PDB_OS, "readonly");
+        var req = tx.objectStore(PDB_OS).openCursor();
+        req.onsuccess = function(){
+          var c = req.result;
+          if (c){ out.push(c.value); c["continue"](); }
+        };
+        tx.oncomplete = function(){ resolve(out); };
+        tx.onerror = function(){ reject(tx.error || new Error("idb-read")); };
+        tx.onabort = function(){ reject(tx.error || new Error("idb-read")); };
+      });
+    });
+  }
+
+  function pdbPut(rec){
+    return pdb().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(PDB_OS, "readwrite");
+        tx.objectStore(PDB_OS).put(rec);
+        tx.oncomplete = function(){ resolve(rec); };
+        tx.onerror = function(){ reject(tx.error || new Error("idb-write")); };
+        tx.onabort = function(){ reject(tx.error || new Error("idb-write")); };
+      });
+    });
+  }
+
+  function pdbDel(id){
+    return pdb().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(PDB_OS, "readwrite");
+        tx.objectStore(PDB_OS)["delete"](id);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ reject(tx.error || new Error("idb-delete")); };
+        tx.onabort = function(){ reject(tx.error || new Error("idb-delete")); };
+      });
+    });
+  }
+
+  function photoCount(site){ return (photos[site.id] || []).length; }
+
+  function photoTime(ts){
+    var d = new Date(ts || Date.now());
+    return pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
+  /* 업로드한 사진 → 긴 변 1400px JPEG로 축소 */
+  function compressImage(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      var done = false;
+      function finish(fn, val){
+        if (done) return;
+        done = true;
+        try { URL.revokeObjectURL(url); } catch(e){}
+        fn(val);
+      }
+      img.onload = function(){
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error("empty");
+          var scale = Math.min(1, PHOTO_MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var cv = document.createElement("canvas");
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, cw, ch);
+          cv.toBlob(function(blob){
+            if (!blob){ finish(reject, new Error("encode")); return; }
+            finish(resolve, { blob:blob, w:cw, h:ch });
+          }, "image/jpeg", PHOTO_Q);
+        } catch(e){ finish(reject, e); }
+      };
+      img.onerror = function(){ finish(reject, new Error("decode")); };
+      img.src = url;
+    });
+  }
+
+  function addPhotos(site, files){
+    var list = Array.prototype.slice.call(files).filter(function(f){
+      return f && (!f.type || /^image\//i.test(f.type));
+    });
+    if (!list.length){ toast("사진 파일만 올릴 수 있어요"); return; }
+    if (photoBroken){ toast("이 브라우저에서는 사진 저장이 안 됩니다"); return; }
+
+    toast(list.length > 1 ? list.length + "장 저장 중…" : "사진 저장 중…");
+    var chain = Promise.resolve();
+    var added = 0;
+
+    list.forEach(function(file){
+      chain = chain.then(function(){
+        return compressImage(file).then(function(r){
+          var rec = {
+            id: "p" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+            siteId: site.id,
+            ts: Date.now(),
+            w: r.w, h: r.h,
+            blob: r.blob
+          };
+          return pdbPut(rec).then(function(){
+            if (!photos[site.id]) photos[site.id] = [];
+            photos[site.id].push(rec);
+            photos[site.id].sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+            added++;
+          });
+        });
+      });
+    });
+
+    chain.then(function(){
+      renderPhotos(site);
+      toast(added + "장 저장했어요 · 사진을 누르면 크게 보기");
+    }, function(){
+      if (added) renderPhotos(site);
+      toast("사진 저장이 안 됩니다 · 저장공간을 확인해 주세요");
+    });
+  }
+
+  function renderPhotos(site){
+    var box = site._photoBox;
+    if (!box) return;
+    (site._purls || []).forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} });
+    site._purls = [];
+    box.textContent = "";
+
+    var list = (photos[site.id] || []).slice().sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+    var cnt = list.length;
+
+    if (site._tabPhoto){
+      site._tabPhoto.innerHTML = '<span aria-hidden="true">📷</span> 사진' +
+        (cnt ? '<span class="pcnt">' + cnt + '</span>' : '');
+      site._tabPhoto.setAttribute("aria-label",
+        site.name + " 도면·현장 사진 촬영/첨부" + (cnt ? " (" + cnt + "장)" : ""));
+    }
+
+    if (!cnt){ box.hidden = true; return; }
+    box.hidden = false;
+
+    var hd = document.createElement("div");
+    hd.className = "photohd";
+    hd.innerHTML = '<span aria-hidden="true">📷</span> 도면·현장 사진 <span class="n">' + cnt +
+      '</span> <span class="hint">· 눌러서 크게</span>';
+
+    var add = document.createElement("button");
+    add.type = "button";
+    add.className = "add";
+    add.textContent = "＋ 추가";
+    add.setAttribute("aria-label", site.name + " 사진 추가");
+    add.addEventListener("click", function(){ pickPhotos(site); });
+    hd.appendChild(add);
+    box.appendChild(hd);
+
+    var grid = document.createElement("div");
+    grid.className = "pgrid";
+
+    list.forEach(function(ph, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pthumb";
+      btn.setAttribute("aria-label", "사진 " + (i + 1) + "번 크게 보기 · " + photoTime(ph.ts));
+
+      var url = URL.createObjectURL(ph.blob);
+      site._purls.push(url);
+
+      var im = document.createElement("img");
+      im.src = url;
+      im.alt = site.name + " 현장 사진 " + (i + 1) + " · " + photoTime(ph.ts);
+      im.decoding = "async";
+      im.draggable = false;
+
+      var t = document.createElement("i");
+      t.textContent = photoTime(ph.ts);
+
+      btn.appendChild(im);
+      btn.appendChild(t);
+      btn.addEventListener("click", function(){ openViewer(site, i); });
+      grid.appendChild(btn);
+    });
+
+    box.appendChild(grid);
+  }
+
+  /* ───────────────── 사진 선택 (카메라 / 앨범) ───────────────── */
+  var photoInput = document.getElementById("photoInput");
+  var pendingSite = null;
+
+  function pickPhotos(site){
+    if (photoBroken){ toast("이 브라우저에서는 사진 저장이 안 됩니다"); return; }
+    pendingSite = site;
+    try { photoInput.value = ""; } catch(e){}
+    try { photoInput.click(); }
+    catch(e){ toast("사진 선택 창을 열 수 없어요"); }
+  }
+
+  photoInput.addEventListener("change", function(){
+    var site = pendingSite;
+    var files = photoInput.files;
+    pendingSite = null;
+    if (!site || !files || !files.length) return;
+    addPhotos(site, files);
+    try { photoInput.value = ""; } catch(e){}
+  });
+
+  /* ───────────────── 사진 확대 보기 (전체 화면 · 핀치/휠/드래그) ───────────────── */
+  var viewerEl = document.getElementById("viewer");
+  var vstage   = document.getElementById("vstage");
+  var vimg     = document.getElementById("vimg");
+  var vtitle   = document.getElementById("vtitle");
+  var vcount   = document.getElementById("vcount");
+  var vdel     = document.getElementById("vdel");
+  var vprev    = document.getElementById("vprev");
+  var vnext    = document.getElementById("vnext");
+
+  var viewerSite = null;
+  var viewerIdx = 0;
+  var viewerUrl = null;
+  var vx = { s:1, x:0, y:0 };
+  var vdelTimer = null;
+
+  function vlist(){
+    if (!viewerSite) return [];
+    return (photos[viewerSite.id] || []).slice().sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+  }
+
+  function vapply(){ vimg.style.transform = "translate(" + vx.x + "px," + vx.y + "px) scale(" + vx.s + ")"; }
+
+  function vreset(){ vx = { s:1, x:0, y:0 }; vapply(); }
+
+  function vclamp(){
+    if (vx.s <= 1.001){ vx.s = 1; vx.x = 0; vx.y = 0; return; }
+    var w = vimg.offsetWidth || 1, h = vimg.offsetHeight || 1;
+    var mx = Math.max(0, (w * vx.s - vstage.clientWidth) / 2);
+    var my = Math.max(0, (h * vx.s - vstage.clientHeight) / 2);
+    if (vx.x > mx) vx.x = mx; if (vx.x < -mx) vx.x = -mx;
+    if (vx.y > my) vx.y = my; if (vx.y < -my) vx.y = -my;
+  }
+
+  function vzoomTo(s){ vx.s = Math.max(1, Math.min(6, s)); vclamp(); vapply(); }
+
+  function disarmVdel(){
+    if (vdelTimer){ clearTimeout(vdelTimer); vdelTimer = null; }
+    vdel.classList.remove("arm");
+    vdel.textContent = "🗑 삭제";
+  }
+
+  function vshow(){
+    var list = vlist();
+    if (!list.length){ closeViewer(); return; }
+    if (viewerIdx < 0) viewerIdx = 0;
+    if (viewerIdx > list.length - 1) viewerIdx = list.length - 1;
+
+    var ph = list[viewerIdx];
+    if (viewerUrl){ try { URL.revokeObjectURL(viewerUrl); } catch(e){} }
+    viewerUrl = URL.createObjectURL(ph.blob);
+    vimg.src = viewerUrl;
+    vimg.alt = (viewerSite ? viewerSite.name + " " : "") + "사진 " + (viewerIdx + 1);
+
+    vtitle.innerHTML = '<b>' + esc(viewerSite ? viewerSite.name : "") + '</b>' +
+      photoTime(ph.ts) + " · " + ph.w + "×" + ph.h + "px";
+    vcount.textContent = (viewerIdx + 1) + " / " + list.length;
+
+    vprev.disabled = list.length < 2;
+    vnext.disabled = list.length < 2;
+
+    disarmVdel();
+    vreset();
+  }
+
+  function openViewer(site, idx){
+    if (!(photos[site.id] || []).length) return;
+    viewerSite = site;
+    viewerIdx = idx;
+    viewerEl.hidden = false;
+    document.body.classList.add("lock");
+    vshow();
+  }
+
+  function closeViewer(){
+    viewerEl.hidden = true;
+    document.body.classList.remove("lock");
+    if (viewerUrl){ try { URL.revokeObjectURL(viewerUrl); } catch(e){} }
+    viewerUrl = null;
+    disarmVdel();
+    vreset();
+    var vimgEl = vimg;
+    vimgEl.removeAttribute("src");
+  }
+
+  document.getElementById("vclose").addEventListener("click", closeViewer);
+
+  function vnav(d){
+    var list = vlist();
+    if (list.length < 2) return;
+    viewerIdx = (viewerIdx + d + list.length) % list.length;
+    vshow();
+  }
+  vprev.addEventListener("click", function(){ vnav(-1); });
+  vnext.addEventListener("click", function(){ vnav(1); });
+
+  vdel.addEventListener("click", function(){
+    if (vdel.dataset.arm !== "1"){
+      vdel.dataset.arm = "1";
+      vdel.classList.add("arm");
+      vdel.textContent = "정말 삭제?";
+      vdelTimer = setTimeout(disarmVdel, 3000);
+      return;
+    }
+    var list = vlist();
+    var ph = list[viewerIdx];
+    if (!ph || !viewerSite) return;
+    disarmVdel();
+    pdbDel(ph.id).then(function(){
+      photos[viewerSite.id] = (photos[viewerSite.id] || []).filter(function(x){ return x.id !== ph.id; });
+      renderPhotos(viewerSite);
+      var rest = vlist();
+      if (!rest.length){ closeViewer(); toast("사진을 지웠어요"); return; }
+      if (viewerIdx > rest.length - 1) viewerIdx = rest.length - 1;
+      vshow();
+      toast("사진을 지웠어요");
+    }, function(){ toast("사진을 지우지 못했어요"); });
+  });
+
+  /* 핀치 확대 · 한 손가락 이동 · 휠 확대 · 두 번 탭 확대 */
+  var vpts = {};
+  var gStart = null;
+  var tapT = 0, moved = false, downAt = 0;
+
+  function pd(a, b){
+    var dx = a.x - b.x, dy = a.y - b.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  vstage.addEventListener("pointerdown", function(e){
+    vpts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    try { vstage.setPointerCapture(e.pointerId); } catch(err){}
+    var ids = Object.keys(vpts);
+    if (ids.length === 2){
+      gStart = { d:pd(vpts[ids[0]], vpts[ids[1]]), s:vx.s };
+    } else if (ids.length === 1){
+      gStart = { px:e.clientX, py:e.clientY, x:vx.x, y:vx.y };
+      moved = false;
+      downAt = Date.now();
+    }
+  });
+
+  vstage.addEventListener("pointermove", function(e){
+    if (!vpts[e.pointerId]) return;
+    vpts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(vpts);
+
+    if (ids.length >= 2 && gStart && gStart.d > 0){
+      var d = pd(vpts[ids[0]], vpts[ids[1]]);
+      vzoomTo(gStart.s * (d / gStart.d));
+      moved = true;
+      return;
+    }
+    if (ids.length === 1 && gStart && gStart.px !== undefined){
+      var dx = e.clientX - gStart.px, dy = e.clientY - gStart.py;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+      if (vx.s > 1.001){
+        vx.x = gStart.x + dx;
+        vx.y = gStart.y + dy;
+        vclamp();
+        vapply();
+      }
+    }
+  });
+
+  function vup(e){
+    if (!vpts[e.pointerId]) return;
+    delete vpts[e.pointerId];
+    var ids = Object.keys(vpts);
+    if (ids.length === 1){
+      gStart = { px:vpts[ids[0]].x, py:vpts[ids[0]].y, x:vx.x, y:vx.y };
+    } else {
+      gStart = null;
+    }
+    if (!moved && Date.now() - downAt < 320){
+      var now = Date.now();
+      if (now - tapT < 340){
+        tapT = 0;
+        if (vx.s > 1.2) vreset(); else vzoomTo(2.4);
+      } else {
+        tapT = now;
+      }
+    }
+    moved = false;
+  }
+  vstage.addEventListener("pointerup", vup);
+  vstage.addEventListener("pointercancel", vup);
+
+  vstage.addEventListener("wheel", function(e){
+    e.preventDefault();
+    vzoomTo(vx.s * (e.deltaY < 0 ? 1.18 : 0.85));
+  }, { passive:false });
+
+  document.addEventListener("keydown", function(e){
+    if (viewerEl.hidden) return;
+    if (e.key === "Escape"){ e.preventDefault(); closeViewer(); }
+    else if (e.key === "ArrowLeft"){ vnav(-1); }
+    else if (e.key === "ArrowRight"){ vnav(1); }
+  });
+
+  /* 색인을 한 번에 읽어 메모리에 올린 뒤 화면을 그린다 (보고 텍스트 사진 수 정확히) */
+  function loadPhotos(){
+    return pdbAll().then(function(rows){
+      var next = {};
+      rows.forEach(function(r){
+        if (!r || !r.id || !r.siteId || !r.blob) return;
+        if (!next[r.siteId]) next[r.siteId] = [];
+        next[r.siteId].push(r);
+      });
+      Object.keys(next).forEach(function(k){
+        next[k].sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+      });
+      photos = next;
+      photoBroken = false;
+    }, function(){
+      photoBroken = true;
+      photos = {};
+    });
+  }
+
   /* ─────────────────────────── 상태 ─────────────────────────── */
   var sites = SEED.map(function(s){
     return {
@@ -727,6 +1293,13 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
     memoBox.hidden = true;
     card.appendChild(memoBox);
     site._memoBox = memoBox;
+
+    /* 현장 도면·출고 사진 (IndexedDB) */
+    var photoBox = document.createElement("div");
+    photoBox.className = "photoblk";
+    photoBox.hidden = true;
+    card.appendChild(photoBox);
+    site._photoBox = photoBox;
 
     var items = document.createElement("div");
     items.className = "items";
@@ -795,8 +1368,18 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
     tabMemo.textContent = "＋ 메모";
     tabMemo.setAttribute("aria-pressed", "false");
 
+    /* 사진은 탭 전환 대신 바로 카메라·앨범 선택 창을 연다 */
+    var tabPhoto = document.createElement("button");
+    tabPhoto.type = "button";
+    tabPhoto.className = "addtab phototab";
+    tabPhoto.innerHTML = '<span aria-hidden="true">📷</span> 사진';
+    tabPhoto.setAttribute("aria-label", site.name + " 도면·현장 사진 촬영/첨부");
+    tabPhoto.addEventListener("click", function(){ pickPhotos(site); });
+    site._tabPhoto = tabPhoto;
+
     tabs.appendChild(tabItem);
     tabs.appendChild(tabMemo);
+    tabs.appendChild(tabPhoto);
 
     var addRow = document.createElement("div");
     addRow.className = "addrow";
@@ -1083,6 +1666,8 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
     L.push("■ " + site.name + (site.tags.length ? " · " + site.tags.join("·") : ""));
     L.push("출고일 " + site.date);
     L.push("진행 " + on + "/" + total + " 체크 완료 (" + pct + "%)" + (isDone(site) ? " · 출고 완료 ✅" : " · 진행 중"));
+    var pn = photoCount(site);
+    if (pn) L.push("📷 첨부 사진: " + pn + "장 (앱에서 확인)");
 
     var done = [], todo = [];
     site.items.forEach(function(it){ (isOn(site, it) ? done : todo).push(it); });
@@ -1270,6 +1855,7 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
     boardEl.appendChild(buildCard(site));
     renderItems(site);
     renderMemos(site);
+    renderPhotos(site);
     paintCard(site);
   });
 
@@ -1283,6 +1869,11 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
   todayChip();
   paintHeader();
   applyFilter();
+
+  /* 사진은 IndexedDB에서 먼저 읽은 뒤 사진 갤러리·보고 사진 수를 맞춘다 */
+  loadPhotos().then(function(){
+    sites.forEach(function(site){ renderPhotos(site); });
+  });
 })();
 </script>
 
