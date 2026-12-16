@@ -163,7 +163,6 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
 .gear-grid input{height:50px;font-size:16px}
 @media (min-width:520px){
   .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
-  .gear-grid .field.wide{grid-column:1 / -1}
 }
 
 /* ---------- memo ---------- */
@@ -391,7 +390,7 @@ pre#preview{
     { id: 'robot',  label: '로봇청소기', ph: '예: 직배수 / 로보락 S8 또는 410×320×513' },
     { id: 'water',  label: '정수기',    ph: '예: 빌트인 / 언더싱크 / 스탠드, 모델명 또는 규격' },
     { id: 'rice',   label: '밥솥',      ph: '예: 인출선반 규격, 쿠쿠 6인용 또는 380×450×250' },
-    { id: 'etc',    label: '기타 가전',  ph: '예: 식기세척기 14인용 600×600, 와인셀러, 워시타워', wide: true }
+    { id: 'etc',    label: '기타 가전',  ph: '예: 식기세척기 14인용 600×600, 와인셀러, 워시타워' }
   ];
 
   /* 질문별 선택 상태: { kind: 'opt' | 'custom' | 'consult' | null, value: '', text: '' } */
@@ -591,7 +590,7 @@ pre#preview{
     gear[g.id] = '';
 
     var field = document.createElement('div');
-    field.className = 'field' + (g.wide ? ' wide' : '');
+    field.className = 'field';
 
     var label = document.createElement('label');
     label.setAttribute('for', 'gear-' + g.id);
