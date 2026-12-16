@@ -161,6 +161,30 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
 .gear-grid .field{margin-top:0}
 .gear-grid .field label{font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
 .gear-grid input{height:50px;font-size:16px}
+
+/* 라벨 줄 우측 「모델 불러오기」 선택 */
+.gear-grid .field{min-width:0}
+.gear-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-width:0}
+.gear-grid .gear-head label{margin-bottom:0;flex:0 0 auto;min-width:0}
+.gear-pick{
+  flex:0 1 auto;min-width:0;max-width:62%;height:32px;
+  padding:0 26px 0 11px;border:1px solid #e3d6bd;border-radius:999px;
+  background-color:#fffdf9;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a5a2a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:9px 6px;
+  color:#7a5a2a;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:30px;
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  transition:background-color .18s,border-color .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.gear-pick:active{background-color:var(--gold-soft)}
+.gear-pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gear-grid input.gear-filled{animation:gearFill .9s var(--ease)}
+@keyframes gearFill{
+  0%{background:#f6eee1;border-color:var(--gold)}
+  100%{background:#fff;border-color:var(--line)}
+}
 @media (min-width:520px){
   .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 }
@@ -309,7 +333,7 @@ pre#preview{
   <!-- 가전 제원 -->
   <section class="card" aria-labelledby="applTitle">
     <h2 class="card-title" id="applTitle"><span class="bar"></span>가전 제원 · 모델명 / 사이즈</h2>
-    <p class="card-desc">가전 사이즈가 다르면 가구장 수정이 필요합니다. 아는 항목만 <b>모델명</b> 또는 <b>가로×높이×깊이(mm)</b>로 적어 주세요. (선택 입력)</p>
+    <p class="card-desc">가전 사이즈가 다르면 가구장 수정이 필요합니다. 아는 항목만 <b>모델명</b> 또는 <b>가로×높이×깊이(mm)</b>로 적어 주세요. 모델이 기억나지 않으면 <b>📋 모델 불러오기</b>에서 비슷한 모델을 고르시면 가구장 최소 내경(mm)이 자동으로 채워집니다. (선택 입력)</p>
     <div class="gear-grid" id="gearFields"></div>
   </section>
 
@@ -392,6 +416,52 @@ pre#preview{
     { id: 'rice',   label: '밥솥',      ph: '예: 인출선반 규격, 쿠쿠 6인용 또는 380×450×250' },
     { id: 'etc',    label: '기타 가전',  ph: '예: 식기세척기 14인용 600×600, 와인셀러, 워시타워' }
   ];
+
+  /* 자주 쓰는 모델 : 선택하면 모델/규격명 + 가구장 제작 최소 내경(mm)이 입력칸에 채워짐 */
+  var GEAR_PRESETS = {
+    fridge: [
+      { label: 'LG 오브제 Fit&Max 1도어 3대 (냉장·냉동·김치)',
+        value: 'LG Fit&Max 1도어 3대 (가구장 폭 1,920×높이 1,875×깊이 700 이상)' },
+      { label: '삼성 Infinite 키친핏 1도어 4대 (냉동·김치·와인·냉장)',
+        value: '삼성 Infinite 키친핏 4대 (가구장 폭 2,420×높이 1,900×깊이 700 이상)' },
+      { label: '삼성 비스포크 키친핏 1도어 3대',
+        value: '삼성 비스포크 키친핏 3대 (가구장 폭 1,825×높이 1,900×깊이 700 이상)' },
+      { label: '삼성 비스포크 4도어 프리스탠딩',
+        value: '삼성 비스포크 4도어 (가구장 폭 1,008×높이 1,900×깊이 980 이상)' },
+      { label: 'LG 오브제 4도어 프리스탠딩',
+        value: 'LG 오브제 4도어 (가구장 폭 1,013×높이 1,900×깊이 980 이상)' }
+    ],
+    oven: [
+      { label: '빌트인 오븐 600 표준',
+        value: '빌트인 오븐 600 표준 (타공 폭 560×높이 590×깊이 550 이상)' },
+      { label: '광파오븐 / 전자렌지 오픈장',
+        value: '광파오븐·전자렌지 오픈장 (내경 폭 560×높이 450×깊이 550 이상)' }
+    ],
+    robot: [
+      { label: '직배수 스테이션 표준 (로보락·드리미 등)',
+        value: '직배수 스테이션 (내경 폭 420~440×높이 335×깊이 600 이상 / 걸레받이 135 이상)' },
+      { label: '일반 먼지비움 스테이션 (높은형)',
+        value: '일반 먼지비움 스테이션 (내경 폭 450×높이 500×깊이 600 이상 / 걸레받이 135 이상)' }
+    ],
+    water: [
+      { label: '언더싱크 빌트인 정수기',
+        value: '언더싱크 빌트인 정수기 (하부장 폭 300×깊이 500 이상 / 전원·직수·배수)' },
+      { label: '스탠드 / 카운터탑 정수기',
+        value: '카운터탑 정수기 (상판 위 폭 250×깊이 500 이상 확보)' }
+    ],
+    rice: [
+      { label: '밥솥 인출선반 (6~10인용 표준)',
+        value: '밥솥 인출선반 표준 (내경 폭 400×높이 400×깊이 480 이상)' }
+    ],
+    etc: [
+      { label: '빌트인 식기세척기 14인용 (삼성·LG)',
+        value: '빌트인 식기세척기 14인용 (싱크대 하부장 600 모듈 / 높이 820×깊이 600 이상)' },
+      { label: '삼성 비스포크 AI 콤보 (세탁건조기 단품)',
+        value: '삼성 비스포크 AI 콤보 (내경 폭 726×높이 1,140×깊이 900 이상)' },
+      { label: 'LG 워시타워 (세탁+건조 일체형)',
+        value: 'LG 워시타워 (내경 폭 750×높이 1,920×깊이 850 이상)' }
+    ]
+  };
 
   /* 질문별 선택 상태: { kind: 'opt' | 'custom' | 'consult' | null, value: '', text: '' } */
   var state = {};
@@ -596,6 +666,10 @@ pre#preview{
     label.setAttribute('for', 'gear-' + g.id);
     label.textContent = g.label;
 
+    var head = document.createElement('div');
+    head.className = 'gear-head';
+    head.appendChild(label);
+
     var input = document.createElement('input');
     input.type = 'text';
     input.id = 'gear-' + g.id;
@@ -606,7 +680,39 @@ pre#preview{
       refresh();
     });
 
-    field.appendChild(label);
+    /* 자주 쓰는 모델 불러오기 */
+    var presets = GEAR_PRESETS[g.id] || [];
+    var picker = document.createElement('select');
+    picker.className = 'gear-pick';
+    picker.id = 'pick-' + g.id;
+    picker.setAttribute('aria-label', g.label + ' 자주 쓰는 모델 불러오기');
+
+    function addOption(idx, text) {
+      var o = document.createElement('option');
+      o.value = String(idx);
+      o.textContent = text;
+      picker.appendChild(o);
+    }
+    addOption(-1, '📋 모델 불러오기');
+    presets.forEach(function (p, pi) { addOption(pi, p.label); });
+    picker.selectedIndex = 0;
+
+    picker.addEventListener('change', function () {
+      var idx = parseInt(picker.value, 10);
+      var preset = idx >= 0 ? presets[idx] : null;
+      if (!preset) return;
+      input.value = preset.value;
+      gear[g.id] = preset.value;
+      refresh();
+      try { input.setSelectionRange(0, 0); } catch (e) {}
+      picker.selectedIndex = 0;
+      input.classList.remove('gear-filled');
+      void input.offsetWidth;
+      input.classList.add('gear-filled');
+    });
+    head.appendChild(picker);
+
+    field.appendChild(head);
     field.appendChild(input);
     gearFieldsEl.appendChild(field);
   });
