@@ -289,47 +289,53 @@ pre#preview{
 @media (min-width:520px){
   .chips,.togs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-/* ---------- 폰 앱(PWA) 설치 배너 ---------- */
+/* ---------- 폰 앱(PWA) 저장 안내 · 헤더 바로 아래 맨 위 ---------- */
 .lock{overflow:hidden}
 .pwa-bar{
-  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
-  z-index:230;max-width:616px;margin:0 auto;
-  display:flex;align-items:center;gap:4px;padding:8px;
-  background:linear-gradient(142deg,#0f1a30 0%,#14213D 58%,#24406f 100%);
-  border:1px solid rgba(197,155,95,.5);border-radius:14px;
-  box-shadow:0 16px 38px rgba(20,33,61,.36);
-  opacity:0;visibility:hidden;transform:translateY(14px);
-  transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s;
+  display:flex;align-items:center;gap:8px;
+  margin:0 0 14px;padding:11px 10px 11px 11px;
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(197,155,95,.3) 0%, rgba(197,155,95,0) 62%),
+    linear-gradient(142deg,#0f1a30 0%,#14213D 58%,#24406f 100%);
+  border:1px solid rgba(197,155,95,.6);border-radius:var(--radius);
+  box-shadow:0 10px 24px rgba(20,33,61,.22);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
 }
 .pwa-bar[hidden]{display:none}
-.pwa-bar.on{opacity:1;visibility:visible;transform:translateY(0)}
+.pwa-bar.on{opacity:1;transform:translateY(0)}
 .pwa-go{
-  display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;
-  padding:5px 6px 5px 4px;border-radius:10px;color:#fff;
-  transition:background .25s;-webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;
+  padding:2px 2px 2px 0;border-radius:10px;color:#fff;
+  -webkit-tap-highlight-color:transparent;
 }
-.pwa-go:active{background:rgba(255,255,255,.07)}
+.pwa-go:active{opacity:.86}
 .pwa-ico{
-  flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
-  background:linear-gradient(180deg,#d9b782,#C59B5F);font-size:17px;line-height:1;
+  flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#d9b782,#C59B5F);font-size:18px;line-height:1;
   box-shadow:0 6px 14px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);
 }
-.pwa-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pwa-txt b{
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
-  font-size:12.8px;font-weight:700;letter-spacing:-.02em;line-height:1.34;color:#fff;
+.pwa-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pwa-txt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.32;color:#fff}
+.pwa-txt span{display:block;font-size:11px;letter-spacing:-.01em;line-height:1.42;color:rgba(255,255,255,.7)}
+.pwa-cta{
+  flex:none;padding:8px 12px;border-radius:999px;
+  background:linear-gradient(180deg,#d9b782,#C59B5F);color:#14213D;
+  font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
 }
-.pwa-txt span{display:block;font-size:10.5px;letter-spacing:-.01em;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pwa-x{
-  flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-  color:rgba(255,255,255,.6);font-size:18px;line-height:1;
-  transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent;
+  flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  color:rgba(255,255,255,.55);font-size:16px;line-height:1;margin-left:-2px;
+  -webkit-tap-highlight-color:transparent;
 }
-.pwa-x:active{background:rgba(255,255,255,.12);color:#fff}
-
-/* 배너가 떠 있는 동안 마지막 내용과 토스트를 가리지 않도록 자리 확보 */
-body.pwa-on main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-body.pwa-on .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+.pwa-x:active{background:rgba(255,255,255,.14);color:#fff}
+@media (max-width:359px){
+  .pwa-bar{gap:6px;padding:10px 9px 10px 10px}
+  .pwa-cta{display:none}
+  .pwa-txt b{font-size:12.5px}
+  .pwa-txt span{font-size:10.5px}
+}
 
 /* ---------- 설치 안내 팝업 ---------- */
 .pwa-guide{
@@ -400,6 +406,19 @@ body.pwa-on .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 </div>
 
 <main>
+  <!-- 폰 앱(PWA) 저장 안내 · 헤더 바로 아래 맨 위 -->
+  <div class="pwa-bar" id="pwaBar" role="complementary" aria-label="블룸 사양체크 앱 저장 안내" hidden>
+    <button class="pwa-go" id="pwaGo" type="button">
+      <span class="pwa-ico" aria-hidden="true">📱</span>
+      <span class="pwa-txt">
+        <b>내 폰에 '블룸 사양체크' 앱으로 저장하기</b>
+        <span>홈 화면에 두면 앱처럼 한 번에 열립니다</span>
+      </span>
+      <span class="pwa-cta" aria-hidden="true">저장</span>
+    </button>
+    <button class="pwa-x" id="pwaClose" type="button" aria-label="저장 안내 닫기">×</button>
+  </div>
+
   <!-- 기본 정보 -->
   <section class="card" aria-labelledby="basicTitle">
     <h2 class="card-title" id="basicTitle"><span class="bar"></span>기본 정보</h2>
@@ -463,7 +482,6 @@ body.pwa-on .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
     <p class="send-note">카톡 버튼은 내용을 복사한 뒤 카톡방을 열어 드립니다. 열린 대화창에 붙여넣기 후 전송해 주세요.<br>문자 버튼은 문자 앱에 내용이 채워진 채로 열립니다.</p>
 
     <div class="foot-links">
-      <button type="button" class="link-btn" data-pwa-open>📱 내 폰에 '블룸 사양체크' 앱으로 저장</button>
       <button type="button" class="link-btn ghost" id="shareBtn">🔗 링크 공유하기</button>
     </div>
   </section>
@@ -480,18 +498,6 @@ body.pwa-on .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- ================= 폰 앱(PWA) 설치 배너 ================= -->
-<div class="pwa-bar" id="pwaBar" role="complementary" aria-label="블룸 사양체크 앱 설치 안내" hidden>
-  <button class="pwa-go" id="pwaGo" type="button">
-    <span class="pwa-ico" aria-hidden="true">📱</span>
-    <span class="pwa-txt">
-      <b>내 폰에 '블룸 사양체크' 앱으로 저장하기</b>
-      <span>홈 화면에 두면 앱처럼 한 번에 열립니다</span>
-    </span>
-  </button>
-  <button class="pwa-x" id="pwaClose" type="button" aria-label="설치 안내 닫기">×</button>
-</div>
 
 <!-- ================= 폰 앱(PWA) 설치 안내 팝업 ================= -->
 <div class="pwa-guide" id="pwaGuide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" hidden>
@@ -1111,8 +1117,17 @@ body.pwa-on .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
     };
   }
 
+  /* 기기·앱에 맞춰 카드 안내 한 줄을 바꾼다 */
+  function tuneBarText() {
+    var sub = bar.querySelector('.pwa-txt span');
+    if (!sub) return;
+    if (isInApp()) sub.textContent = '지금 앱에서는 ⋮ → 다른 브라우저로 열기 후 저장하세요';
+    else if (isIOS()) sub.textContent = '공유 버튼(□↑) → 홈 화면에 추가로 저장합니다';
+  }
+
   function showBar() {
     if (barShown || isStandalone() || installedBefore() || snoozed()) return;
+    tuneBarText();
     barShown = true;
     bar.hidden = false;
     document.body.classList.add('pwa-on');
@@ -1244,8 +1259,8 @@ body.pwa-on .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
     if (guide) guide.hidden = true;
     return;
   }
-  /* 첫 화면을 잠깐 본 뒤 배너를 띄운다 */
-  window.setTimeout(showBar, 1400);
+  /* 맨 위 카드라 화면을 열자마자 보이게 한다 */
+  window.setTimeout(showBar, 300);
 })();
 </script>
 
