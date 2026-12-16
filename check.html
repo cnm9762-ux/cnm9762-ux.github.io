@@ -281,8 +281,8 @@ pre#preview{
       <input id="fSite" type="text" placeholder="예: 창원 OO아파트 101동 1203호" autocomplete="off">
     </div>
     <div class="field">
-      <label for="fPhone">연락처 <span class="opt">(선택)</span></label>
-      <input id="fPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" autocomplete="tel">
+      <label for="fPhone">연락처 / 현장담당자 <span class="opt">(선택)</span></label>
+      <input id="fPhone" type="text" placeholder="예: 김OO 과장 · 010-0000-0000" autocomplete="off">
     </div>
     <div class="field">
       <label for="fDate">희망 시공일 <span class="opt">(선택)</span></label>
@@ -597,7 +597,7 @@ pre#preview{
     var phone = $('#fPhone').value.trim();
     var date = $('#fDate').value;
     if (site) lines.push('· 현장/고객명: ' + site);
-    if (phone) lines.push('· 연락처: ' + phone);
+    if (phone) lines.push('· 연락처 / 현장담당자: ' + phone);
     if (date) lines.push('· 희망 시공일: ' + date);
     if (site || phone || date) lines.push('');
 
