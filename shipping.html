@@ -325,7 +325,13 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
   display:flex;align-items:center;justify-content:center;
   touch-action:none;-webkit-user-select:none;user-select:none;
 }
-.vstage img{
+.vfit{
+  position:absolute;left:0;right:0;
+  top:calc(58px + env(safe-area-inset-top,0px));
+  bottom:calc(74px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.vfit img{
   display:block;max-width:100%;max-height:100%;
   transform-origin:center center;will-change:transform;
   -webkit-user-drag:none;user-select:none;
@@ -605,7 +611,7 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
     <button type="button" class="vbtn" id="vclose" aria-label="사진 닫기">✕</button>
   </div>
   <div class="vstage" id="vstage">
-    <img id="vimg" alt="현장 사진" draggable="false">
+    <div class="vfit" id="vfit"><img id="vimg" alt="현장 사진" draggable="false"></div>
   </div>
   <div class="vbar">
     <button type="button" class="vbtn vnav" id="vprev" aria-label="이전 사진">‹</button>
@@ -1015,6 +1021,7 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
   /* ───────────────── 사진 확대 보기 (전체 화면 · 핀치/휠/드래그) ───────────────── */
   var viewerEl = document.getElementById("viewer");
   var vstage   = document.getElementById("vstage");
+  var vfit     = document.getElementById("vfit");
   var vimg     = document.getElementById("vimg");
   var vtitle   = document.getElementById("vtitle");
   var vcount   = document.getElementById("vcount");
@@ -1040,8 +1047,8 @@ main{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-i
   function vclamp(){
     if (vx.s <= 1.001){ vx.s = 1; vx.x = 0; vx.y = 0; return; }
     var w = vimg.offsetWidth || 1, h = vimg.offsetHeight || 1;
-    var mx = Math.max(0, (w * vx.s - vstage.clientWidth) / 2);
-    var my = Math.max(0, (h * vx.s - vstage.clientHeight) / 2);
+    var mx = Math.max(0, (w * vx.s - vfit.clientWidth) / 2);
+    var my = Math.max(0, (h * vx.s - vfit.clientHeight) / 2);
     if (vx.x > mx) vx.x = mx; if (vx.x < -mx) vx.x = -mx;
     if (vx.y > my) vx.y = my; if (vx.y < -my) vx.y = -my;
   }
