@@ -896,4 +896,23 @@
   syncMats();
   buildSubs();
   renderBoard(true);
+
+  /* 사양 체크 페이지의 「🎨 컬러 보드 보기」처럼 ?mat=door|himacs|ceramic 로 들어오면
+     그 소재의 컬러 보드를 바로 펼쳐 준다. (?sub=시그니처 처럼 세부 종류도 넘길 수 있다) */
+  (function () {
+    var p, k = '', s = '';
+    try {
+      p = new URLSearchParams(window.location.search || '');
+      k = (p.get('mat') || '').toLowerCase();
+      s = p.get('sub') || '';
+    } catch (e) { return; }
+    if (!k || !MAT_LABEL[k]) return;
+    setMat(k);
+    var defs = SUBDEF[k] || [];
+    var okSub = defs.some(function (d) { return d[0] === s; });
+    if (s && okSub) setSub(s);
+    window.setTimeout(function () {
+      if (!window.location.hash || window.location.hash === '#products') goToProducts();
+    }, 80);
+  })();
 })();
