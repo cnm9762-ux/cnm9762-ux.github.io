@@ -423,6 +423,8 @@ figure{margin:0}
 .band::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 300px at 50% 0%,rgba(178,140,88,.16),transparent 70%)}
 .band-in{position:relative;text-align:center;max-width:900px;margin-inline:auto}
 .band q{display:block;font-family:var(--serif);font-size:clamp(19px,2.4vw,30px);line-height:1.62;color:#fff;letter-spacing:-.02em;quotes:none}
+.band-note{max-width:640px;margin:20px auto 0;font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.58);letter-spacing:-.005em;font-weight:400;text-wrap:balance}
+@media (max-width:520px){.band-note{font-size:14px}}
 .band cite{display:block;margin-top:22px;font-size:11.5px;letter-spacing:.24em;color:var(--gold-2);text-transform:uppercase;font-style:normal}
 
 /* ============================================================
