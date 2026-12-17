@@ -1,5 +1,7 @@
 /* ============================================================
-   (주)블룸 — site script
+   (주)블룸 — site script v2
+   3 소재 쇼룸(도어 · 인조대리석 · 세라믹) + 컬러 보드
+   보조 영역: 주방 하드웨어 1,492종
    no external requests · all data stays in the page
    ============================================================ */
 (function () {
@@ -7,64 +9,78 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var norm = function (s) { return (s || '').toLowerCase().replace(/\s+/g, ' '); };
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  /* 스프라이트 시트 한 칸(sp=[열,행,전체열,전체행]) 또는 단일 사진을 배경으로 채운다 */
+  function paint(elx, src, sp) {
+    if (!elx) return;
+    elx.style.backgroundImage = 'url("' + src + '")';
+    if (sp && sp.length === 4) {
+      elx.style.backgroundSize = (sp[2] * 100) + '% ' + (sp[3] * 100) + '%';
+      elx.style.backgroundPosition =
+        (sp[2] > 1 ? (sp[0] / (sp[2] - 1)) * 100 : 0) + '% ' +
+        (sp[3] > 1 ? (sp[1] / (sp[3] - 1)) * 100 : 0) + '%';
+      elx.style.backgroundRepeat = 'no-repeat';
+      elx.classList.add('spr');
+    } else {
+      elx.style.backgroundSize = 'contain';
+      elx.style.backgroundPosition = 'center';
+      elx.style.backgroundRepeat = 'no-repeat';
+      elx.classList.add('plain');
+    }
+  }
 
-  var DATA = window.CATALOG || [];
+  /* ============================================================
+     DATA
+     ============================================================ */
+  var ALL = window.CATALOG || [];
+  var EXTRA = window.CATALOG_MATERIALS || [];
   var META = window.CATALOG_META || { subs: [], subcount: {} };
   var NEWIDS = window.CATALOG_NEW || [];
 
+  var MATS = ALL.filter(function (p) { return p.k === 'ceramic'; }).concat(EXTRA);
+  var HW = ALL.filter(function (p) { return p.k === 'hamann'; });
+
+  MATS.forEach(function (p) {
+    if (p.k === 'ceramic' && p.g && p.g.indexOf('·') > -1) {
+      p._g = p.g.split('·').pop().replace(/^\s+/, '');
+    } else {
+      p._g = p.g || '';
+    }
+    p._h = norm([p.n, p.c, p.s, p.g, p.d, p.mat].join(' '));
+  });
+  HW.forEach(function (p) {
+    p._h = norm([p.n, p.c, (p.cc || []).join(' '), p.s, p.g, p.d, p.m].join(' '));
+    var ni = NEWIDS.indexOf(p.id);
+    if (ni >= 0) p._nr = ni;
+  });
+
+  var P = {};
+  MATS.concat(HW).forEach(function (p) { P[p.id] = p; });
+
+  var MAT_LABEL = { door: '도어', himacs: '인조대리석', ceramic: '세라믹' };
+  var MAT_SOURCE = { door: '한솔 스토리보드', himacs: 'LX 하이막스', ceramic: '블룸 직접 시공' };
+
   /* ============================================================
-     HISTORY — 폰 뒤로가기(Popstate) 처리
-     모달·카테고리 시트·메뉴를 열면 히스토리를 하나 쌓고,
-     뒤로가기를 누르면 블로그로 나가지 않고 그것만 닫는다.
+     HISTORY — 폰 뒤로가기 처리 (모달·드로어)
      ============================================================ */
-  var HIST = { ok: true, view: false, skip: false };
+  var HIST = { ok: true, skip: false };
   function pushHist(st) {
     if (!HIST.ok) return false;
     try { history.pushState(st, ''); return true; }
     catch (e) { HIST.ok = false; return false; }
   }
-  function stepBack() {
-    try { history.back(); } catch (e) { HIST.ok = false; }
+  function stepBack() { try { history.back(); } catch (e) { HIST.ok = false; } }
+  function openHist(e, kind) { if (e) e._hist = pushHist({ bloomUi: kind }); }
+  function closeHist(e) {
+    if (!e || !e._hist) return;
+    e._hist = false; HIST.skip = true; stepBack();
   }
-  function overlayCount() {
-    var n = 0;
-    if (pModal && pModal._hist) n++;
-    if (sheet && sheet._hist) n++;
-    if (drawer && drawer._hist) n++;
-    return n;
-  }
-  function openHist(elx, kind) {
-    if (!elx) return;
-    elx._hist = pushHist({ bloomUi: kind });
-  }
-  /* 화면에서 닫을 때는 쌓아둔 히스토리를 한 칸 되돌려 정리한다 */
-  function closeHist(elx) {
-    if (!elx || !elx._hist) return;
-    elx._hist = false;
-    HIST.skip = true;
-    stepBack();
-  }
-  function closeTopOverlay() {
-    if (pModal && pModal.classList.contains('open')) { pModal._hist = false; closeModal(pModal); return true; }
-    if (sheet && sheet.classList.contains('open')) { sheet._hist = false; closeSheet(); return true; }
-    if (drawer && drawer.classList.contains('open')) { drawer._hist = false; closeDrawer(); return true; }
-    return false;
-  }
-  /* 검색·카테고리로 들어간 보기 — 뒤로가기 한 번은 '전체'로 돌아오게 한다 */
-  function syncViewHistory() {
-    var deep = !!(state.q || state.tab !== 'all');
-    if (deep && !HIST.view) {
-      if (pushHist({ bloomView: 1 })) HIST.view = true;
-    } else if (!deep && HIST.view) {
-      HIST.view = false;
-      if (!overlayCount()) { HIST.skip = true; stepBack(); }
-    }
-  }
-  window.addEventListener('popstate', function () {
-    if (HIST.skip) { HIST.skip = false; return; }
-    if (closeTopOverlay()) return;
-    if (HIST.view) { HIST.view = false; setTab('all'); }
-  });
 
   /* ============================================================
      0. HEADER + REVEAL + TO TOP
@@ -73,38 +89,11 @@
   var toTop = $('#toTop');
   var filterBar = $('#filterBar');
   var stickTop = 64;
-  function measureStick() {
-    if (!filterBar) return;
-    var t = parseFloat(window.getComputedStyle(filterBar).top);
-    if (!isNaN(t)) stickTop = t;
-  }
-  measureStick();
-  window.addEventListener('resize', measureStick);
-  function onScroll() {
+  window.addEventListener('scroll', function () {
     var y = window.scrollY || window.pageYOffset;
-    hd.classList.toggle('solid', y > 40);
+    if (hd) hd.classList.toggle('solid', y > 40);
     if (toTop) toTop.classList.toggle('on', y > 700);
-    if (filterBar) {
-      var top = filterBar.getBoundingClientRect().top;
-      filterBar.classList.toggle('stuck', top <= stickTop + 1);
-    }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  window.addEventListener('resize', onScroll);
-
-  /* ---- jump to the product list (mobile lands on the sticky search bar) ---- */
-  function goToProducts() {
-    var narrow = window.innerWidth <= 820;
-    var target = narrow ? (filterBar || document.getElementById('products')) : document.getElementById('products');
-    if (!target) return;
-    var offset = narrow ? (stickTop + 2) : 86;
-    var y = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - offset;
-    window.scrollTo({ top: y > 0 ? y : 0, behavior: reduce ? 'auto' : 'smooth' });
-  }
-  if (toTop) toTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  });
+  }, { passive: true });
 
   if ('IntersectionObserver' in window && !reduce) {
     var ro = new IntersectionObserver(function (entries) {
@@ -112,9 +101,9 @@
         if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    $$('.rv').forEach(function (el) { ro.observe(el); });
+    $$('.rv').forEach(function (e) { ro.observe(e); });
   } else {
-    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+    $$('.rv').forEach(function (e) { e.classList.add('in'); });
   }
 
   /* active nav on scroll */
@@ -131,6 +120,24 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     secs.forEach(function (s) { if (s) so.observe(s); });
   }
+
+  function scrollToSec(id) {
+    var t = document.getElementById(id);
+    if (!t) return;
+    var y = t.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 70;
+    window.scrollTo({ top: y > 0 ? y : 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function goToProducts() {
+    var narrow = window.innerWidth <= 820;
+    var target = narrow ? (filterBar || document.getElementById('products')) : document.getElementById('products');
+    if (!target) return;
+    var offset = narrow ? 62 : 80;
+    var y = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - offset;
+    window.scrollTo({ top: y > 0 ? y : 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   /* ============================================================
      1. DRAWER
@@ -159,74 +166,213 @@
   });
 
   /* ============================================================
-     2. CATALOG STATE
+     2. COLOR BOARD (도어 · 인조대리석 · 세라믹)
      ============================================================ */
-  var state = { tab: 'all', sub: '', cat: '', q: '', limit: 36 };
-  var PAGE = 36;
-
+  var PAGE = 60;
+  var mState = { tab: 'door', sub: '', q: '', limit: PAGE };
   var grid = $('#grid');
   var empty = $('#empty');
   var resText = $('#resText');
   var moreBtn = $('#moreBtn');
   var moreTxt = $('#moreTxt');
-  var tabs = $$('.tab');
-  var sideList = $('#csList');
   var subRow = $('#subRow');
-  var catRow = $('#catRow');
   var q = $('#q');
+  var qHero = $('#qHero');
   var searchBox = $('#searchBox');
-  var TAB_LABEL = {
-    all: '전체', new: '신제품', ceramic: '세라믹 상판', hamann: '주방가구 하드웨어'
+  var qfForm = $('#qfForm');
+  var mTabs = $$('.mtab');
+
+  var SUBDEF = {
+    door: [['', '전체'], ['시그니처', '시그니처'], ['스페셜', '스페셜'], ['엔트리', '엔트리'], ['LPM', 'LPM'], ['틴타', '틴타']],
+    himacs: [['', '전체'], ['오로라&칼라카타', '오로라'], ['솔리드', '솔리드'], ['그라나이트', '그라나이트']],
+    ceramic: [['', '전체'], ['화이트·마블', '화이트·마블'], ['베이지·트레버틴', '베이지·트레버틴'], ['그레이·블랙', '그레이·블랙'], ['포인트·판도라', '포인트·판도라']]
   };
 
-  var norm = function (s) { return (s || '').toLowerCase().replace(/\s+/g, ' '); };
-  DATA.forEach(function (p) {
-    p._h = norm([p.n, p.c, (p.cc || []).join(' '), p.s, p.g, p.d, p.m].join(' '));
-    var ni = NEWIDS.indexOf(p.id);
-    if (ni >= 0) p._nr = ni;
-  });
-
-  function countFor(k) {
-    if (k === 'all') return DATA.length;
-    if (k === 'new') return NEWIDS.length;
-    return DATA.filter(function (p) { return p.k === k; }).length;
+  function matList(t) { return MATS.filter(function (p) { return p.k === t; }); }
+  function inSub(p, sub) {
+    if (!sub) return true;
+    if (p.k === 'door' && sub === 'LPM') return p.mat === 'LPM';
+    return p._g === sub;
   }
-  /* fill tab counts */
-  tabs.forEach(function (t) {
-    var k = t.getAttribute('data-filter');
-    var n = t.querySelector('.n');
-    if (n) n.textContent = countFor(k).toLocaleString('ko-KR');
+  function subCount(mat, sub) {
+    return matList(mat).filter(function (p) { return inSub(p, sub); }).length;
+  }
+  function matFiltered() {
+    var term = mState.q ? norm(mState.q) : '';
+    if (term) return MATS.filter(function (p) { return p._h.indexOf(term) !== -1; });
+    return matList(mState.tab).filter(function (p) { return inSub(p, mState.sub); });
+  }
+
+  function buildSubs() {
+    subRow.innerHTML = '';
+    var defs = SUBDEF[mState.tab] || [['', '전체']];
+    defs.forEach(function (d) {
+      var c = el('button', 'subchip');
+      c.type = 'button';
+      c.setAttribute('data-sub', d[0]);
+      var n = subCount(mState.tab, d[0]);
+      c.innerHTML = d[1] + ' <b>' + n.toLocaleString('ko-KR') + '</b>';
+      if ((mState.sub || '') === d[0]) c.setAttribute('aria-pressed', 'true');
+      c.addEventListener('click', function () { setSub(d[0]); });
+      subRow.appendChild(c);
+    });
+  }
+
+  function swatch(p) {
+    var b = el('button', 'csw');
+    b.type = 'button';
+    b.setAttribute('data-id', p.id);
+    b.setAttribute('aria-label', p.n + ' 상세 보기');
+    var ph = el('span', 'csw-ph');
+    var pic = el('span', 'csw-im');
+    pic.setAttribute('role', 'img');
+    pic.setAttribute('aria-label', p.n);
+    paint(pic, p.img, p.sp);
+    ph.appendChild(pic);
+    if (p.k === 'door' && p._g) ph.appendChild(el('span', 'csw-b', p._g));
+    b.appendChild(ph);
+    var meta = el('span', 'csw-meta');
+    meta.appendChild(el('span', 'csw-nm', p.n));
+    if (p.c) meta.appendChild(el('span', 'csw-cd', p.c));
+    b.appendChild(meta);
+    return b;
+  }
+
+  var mRendered = 0;
+  function renderBoard(reset) {
+    var list = matFiltered();
+    if (reset) { grid.innerHTML = ''; mRendered = 0; mState.limit = PAGE; }
+    var slice = list.slice(mRendered, mState.limit);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function (p) { frag.appendChild(swatch(p)); });
+    grid.appendChild(frag);
+    mRendered = Math.min(mState.limit, list.length);
+
+    var parts = [];
+    if (mState.q) parts.push('검색 결과');
+    else {
+      parts.push(MAT_LABEL[mState.tab]);
+      if (mState.sub) parts.push(mState.sub === 'LPM' ? 'LPM' : mState.sub);
+    }
+    resText.innerHTML = parts.join(' · ') + ' <b>' + list.length.toLocaleString('ko-KR') + '</b>종';
+    empty.classList.toggle('on', list.length === 0);
+    moreBtn.hidden = mRendered >= list.length;
+    if (!moreBtn.hidden) moreTxt.textContent = (list.length - mRendered).toLocaleString('ko-KR') + '종 더 보기';
+    resText.setAttribute('aria-live', 'polite');
+  }
+
+  function syncMats() {
+    mTabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-mat') === mState.tab ? 'true' : 'false');
+    });
+    var c = mTabs.filter(function (t) { return t.getAttribute('data-mat') === mState.tab; })[0];
+    if (c) {
+      var n = c.querySelector('.mt-c');
+      if (n) n.textContent = matList(mState.tab).length.toLocaleString('ko-KR');
+    }
+  }
+  function setMat(k, opts) {
+    mState.tab = k;
+    mState.sub = '';
+    clearQuery();
+    syncMats();
+    buildSubs();
+    renderBoard(true);
+    if (opts && opts.scroll) goToProducts();
+  }
+  function setSub(s) {
+    mState.sub = s;
+    clearQuery();
+    buildSubs();
+    renderBoard(true);
+  }
+
+  mTabs.forEach(function (t) {
+    t.addEventListener('click', function () { setMat(t.getAttribute('data-mat')); });
+  });
+  moreBtn.addEventListener('click', function () { mState.limit += PAGE; renderBoard(false); });
+
+  /* search — hero field and board field share one query (materials) */
+  function syncSearchInputs(v, from) {
+    if (q && q !== from) q.value = v;
+    if (qHero && qHero !== from) qHero.value = v;
+    if (searchBox) searchBox.classList.toggle('filled', !!v);
+    if (qfForm) qfForm.classList.toggle('filled', !!v);
+  }
+  function applyQuery(raw, from) {
+    var v = (raw || '').trim();
+    mState.q = v;
+    syncSearchInputs(v, from);
+    renderBoard(true);
+  }
+  function clearQuery() {
+    if (!mState.q && !(q && q.value) && !(qHero && qHero.value)) return;
+    mState.q = '';
+    syncSearchInputs('');
+  }
+  var qTimer = null;
+  if (q) q.addEventListener('input', function () {
+    searchBox.classList.toggle('filled', !!q.value);
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { applyQuery(q.value, q); }, 130);
+  });
+  if (qHero) {
+    var hTimer = null;
+    qHero.addEventListener('input', function () {
+      if (qfForm) qfForm.classList.toggle('filled', !!qHero.value);
+      clearTimeout(hTimer);
+      var v = qHero.value;
+      hTimer = setTimeout(function () { applyQuery(v, qHero); }, 250);
+    });
+    if (qfForm) qfForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(hTimer);
+      applyQuery(qHero.value, qHero);
+      if (document.activeElement === qHero) qHero.blur();
+      requestAnimationFrame(function () { requestAnimationFrame(goToProducts); });
+    });
+  }
+  var qClear = $('#qClear');
+  if (qClear) qClear.addEventListener('click', function () {
+    applyQuery('');
+    if (q) q.focus();
   });
 
-  function filtered() {
-    var term = state.q ? norm(state.q) : '';
-    if (term) return DATA.filter(function (p) { return p._h.indexOf(term) !== -1; });
-    /* 신제품 — 새로 들어온 순서대로 */
-    if (state.tab === 'new') {
-      return DATA.filter(function (p) { return p._nr != null; })
+  /* ============================================================
+     3. HARDWARE (보조 영역)
+     ============================================================ */
+  var hwState = { tab: 'all', sub: '', cat: '', q: '', limit: 36 };
+  var hwGrid = $('#hwGrid');
+  var hwEmpty = $('#hwEmpty');
+  var hwRes = $('#hwResText');
+  var hwMore = $('#hwMore');
+  var hwMoreTxt = $('#hwMoreTxt');
+  var hwSubRow = $('#hwSubRow');
+  var hwCatRow = $('#hwCatRow');
+  var hwQ = $('#hwQ');
+  var hwBuilt = false;
+  var hwBody = $('#hwBody');
+  var hwToggle = $('#hwToggle');
+
+  function hwFiltered() {
+    var term = hwState.q ? norm(hwState.q) : '';
+    if (term) return HW.filter(function (p) { return p._h.indexOf(term) !== -1; });
+    if (hwState.tab === 'new') {
+      return HW.filter(function (p) { return p._nr != null; })
         .sort(function (a, b) { return a._nr - b._nr; });
     }
-    return DATA.filter(function (p) {
-      if (state.tab !== 'all' && p.k !== state.tab) return false;
-      if (state.sub && p.s !== state.sub) return false;
-      if (state.cat && p.g !== state.cat) return false;
+    return HW.filter(function (p) {
+      if (hwState.sub && p.s !== hwState.sub) return false;
+      if (hwState.cat && p.g !== hwState.cat) return false;
       return true;
     });
   }
 
-  function el(tag, cls, txt) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (txt != null) e.textContent = txt;
-    return e;
-  }
-
-  function card(p, idx) {
-    var b = el('button', 'card' + (p.k !== 'hamann' ? ' paint' : ''));
+  function card(p) {
+    var b = el('button', 'card');
     b.type = 'button';
     b.setAttribute('data-id', p.id);
     b.setAttribute('aria-label', p.n + ' 상세 보기');
-
     var ph = el('span', 'ph');
     var img = document.createElement('img');
     img.alt = p.n;
@@ -236,380 +382,177 @@
     img.addEventListener('load', function () { img.classList.add('loaded'); });
     if (img.complete) img.classList.add('loaded');
     ph.appendChild(img);
-    if (p.k !== 'hamann') {
-      ph.appendChild(el('span', 'bdg gold', '세라믹'));
-    } else if (p.mark) {
-      ph.appendChild(el('span', 'bdg', p.mark));
-    }
+    if (p.mark) ph.appendChild(el('span', 'bdg', p.mark));
     ph.appendChild(el('span', 'go', '자세히 보기'));
     b.appendChild(ph);
-
     var meta = el('span', 'meta');
-    meta.appendChild(el('span', 'cat', p.k === 'hamann' ? p.s : (p.g || '')));
+    meta.appendChild(el('span', 'cat', p.s));
     meta.appendChild(el('span', 'nm', p.n));
     if (p.c) meta.appendChild(el('span', 'cd', p.c));
-    else if (p.d) meta.appendChild(el('span', 'sub', p.d));
     b.appendChild(meta);
     return b;
   }
 
-  var rendered = 0;
-  function render(reset) {
-    var list = filtered();
-    if (reset) {
-      grid.innerHTML = '';
-      rendered = 0;
-      state.limit = PAGE;
-    }
-    var slice = list.slice(rendered, state.limit);
+  var hwRendered = 0;
+  function renderHW(reset) {
+    var list = hwFiltered();
+    if (reset) { hwGrid.innerHTML = ''; hwRendered = 0; hwState.limit = 36; }
+    var slice = list.slice(hwRendered, hwState.limit);
     var frag = document.createDocumentFragment();
     slice.forEach(function (p) { frag.appendChild(card(p)); });
-    grid.appendChild(frag);
-    rendered = Math.min(state.limit, list.length);
+    hwGrid.appendChild(frag);
+    hwRendered = Math.min(hwState.limit, list.length);
 
-    /* result text */
-    var label = state.q ? '검색 결과' : TAB_LABEL[state.tab] || '전체';
+    var label = hwState.q ? '검색 결과' : (hwState.tab === 'new' ? '신제품' : '주방 하드웨어');
     var parts = [];
-    if (state.sub && !state.q) parts.push(state.sub);
-    if (state.cat && !state.q) parts.push(state.cat);
-    resText.innerHTML = label + (parts.length ? ' · ' + parts.join(' · ') : '') +
+    if (hwState.sub && !hwState.q) parts.push(hwState.sub);
+    if (hwState.cat && !hwState.q) parts.push(hwState.cat);
+    hwRes.innerHTML = label + (parts.length ? ' · ' + parts.join(' · ') : '') +
       ' <b>' + list.length.toLocaleString('ko-KR') + '</b>종';
-    empty.classList.toggle('on', list.length === 0);
-
-    moreBtn.hidden = rendered >= list.length;
-    if (!moreBtn.hidden) {
-      moreTxt.textContent = (list.length - rendered).toLocaleString('ko-KR') + '종 더 보기';
-    }
-    /* announce for screen readers */
-    resText.setAttribute('aria-live', 'polite');
+    hwEmpty.classList.toggle('on', list.length === 0);
+    hwMore.hidden = hwRendered >= list.length;
+    if (!hwMore.hidden) hwMoreTxt.textContent = (list.length - hwRendered).toLocaleString('ko-KR') + '종 더 보기';
   }
 
-  function buildSubs() {
-    subRow.innerHTML = '';
+  function buildHWSubs() {
+    hwSubRow.innerHTML = '';
     var base = el('button', 'chip');
     base.type = 'button';
     base.setAttribute('data-sub', '');
-    base.innerHTML = '전체 <b>' + DATA.filter(function (p) { return p.k === 'hamann'; }).length.toLocaleString('ko-KR') + '</b>';
-    if (!state.sub) base.setAttribute('aria-pressed', 'true');
-    base.addEventListener('click', function () { setSub(''); });
-    subRow.appendChild(base);
+    base.innerHTML = '전체 <b>' + HW.length.toLocaleString('ko-KR') + '</b>';
+    if (!hwState.sub) base.setAttribute('aria-pressed', 'true');
+    base.addEventListener('click', function () { setHWSub(''); });
+    hwSubRow.appendChild(base);
     META.subs.forEach(function (s) {
       var c = el('button', 'chip');
       c.type = 'button';
       c.setAttribute('data-sub', s);
       c.innerHTML = s + ' <b>' + (META.subcount[s] || 0) + '</b>';
-      if (state.sub === s) c.setAttribute('aria-pressed', 'true');
-      c.addEventListener('click', function () { setSub(s); });
-      subRow.appendChild(c);
+      if (hwState.sub === s) c.setAttribute('aria-pressed', 'true');
+      c.addEventListener('click', function () { setHWSub(s); });
+      hwSubRow.appendChild(c);
     });
-    /* keep the selected category in view after a re-render (mobile chips) */
-    if (state.sub) {
+    if (hwState.sub) {
       var act = null;
-      $$('.chip', subRow).forEach(function (c) {
-        if (c.getAttribute('data-sub') === state.sub) act = c;
+      $$('.chip', hwSubRow).forEach(function (c) {
+        if (c.getAttribute('data-sub') === hwState.sub) act = c;
       });
-      if (act && subRow.scrollWidth > subRow.clientWidth + 4) {
-        var r = act.getBoundingClientRect(), pr = subRow.getBoundingClientRect();
-        subRow.scrollLeft += (r.left - pr.left) - 16;
+      if (act && hwSubRow.scrollWidth > hwSubRow.clientWidth + 4) {
+        var r = act.getBoundingClientRect(), pr = hwSubRow.getBoundingClientRect();
+        hwSubRow.scrollLeft += (r.left - pr.left) - 16;
       }
     }
   }
-
-  function buildCats() {
-    catRow.innerHTML = '';
-    if (!state.sub) { catRow.hidden = true; return; }
+  function buildHWCats() {
+    hwCatRow.innerHTML = '';
+    if (!hwState.sub) { hwCatRow.hidden = true; return; }
     var cats = {};
-    DATA.forEach(function (p) { if (p.s === state.sub) cats[p.g] = (cats[p.g] || 0) + 1; });
+    HW.forEach(function (p) { if (p.s === hwState.sub) cats[p.g] = (cats[p.g] || 0) + 1; });
     var keys = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
-    if (keys.length < 2) { catRow.hidden = true; return; }
-    catRow.hidden = false;
+    if (keys.length < 2) { hwCatRow.hidden = true; return; }
+    hwCatRow.hidden = false;
     var all = el('button', 'chip');
     all.type = 'button';
     all.innerHTML = '전체';
-    if (!state.cat) all.setAttribute('aria-pressed', 'true');
-    all.addEventListener('click', function () { setCat(''); });
-    catRow.appendChild(all);
+    if (!hwState.cat) all.setAttribute('aria-pressed', 'true');
+    all.addEventListener('click', function () { hwState.cat = ''; buildHWCats(); renderHW(true); });
+    hwCatRow.appendChild(all);
     keys.forEach(function (k) {
       var c = el('button', 'chip');
       c.type = 'button';
-      c.setAttribute('data-cat', k);
       c.innerHTML = k + ' <b>' + cats[k] + '</b>';
-      if (state.cat === k) c.setAttribute('aria-pressed', 'true');
-      c.addEventListener('click', function () { setCat(k); });
-      catRow.appendChild(c);
+      if (hwState.cat === k) c.setAttribute('aria-pressed', 'true');
+      c.addEventListener('click', function () { hwState.cat = k; buildHWCats(); renderHW(true); });
+      hwCatRow.appendChild(c);
     });
   }
-
-  function syncChips() {
-    $$('.chip', subRow).forEach(function (c) {
-      c.setAttribute('aria-pressed', c.getAttribute('data-sub') === state.sub ? 'true' : 'false');
+  function setHWTab(k) {
+    hwState.tab = k; hwState.sub = ''; hwState.cat = '';
+    clearHWQuery();
+    $$('[data-hw-tab]').forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-hw-tab') === k ? 'true' : 'false');
     });
-    $$('.chip', catRow).forEach(function (c) {
-      c.setAttribute('aria-pressed', state.cat && c.getAttribute('data-cat') === state.cat ? 'true' : 'false');
+    $('#chipwrap').hidden = k !== 'all';
+    buildHWSubs(); buildHWCats(); renderHW(true);
+  }
+  function setHWSub(s) {
+    hwState.sub = s; hwState.cat = '';
+    clearHWQuery();
+    buildHWSubs(); buildHWCats(); renderHW(true);
+  }
+  function clearHWQuery() {
+    hwState.q = '';
+    if (hwQ) hwQ.value = '';
+    var b = $('#hwSearchBox');
+    if (b) b.classList.remove('filled');
+  }
+  function hwBuild() {
+    if (hwBuilt) return;
+    hwBuilt = true;
+    $$('[data-hw-tab]').forEach(function (t) {
+      t.addEventListener('click', function () { setHWTab(t.getAttribute('data-hw-tab')); });
     });
-  }
-
-  function buildSide() {
-    if (!sideList) return;
-    sideList.innerHTML = '';
-
-    var nw = el('button', 'srow snew');
-    nw.type = 'button';
-    nw.setAttribute('data-side', 'new');
-    nw.innerHTML = '<span>신제품 <i class="nwtag">NEW</i></span><b>' +
-      NEWIDS.length.toLocaleString('ko-KR') + '</b>';
-    nw.addEventListener('click', function () { setTab('new'); });
-    sideList.appendChild(nw);
-
-    var all = el('button', 'srow');
-    all.type = 'button';
-    all.setAttribute('data-side', 'all');
-    all.appendChild(el('span', null, '전체'));
-    all.appendChild(el('b', null, DATA.length.toLocaleString('ko-KR')));
-    all.addEventListener('click', function () { setTab('all'); });
-    sideList.appendChild(all);
-
-    var cer = el('button', 'srow');
-    cer.type = 'button';
-    cer.setAttribute('data-side', 'ceramic');
-    cer.appendChild(el('span', null, '세라믹 상판'));
-    cer.appendChild(el('b', null, countFor('ceramic').toLocaleString('ko-KR')));
-    cer.addEventListener('click', function () { setTab('ceramic'); });
-    sideList.appendChild(cer);
-
-    var grp = el('button', 'cs-group');
-    grp.type = 'button';
-    grp.setAttribute('data-side', 'hamann');
-    grp.appendChild(el('span', null, '주방가구 하드웨어'));
-    grp.appendChild(el('b', null, countFor('hamann').toLocaleString('ko-KR')));
-    grp.addEventListener('click', function () { setTab('hamann'); });
-    sideList.appendChild(grp);
-
-    META.subs.forEach(function (s) {
-      var r = el('button', 'srow');
-      r.type = 'button';
-      r.setAttribute('data-side', 'sub');
-      r.setAttribute('data-sub', s);
-      r.appendChild(el('span', null, s));
-      r.appendChild(el('b', null, String(META.subcount[s] || 0)));
-      r.addEventListener('click', function () { pickSub(s); });
-      sideList.appendChild(r);
-    });
-  }
-
-  function pickSub(s) {
-    if (state.tab !== 'hamann') setTab('hamann', { keepSub: true });
-    setSub(s);
-  }
-
-  function syncSide() {
-    if (!sideList) return;
-    $$('[data-side]', sideList).forEach(function (r) {
-      var k = r.getAttribute('data-side');
-      var on = false;
-      if (k === 'all') on = state.tab === 'all' && !state.q;
-      else if (k === 'new') on = state.tab === 'new';
-      else if (k === 'ceramic') on = state.tab === 'ceramic';
-      else if (k === 'hamann') on = state.tab === 'hamann' && !state.sub && !state.cat;
-      else if (k === 'sub') on = state.tab === 'hamann' && r.getAttribute('data-sub') === state.sub;
-      r.setAttribute('aria-current', on ? 'true' : 'false');
-    });
-    var cur = $('[aria-current="true"]', sideList);
-    if (cur && sideList.scrollHeight > sideList.clientHeight + 4) {
-      var top = cur.offsetTop, h = cur.offsetHeight;
-      var st = sideList.scrollTop, ch = sideList.clientHeight;
-      if (top < st || top + h > st + ch) sideList.scrollTop = top - ch / 2 + h / 2;
-    }
-  }
-
-  function setTab(k, opts) {
-    state.tab = k;
-    if (!opts || !opts.keepSub) { state.sub = ''; state.cat = ''; }
-    clearQuery();
-    tabs.forEach(function (t) {
-      t.setAttribute('aria-selected', t.getAttribute('data-filter') === k ? 'true' : 'false');
-    });
-    /* chips only for the hamann collection */
-    var showChips = (k === 'hamann');
-    $('#chipwrap').hidden = !showChips;
-    buildSubs();
-    buildCats();
-    syncSide();
-    syncCatBtn();
-    render(true);
-    syncViewHistory();
-  }
-  function setSub(s) {
-    state.sub = s; state.cat = '';
-    clearQuery();
-    buildSubs(); buildCats(); syncSide(); syncCatBtn(); render(true);
-    syncViewHistory();
-  }
-  function setCat(c) {
-    state.cat = c;
-    clearQuery();
-    syncChips(); syncCatBtn(); render(true);
-    syncViewHistory();
-  }
-
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { setTab(t.getAttribute('data-filter')); });
-  });
-  moreBtn.addEventListener('click', function () {
-    state.limit += PAGE;
-    render(false);
-  });
-
-  /* ---- search: products bar + mobile hero field share one query ---- */
-  var qHero = $('#qHero');
-  var qfForm = $('#qfForm');
-
-  function syncSearchInputs(v, from) {
-    if (q && q !== from) q.value = v;
-    if (qHero && qHero !== from) qHero.value = v;
-    if (searchBox) searchBox.classList.toggle('filled', !!v);
-    if (qfForm) qfForm.classList.toggle('filled', !!v);
-  }
-
-  function applyQuery(raw, from) {
-    var v = (raw || '').trim();
-    state.q = v;
-    syncSearchInputs(v, from);
-    if (v && state.tab !== 'all') {
-      state.tab = 'all'; state.sub = ''; state.cat = '';
-      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
-      buildSubs(); buildCats(); syncSide();
-    }
-    /* categories belong to browsing; hide the chip rows while a query is active */
-    $('#chipwrap').hidden = v ? true : (state.tab !== 'hamann');
-    syncCatBtn();
-    render(true);
-    syncViewHistory();
-  }
-
-  function clearQuery() {
-    if (!state.q && !(q && q.value) && !(qHero && qHero.value)) return;
-    state.q = '';
-    syncSearchInputs('');
-  }
-
-  var qTimer = null;
-  if (q) {
-    q.addEventListener('input', function () {
-      searchBox.classList.toggle('filled', !!q.value);
-      clearTimeout(qTimer);
-      qTimer = setTimeout(function () { applyQuery(q.value, q); }, 130);
-    });
-  }
-
-  /* hero search: filter live as you type, but never move the page or drop the
-     keyboard while typing — a Korean jamo like ㅅ has to be able to grow into
-     수도. The page only jumps to the results on an explicit submit
-     (Enter / the phone keyboard's search key / the 검색 button). */
-  if (qHero) {
-    var heroTimer = null;
-    qHero.addEventListener('input', function () {
-      if (qfForm) qfForm.classList.toggle('filled', !!qHero.value);
-      clearTimeout(heroTimer);
-      var v = qHero.value;
-      heroTimer = setTimeout(function () { applyQuery(v, qHero); }, 250);
-    });
-    if (qfForm) qfForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      clearTimeout(heroTimer);
-      applyQuery(qHero.value, qHero);
-      if (document.activeElement === qHero) qHero.blur();
-      requestAnimationFrame(function () { requestAnimationFrame(goToProducts); });
-    });
-  }
-
-  var qClear = $('#qClear');
-  if (qClear) qClear.addEventListener('click', function () {
-    applyQuery('');
-    if (q) q.focus();
-  });
-
-  /* ---- mobile category sheet ---- */
-  var sheet = $('#catSheet');
-  var sheetList = $('#sheetList');
-  var catOpen = $('#catOpen');
-
-  function buildSheet() {
-    if (!sheetList) return;
-    var list = sheetList;
-    list.innerHTML = '';
-    function row(label, count, current, onPick, cls) {
-      var b = el('button', 'srow' + (cls ? ' ' + cls : ''));
-      b.type = 'button';
-      b.appendChild(el('span', null, label));
-      if (count != null) b.appendChild(el('b', null, typeof count === 'number' ? count.toLocaleString('ko-KR') : count));
-      b.setAttribute('aria-current', current ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        onPick();
-        closeSheet();
-        goToProducts();
+    hwMore.addEventListener('click', function () { hwState.limit += 36; renderHW(false); });
+    if (hwQ) {
+      var t = null;
+      hwQ.addEventListener('input', function () {
+        var b = $('#hwSearchBox');
+        if (b) b.classList.toggle('filled', !!hwQ.value);
+        clearTimeout(t);
+        t = setTimeout(function () { hwState.q = hwQ.value.trim(); renderHW(true); }, 140);
       });
-      list.appendChild(b);
     }
-    row('신제품', countFor('new'), state.tab === 'new', function () { setTab('new'); }, 'snew');
-    row('세라믹 상판', countFor('ceramic'), state.tab === 'ceramic', function () { setTab('ceramic'); });
-    var g = el('div', 'cs-group');
-    g.appendChild(el('span', null, '주방가구 하드웨어'));
-    g.appendChild(el('b', null, countFor('hamann').toLocaleString('ko-KR')));
-    list.appendChild(g);
-    row('전체', countFor('hamann'), state.tab === 'hamann' && !state.sub && !state.cat, function () { setTab('hamann'); });
-    META.subs.forEach(function (s) {
-      row(s, META.subcount[s] || 0, state.tab === 'hamann' && state.sub === s, function () { pickSub(s); });
-    });
-    var sc = $('#sheetCount');
-    if (sc) sc.textContent = META.subs.length + '개 분류 · ' + DATA.length.toLocaleString('ko-KR') + '종';
+    var hwClear = $('#hwQClear');
+    if (hwClear) hwClear.addEventListener('click', function () { clearHWQuery(); renderHW(true); if (hwQ) hwQ.focus(); });
+    var nw = $('[data-hw-tab="new"] .n');
+    if (nw) nw.textContent = NEWIDS.length.toLocaleString('ko-KR');
+    var al = $('[data-hw-tab="all"] .n');
+    if (al) al.textContent = HW.length.toLocaleString('ko-KR');
+    buildHWSubs(); buildHWCats(); renderHW(true);
   }
+  function openHW(scroll) {
+    if (!hwBody) return;
+    if (hwBody.hidden) {
+      hwBody.hidden = false;
+      hwToggle.setAttribute('aria-expanded', 'true');
+      hwToggle.classList.add('open');
+      var t = hwToggle.querySelector('.hw-arrow-t');
+      if (t) t.textContent = '접기';
+      hwBuild();
+    }
+    if (scroll) {
+      var y = hwToggle.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 70;
+      window.scrollTo({ top: y > 0 ? y : 0, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  if (hwToggle) hwToggle.addEventListener('click', function () {
+    if (hwBody.hidden) { openHW(false); return; }
+    hwBody.hidden = true;
+    hwToggle.setAttribute('aria-expanded', 'false');
+    hwToggle.classList.remove('open');
+    var t = hwToggle.querySelector('.hw-arrow-t');
+    if (t) t.textContent = '펼쳐보기';
+  });
 
-  function openSheet(opener) {
-    if (!sheet) return;
-    sheetOpener = opener || document.activeElement;
-    buildSheet();
-    sheet.classList.add('open');
-    sheet.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lock');
-    openHist(sheet, 'sheet');
-    var f = $('#sheetClose');
-    if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 80);
-  }
-  function closeSheet() {
-    if (!sheet || !sheet.classList.contains('open')) return;
-    sheet.classList.remove('open');
-    sheet.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lock');
-    if (sheetOpener && sheetOpener.focus) sheetOpener.focus({ preventScroll: true });
-    sheetOpener = null;
-    closeHist(sheet);
-  }
-  var sheetOpener = null;
-  if (catOpen) catOpen.addEventListener('click', function () { openSheet(catOpen); });
-  var qfAll = $('#qfAll');
-  if (qfAll) qfAll.addEventListener('click', function () { openSheet(qfAll); });
-  var sheetClose = $('#sheetClose');
-  if (sheetClose) sheetClose.addEventListener('click', closeSheet);
-  if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
-
-  /* mark the category button when a category is chosen */
-  function syncCatBtn() {
-    if (!catOpen) return;
-    catOpen.classList.toggle('on', state.tab !== 'all');
-  }
-
-  /* jump links (hero / category cards / mobile quick chips) */
+  /* ============================================================
+     4. JUMP LINKS (hero chips · showroom cards)
+     ============================================================ */
   $$('[data-jump]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var parts = a.getAttribute('data-jump').split('|');
-      setTab(parts[0] || 'all');
-      if (parts[1]) setSub(parts[1]);
-      if (parts[2]) setCat(parts[2]);
-      closeSheet();
-      goToProducts();
+      var k = parts[0] || 'door';
+      if (k === 'hamann' || k === 'new' || k === 'all') {
+        openHW(true);
+        if (k === 'hamann') { setHWTab('all'); if (parts[1]) setHWSub(parts[1]); }
+        else setHWTab(k);
+        return;
+      }
+      setMat(k, { scroll: true });
     });
+  });
+  $$('[data-hw]').forEach(function (a) {
+    a.addEventListener('click', function () { openHW(true); });
   });
 
   /* header search */
@@ -625,9 +568,12 @@
   });
 
   /* ============================================================
-     3. MODALS
+     5. MODAL
      ============================================================ */
   var lastFocus = null;
+  var pModal = $('#pModal');
+  var currentP = null;
+
   function openModal(m) {
     lastFocus = document.activeElement;
     m.classList.add('open');
@@ -654,33 +600,46 @@
     if (e.key === 'Escape') {
       var m = $('.modal.open');
       if (m) closeModal(m);
-      closeSheet();
       if (drawer.classList.contains('open')) closeDrawer();
     }
     if (e.key === 'Tab') {
-      var m2 = $('.modal.open') || $('.sheet.open');
+      var m2 = $('.modal.open');
       if (!m2) return;
-      var f = $$('button, [href], input, select, textarea', m2).filter(function (el) { return el.offsetParent !== null; });
+      var f = $$('button, [href], input, select, textarea', m2).filter(function (x) { return x.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  window.addEventListener('popstate', function () {
+    if (HIST.skip) { HIST.skip = false; return; }
+    var m = $('.modal.open');
+    if (m) { m._hist = false; closeModal(m); return; }
+    if (drawer.classList.contains('open')) { drawer._hist = false; closeDrawer(); }
+  });
 
-  var P = {};
-  DATA.forEach(function (p) { P[p.id] = p; });
-  var pModal = $('#pModal');
-  var currentP = null;
+  function crumbFor(p) {
+    if (p.k === 'door') return '한솔 스토리보드 · ' + (p._g || '');
+    if (p.k === 'himacs') return 'LX 하이막스 · ' + (p._g || '');
+    if (p.k === 'ceramic') return p.g || '세라믹 상판';
+    return p.s + (p.g ? ' · ' + p.g : '');
+  }
+  function noteFor(p) {
+    if (p.k === 'door') return '※ 한솔홈데코 스토리보드 정품입니다. 색상·사이즈는 제조사 사정에 따라 다를 수 있으며, 재고·납기·단가는 견적 시 확인해 드립니다.';
+    if (p.k === 'himacs') return '※ LX 하우시스 하이막스 정품입니다. 화면의 색은 모니터 환경에 따라 실물과 차이가 있을 수 있으니, 실물 샘플로 확인해 드립니다.';
+    if (p.k === 'ceramic') return '※ 사진은 실제 시공·제작 현장에서 촬영한 것입니다. 화면의 색은 모니터 환경에 따라 실물과 차이가 있을 수 있습니다.';
+    return '※ 정품입니다. 색상·사이즈는 제조사 사정에 따라 다를 수 있으며, 재고·납기는 견적 시 확인해 드립니다.';
+  }
 
   function fillProduct(p) {
     currentP = p;
     var wrap = $('#pImgWrap');
-    wrap.className = 'modal-img' + (p.k !== 'hamann' ? ' paint' : '');
+    wrap.className = 'modal-img' + (p.k === 'ceramic' ? ' paint' : '');
     var img = $('#pImg');
-    img.src = p.img;
-    img.alt = p.n;
-    $('#pCrumb').textContent = p.k === 'hamann' ? (p.s + (p.g ? ' · ' + p.g : '')) : p.g;
+    img.setAttribute('aria-label', p.n);
+    paint(img, p.img, p.sp);
+    $('#pCrumb').textContent = crumbFor(p);
     $('#pName').textContent = p.n;
     $('#pEn').textContent = p.m && p.m !== p.n ? p.m : '';
     var codes = (p.cc && p.cc.length ? p.cc : (p.c ? [p.c] : []));
@@ -689,23 +648,20 @@
     codes.slice(0, 3).forEach(function (c) { cw.appendChild(el('span', null, c)); });
     cw.hidden = codes.length === 0;
 
-    /* 상세 사진이 있는 제품은 작은 사진을 눌러 크게 본다 */
     var gal = $('#pGal');
     if (gal) {
       gal.innerHTML = '';
-      var shots = [p.img].concat(p.gal || []);
-      shots.forEach(function (src, i) {
+      var shots = [{ src: p.img, sp: p.sp }].concat(p.gal || []);
+      shots.forEach(function (shot, i) {
         var b = el('button', 'gth');
         b.type = 'button';
-        b.setAttribute('aria-label', (i === 0 ? '대표 사진' : '상세 사진 ' + i) + ' 크게 보기');
+        b.setAttribute('aria-label', (i === 0 ? '대표 사진' : '시공 사진 ' + i) + ' 크게 보기');
         b.setAttribute('aria-current', i === 0 ? 'true' : 'false');
-        var im = document.createElement('img');
-        im.src = src;
-        im.alt = '';
-        im.loading = 'lazy';
+        var im = el('span', 'gth-im');
+        paint(im, shot.src, shot.sp);
         b.appendChild(im);
         b.addEventListener('click', function () {
-          img.src = src;
+          paint(img, shot.src, shot.sp);
           $$('.gth', gal).forEach(function (o) {
             o.setAttribute('aria-current', o === b ? 'true' : 'false');
           });
@@ -731,19 +687,22 @@
       dl.appendChild(d);
     });
     dl.hidden = !(p.sp && p.sp.length);
-    $('#pNote').textContent = p.k === 'hamann'
-      ? '※ 정품입니다. 색상·사이즈는 제조사 사정에 따라 다를 수 있으며, 재고·납기는 견적 시 확인해 드립니다.'
-      : '※ 사진은 실제 시공·제작 현장에서 촬영한 것입니다. 화면의 색은 모니터 환경에 따라 실물과 차이가 있을 수 있습니다.';
+    $('#pNote').textContent = noteFor(p);
   }
 
-  grid.addEventListener('click', function (e) {
-    var c = e.target.closest('.card');
-    if (!c) return;
-    var p = P[c.getAttribute('data-id')];
-    if (!p) return;
-    fillProduct(p);
-    openModal(pModal);
-  });
+  function bindGrid(g) {
+    if (!g) return;
+    g.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-id]');
+      if (!c) return;
+      var p = P[c.getAttribute('data-id')];
+      if (!p) return;
+      fillProduct(p);
+      openModal(pModal);
+    });
+  }
+  bindGrid(grid);
+  bindGrid(hwGrid);
 
   $('#pQuote').addEventListener('click', function () {
     if (!currentP) return;
@@ -761,25 +720,22 @@
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       });
     }
-    /* 모달을 닫으며 되돌린 히스토리가 스크롤 위치를 복원하므로, 그 복원 뒤에 이동한다 */
     window.addEventListener('popstate', goQuote);
     window.setTimeout(goQuote, 600);
     setTimeout(function () { $('#fMemo').focus({ preventScroll: true }); }, reduce ? 0 : 640);
   });
 
   /* ============================================================
-     4. QUOTE BUILDER
+     6. QUOTE BUILDER
      ============================================================ */
   var form = $('#quoteForm');
   var phoneField = $('#phoneField');
   var result = $('#result');
 
-  /* 카톡 오픈채팅방 · 문자·메일 주소 */
   var KAKAO_ROOM = 'https://open.kakao.com/o/sFq6pM0i';
   var SMS_NO = '01097623000';
   var MAIL_TO = 'cnm3000@naver.com';
 
-  /* ---------- 안내 토스트 ---------- */
   var toastEl = $('#shareToast');
   var toastTxt = $('#shareToastTxt');
   var toastTimer = null;
@@ -797,7 +753,6 @@
     }, 5200);
   }
 
-  /* ---------- 클립보드 복사 (구형·카톡 인앱은 execCommand 폴백) ---------- */
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -815,30 +770,24 @@
     document.body.removeChild(ta);
     return ok;
   }
-
   function copyText(text, done) {
     function fallback() { done(legacyCopy(text)); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
     } else fallback();
   }
-
-  /* ---------- 문자·메일 주소 만들기 ---------- */
   function isIOS() {
     var ua = navigator.userAgent || '';
     return /iPad|iPhone|iPod/.test(ua) ||
       (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
   }
   function smsHref(body) {
-    /* iOS는 sms:번호&body=, 안드로이드는 sms:번호?body= */
     return 'sms:' + SMS_NO + (isIOS() ? '&body=' : '?body=') + encodeURIComponent(body);
   }
   function mailHref(body, item) {
     return 'mailto:' + MAIL_TO + '?subject=' +
       encodeURIComponent('[블룸] 견적 문의 — ' + item) + '&body=' + encodeURIComponent(body);
   }
-
-  /* ---------- 입력값으로 문의 문구 만들기 (연락처 9~11자리 검증) ---------- */
   function buildBody() {
     var phone = $('#fPhone').value.replace(/[^0-9]/g, '');
     var ok = phone.length >= 9 && phone.length <= 11;
@@ -862,56 +811,42 @@
     result.classList.add('on');
     return { body: body, item: item };
   }
-
   function revealResult() {
     result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }
-
-  /* ---------- 1단계 바로 보내기 ---------- */
   function sendQuote(ch) {
-    /* 카톡은 클릭 순간 새 창을 먼저 열어야 팝업 차단에 걸리지 않는다 */
     var win = null;
     if (ch === 'kakao') {
       try { win = window.open('about:blank', '_blank'); } catch (err) { win = null; }
     }
-
-    var q = buildBody();
-    if (!q) {
+    var r = buildBody();
+    if (!r) {
       if (win) { try { win.close(); } catch (err) { } }
       return;
     }
     revealResult();
-
     if (ch === 'kakao') {
       if (win) {
-        try {
-          win.location.replace(KAKAO_ROOM);
-          win.opener = null;
-        } catch (err) { win = null; }
+        try { win.location.replace(KAKAO_ROOM); win.opener = null; }
+        catch (err) { win = null; }
       }
-      copyText(q.body, function (ok) {
+      copyText(r.body, function (ok) {
         if (ok && win) showToast('문의 내용이 복사됐어요! 카톡방에 붙여넣기 후 전송해 주세요.');
         else if (ok) showToast('문의 내용이 복사됐어요! 아래 「카톡방 열기」를 눌러 붙여넣기 해 주세요.');
         else showToast('문구를 복사하지 못했어요. 아래 보낼 문구를 길게 눌러 복사해 주세요.');
       });
       return;
     }
-
     if (ch === 'sms') {
-      var sh = smsHref(q.body);
       showToast('문자 앱에 문구가 채워졌어요. 그대로 전송해 주세요.');
-      window.location.href = sh;
+      window.location.href = smsHref(r.body);
       return;
     }
-
     showToast('메일 앱에 문구가 채워졌어요. 그대로 전송해 주세요.');
-    window.location.href = mailHref(q.body, q.item);
+    window.location.href = mailHref(r.body, r.item);
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    sendQuote('kakao');
-  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); sendQuote('kakao'); });
   $('#smsSendBtn').addEventListener('click', function () { sendQuote('sms'); });
   $('#mailSendBtn').addEventListener('click', function () { sendQuote('mail'); });
   $('#fPhone').addEventListener('input', function () { phoneField.classList.remove('bad'); });
@@ -920,9 +855,9 @@
     var btn = this, t = btn.textContent;
     var text = $('#msg').value;
     if (!text) {
-      var q = buildBody();
-      if (!q) return;
-      text = q.body;
+      var r = buildBody();
+      if (!r) return;
+      text = r.body;
       revealResult();
     }
     copyText(text, function (ok) {
@@ -948,22 +883,17 @@
   });
 
   /* ============================================================
-     5. INIT
+     7. INIT
      ============================================================ */
   var yr = $('#year');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  buildSide();
-
-  /* mobile quick find: category total */
-  var qfAllN = $('#qfAllN');
-  if (qfAllN) qfAllN.textContent = META.subs.length;
-
-  /* legacy site photos (hero) */
   $$('[data-old]').forEach(function (im) {
     var src = (window.IMG_OLD || {})[im.getAttribute('data-old')];
     if (src) im.src = src;
   });
 
-  setTab('all');
+  syncMats();
+  buildSubs();
+  renderBoard(true);
 })();
