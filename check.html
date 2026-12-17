@@ -1657,7 +1657,7 @@ pre#specPreview{
     if (imgs.length) {
       var grid = fdEl('div', 'fd-imgs');
       imgs.forEach(function (fn, i) {
-        var cap = (imgs.length === 1) ? '윁면·전면 도면 · 눌러서 확대' : (i === 0 ? '전면 도면 · 눌러서 확대' : '상단 도면 · 눌러서 확대');
+        var cap = (imgs.length === 1) ? '윗면·전면 도면 · 눌러서 확대' : (i === 0 ? '전면 도면 · 눌러서 확대' : '상단 도면 · 눌러서 확대');
         var b = fdEl('button', 'fd-img' + (imgs.length === 1 ? ' wide' : ''));
         b.type = 'button';
         b.setAttribute('aria-label', (entry.model || '냉장고') + ' ' + cap);
