@@ -501,7 +501,7 @@ pre#specPreview{
   </section>
 
   <!-- 도어 · 상판 컬러 고르기 (한솔스토리보드 · LX 하이막스 · 블룸세라믹) -->
-  <section class="card" aria-labelledby="detailTitle">
+  <section class="card" id="color-pick-card" aria-labelledby="detailTitle">
     <h2 class="card-title" id="detailTitle"><span class="bar"></span>도어 · 상판 컬러 고르기</h2>
     <p class="card-desc">고른 컬러는 도면 사양표·요약에 그대로 들어갑니다.</p>
     <div id="specFields"></div>
@@ -1099,6 +1099,26 @@ pre#specPreview{
       find.addEventListener('input', function () { paint(find.value); });
     }
 
+    /* 컬러 하나를 실제로 확정한다 (사용자가 고른 경우 · 다른 화면에서 넘어온 경우 공통) */
+    function commitPick(it, silent) {
+      chosen = it;
+      picked[p.id] = colorText(p, it);
+      sel.classList.add('on');
+      item.classList.add('done');
+
+      var otherCleared = false;
+      if (p.id === 'himacs' || p.id === 'ceramic') {
+        var otherId = p.id === 'himacs' ? 'ceramic' : 'himacs';
+        if (picked[otherId] && PICKER_UI[otherId]) {
+          PICKER_UI[otherId].clear();
+          otherCleared = true;
+        }
+      }
+      note.textContent = pickNote(p, it, otherCleared);
+      refresh();
+      if (!silent) showToast((p.id === 'door' ? '도어' : '상판') + ' 컬러를 넣었습니다: ' + it.n);
+    }
+
     PICKER_UI[p.id] = {
       el: item,
       sel: sel,
@@ -1110,6 +1130,25 @@ pre#specPreview{
         sel.classList.remove('on');
         item.classList.remove('done');
         note.textContent = '';
+      },
+      /* 지금 고른 컬러 (보관용) */
+      get: function () {
+        return chosen ? { n: chosen.n, g: chosen.g, c: chosen.c || '' } : null;
+      },
+      /* 컬러 이름으로 골라 넣기 — 홈페이지 컬러 보드의 「이 제품 선정하기」·되살리기에 사용 */
+      apply: function (name, group, silent) {
+        if (!name) return false;
+        var idx = -1, i;
+        for (i = 0; i < flat.length; i++) {
+          if (flat[i].n === name && (!group || flat[i].g === group)) { idx = i; break; }
+        }
+        if (idx < 0) {
+          for (i = 0; i < flat.length; i++) { if (flat[i].n === name) { idx = i; break; } }
+        }
+        if (idx < 0) return false;
+        sel.value = String(idx);
+        commitPick(flat[idx], !!silent);
+        return true;
       }
     };
 
@@ -1121,22 +1160,7 @@ pre#specPreview{
       }
       var it = flat[Number(sel.value)];
       if (!it) return;
-      chosen = it;
-      picked[p.id] = colorText(p, it);
-      sel.classList.add('on');
-      item.classList.add('done');
-
-      var otherCleared = false;
-      if (p.id === 'himacs' || p.id === 'ceramic') {
-        var otherId = p.id === 'himacs' ? 'ceramic' : 'himacs';
-        if (picked[otherId]) {
-          PICKER_UI[otherId].clear();
-          otherCleared = true;
-        }
-      }
-      note.textContent = pickNote(p, it, otherCleared);
-      refresh();
-      showToast((p.id === 'door' ? '도어' : '상판') + ' 컬러를 넣었습니다: ' + it.n);
+      commitPick(it, false);
     });
 
     specFieldsEl.appendChild(item);
@@ -1257,6 +1281,9 @@ pre#specPreview{
     /* 도면 우측용 사양표 미리보기 */
     var specEl = document.getElementById('specPreview');
     if (specEl) specEl.textContent = buildSpecText();
+
+    /* 작성 중인 내용은 localStorage에 잠시 보관 (컬러 보드를 보고 돌아와도 그대로) */
+    scheduleSave();
   }
 
   /* ============================================================
@@ -1649,9 +1676,157 @@ pre#specPreview{
       : '아래 미리보기 이미지를 길게 눌러 저장해 주세요.');
   });
 
+  /* ============================================================
+     작성 중인 내용 보관 · 컬러 보드에서 넘어온 컬러 받기
+     · 홈페이지 컬러 보드에서 「이 제품 선정하기」를 누르면
+       check.html?pick_door=이름#color-pick-card 로 넘어온다.
+     · 넘어온 컬러는 드롭다운에 그대로 넣고, 작성 중이던 내용은 localStorage에 남겨
+       도어를 고르고 돌아와 이어서 상판을 고를 수 있게 한다.
+     ============================================================ */
+  var DRAFT_KEY = 'bloom.check.draft.v1';
+  var PICK_KEY = 'bloom.pick.v1';
+  var draftTimer = null;
+
+  function draftStore() {
+    try { return window.localStorage; } catch (e) { return null; }
+  }
+
+  function collectDraft() {
+    var d = {
+      v: 1, at: Date.now(),
+      site: $('#fSite').value, phone: $('#fPhone').value,
+      date: $('#fDate').value, memo: $('#fMemo').value,
+      q: {}, x: {}, g: {}, c: {}
+    };
+    QUESTIONS.forEach(function (q) { d.q[q.id] = state[q.id]; });
+    EXTRA_OPTIONS.forEach(function (label) { d.x[label] = !!extras[label]; });
+    GEAR.forEach(function (g) { d.g[g.id] = gear[g.id] || ''; });
+    ['door', 'himacs', 'ceramic'].forEach(function (k) {
+      if (PICKER_UI[k]) d.c[k] = PICKER_UI[k].get();
+    });
+    return d;
+  }
+
+  function saveDraft() {
+    var st = draftStore();
+    if (!st) return;
+    try { st.setItem(DRAFT_KEY, JSON.stringify(collectDraft())); } catch (e) { }
+  }
+  function scheduleSave() {
+    window.clearTimeout(draftTimer);
+    draftTimer = window.setTimeout(saveDraft, 350);
+  }
+
+  function restoreDraft() {
+    var st = draftStore();
+    if (!st) return false;
+    var raw = st.getItem(DRAFT_KEY);
+    if (!raw) return false;
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { return false; }
+    if (!d || d.v !== 1) return false;
+
+    if (typeof d.site === 'string')  $('#fSite').value = d.site;
+    if (typeof d.phone === 'string') $('#fPhone').value = d.phone;
+    if (typeof d.date === 'string')  $('#fDate').value = d.date;
+    if (typeof d.memo === 'string')  $('#fMemo').value = d.memo;
+
+    QUESTIONS.forEach(function (q) {
+      var v = d.q && d.q[q.id];
+      if (!v || !v.kind) return;
+      state[q.id] = { kind: v.kind, value: v.value || '', text: v.text || '' };
+      if (v.kind === 'custom' && q._customInput) {
+        q._customInput.value = v.text || '';
+        if (q._customWrap) q._customWrap.hidden = false;
+      }
+    });
+
+    var togs = togglesEl.querySelectorAll('.chip.tog');
+    EXTRA_OPTIONS.forEach(function (label, i) {
+      var on = !!(d.x && d.x[label]);
+      extras[label] = on;
+      if (togs[i]) {
+        togs[i].classList.toggle('on', on);
+        togs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+
+    GEAR.forEach(function (g) {
+      var v = (d.g && d.g[g.id]) || '';
+      gear[g.id] = v;
+      var input = document.getElementById('gear-' + g.id);
+      if (input) input.value = v;
+    });
+
+    ['door', 'himacs', 'ceramic'].forEach(function (k) {
+      var c = d.c && d.c[k];
+      if (c && c.n && PICKER_UI[k]) PICKER_UI[k].apply(c.n, c.g, true);
+    });
+    return true;
+  }
+
+  /* 홈페이지 컬러 보드에서 넘어온 컬러 (주소 파라미터 → localStorage 순서) */
+  var PICK_KEYS = { pick_door: 'door', pick_himacs: 'himacs', pick_ceramic: 'ceramic' };
+
+  function incomingPick() {
+    var qs = null, k;
+    try { qs = new URLSearchParams(window.location.search); } catch (e) { qs = null; }
+    if (qs) {
+      for (k in PICK_KEYS) {
+        if (!Object.prototype.hasOwnProperty.call(PICK_KEYS, k)) continue;
+        var v = qs.get(k);
+        if (v) return { mat: PICK_KEYS[k], name: v, group: '', from: 'url' };
+      }
+    }
+    var st = draftStore();
+    if (!st) return null;
+    try {
+      var raw = st.getItem(PICK_KEY);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      if (!d || !d.mat || !d.name) return null;
+      if (Date.now() - (d.at || 0) > 30 * 60 * 1000) { st.removeItem(PICK_KEY); return null; }
+      return { mat: d.mat, name: d.name, group: d.group || '', from: 'store' };
+    } catch (e) { return null; }
+  }
+
+  function scrollToPickCard() {
+    var el = document.getElementById('color-pick-card');
+    if (!el) return;
+    window.setTimeout(function () {
+      var y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 64;
+      window.scrollTo({ top: y > 0 ? y : 0, behavior: 'smooth' });
+    }, 260);
+  }
+
+  function applyIncomingPick() {
+    var pk = incomingPick();
+    if (!pk) return false;
+    var ui = PICKER_UI[pk.mat];
+    var ok = ui ? ui.apply(pk.name, pk.group, true) : false;
+
+    var st = draftStore();
+    if (st) { try { st.removeItem(PICK_KEY); } catch (e) { } }
+    /* 주소창의 pick_ 값은 지워서, 새로고침해도 다시 덮어쓰지 않게 한다 */
+    if (pk.from === 'url') {
+      try { history.replaceState(null, '', window.location.pathname + '#color-pick-card'); } catch (e) { }
+    }
+    if (ok) {
+      showToast(pk.mat === 'door'
+        ? '컬러 보드에서 고른 「' + pk.name + '」 도어를 넣었습니다. 이어서 상판을 골라 주세요.'
+        : '컬러 보드에서 고른 「' + pk.name + '」 상판을 넣었습니다.');
+    }
+    scrollToPickCard();
+    return ok;
+  }
+
   /* 초기 렌더 */
   QUESTIONS.forEach(syncQuestion);
+  restoreDraft();                    /* 이전에 작성하던 내용 되살리기 */
+  QUESTIONS.forEach(syncQuestion);
   refresh();
+  applyIncomingPick();               /* 컬러 보드에서 넘어온 컬러 넣고 카드로 이동 */
+  window.addEventListener('pagehide', saveDraft);
 })();
 </script>
 
