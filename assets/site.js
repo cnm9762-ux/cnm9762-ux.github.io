@@ -47,8 +47,8 @@
   var HW = ALL.filter(function (p) { return p.k === 'hamann'; });
 
   MATS.forEach(function (p) {
-    if (p.k === 'ceramic' && p.g && p.g.indexOf('·') > -1) {
-      p._g = p.g.split('·').pop().replace(/^\s+/, '');
+    if (p.k === 'ceramic' && p.g && p.g.indexOf(' · ') > -1) {
+      p._g = p.g.split(' · ').pop().trim();
     } else {
       p._g = p.g || '';
     }
