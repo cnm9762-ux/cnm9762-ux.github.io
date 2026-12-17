@@ -1165,9 +1165,15 @@ body.is-standalone .ftr-pwa{display:none}
   .hw-body{padding:14px 12px}
   .hw-body .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .hw-body .searchbox{flex:1 1 100%}
-  .sr-ph{width:41%;min-height:132px}
-  .sr-body{padding:13px 13px 14px}
+  .sr-ph{width:41%;min-height:118px}
+  .sr-body{padding:12px 13px 13px;gap:2px}
   .sr-name{font-size:19px}
+  .sr-count b{font-size:18px}
+  .sr-go{margin-top:5px}
+  /* 소재 쇼룸: 메뉴로 들어왔을 때 카드 3장이 하단 바 위로 한 화면에 다 보이게 컴팩트하게 */
+  .showroom.sec{padding-top:26px}
+  .showroom .sec-head{margin-bottom:14px}
+  .showroom .sr-grid{gap:8px}
 }
 
 /* ---------- sprite 기반 컬러 이미지 ---------- */
