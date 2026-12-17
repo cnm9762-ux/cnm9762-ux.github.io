@@ -1725,6 +1725,11 @@ pre#specPreview{
     var d;
     try { d = JSON.parse(raw); } catch (e) { return false; }
     if (!d || d.v !== 1) return false;
+    /* 너무 오래된 것(3일 지난 것)은 새 작업에 끌고 오지 않는다 */
+    if (Date.now() - (d.at || 0) > 3 * 86400000) {
+      try { st.removeItem(DRAFT_KEY); } catch (e) { }
+      return false;
+    }
 
     if (typeof d.site === 'string')  $('#fSite').value = d.site;
     if (typeof d.phone === 'string') $('#fPhone').value = d.phone;
@@ -1762,6 +1767,7 @@ pre#specPreview{
       var c = d.c && d.c[k];
       if (c && c.n && PICKER_UI[k]) PICKER_UI[k].apply(c.n, c.g, true);
     });
+    showToast('이전에 작성하던 내용을 그대로 불러왔습니다.');
     return true;
   }
 
