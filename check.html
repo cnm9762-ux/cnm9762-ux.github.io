@@ -179,6 +179,8 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
 /* 라벨 줄 우측 「모델 불러오기」 선택 */
 .gear-grid .field{min-width:0}
 .gear-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-width:0}
+.gear-note{margin-top:6px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ok);letter-spacing:-.01em;word-break:keep-all}
+.gear-note[hidden]{display:none}
 .gear-grid .gear-head label{margin-bottom:0;flex:0 0 auto;min-width:0}
 .gear-pick{
   flex:0 1 auto;min-width:0;max-width:62%;height:32px;
@@ -484,6 +486,8 @@ pre#specPreview{
   -webkit-tap-highlight-color:transparent;
 }
 .cboard-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cboard-note{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.cboard-note[hidden]{display:none}
 .cboard-chip small{font-size:10.5px;font-weight:700;opacity:.72;margin-left:2px}
 .cboard-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 16px;flex:none;font-size:11.5px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line-2)}
 .cboard-meta b{color:var(--navy);font-weight:800}
@@ -511,6 +515,8 @@ pre#specPreview{
 .cboard-sub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px}
 .cboard-code{font-size:10.5px;font-weight:700;color:#8a6a2f;background:var(--gold-soft);border-radius:999px;padding:0 6px;line-height:1.7;letter-spacing:-.01em}
 .cboard-mat{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.cboard-grp{font-size:10.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:999px;padding:0 7px;line-height:1.75;letter-spacing:-.01em}
+.cboard-grp.sig{background:linear-gradient(180deg,#d9b782,#C59B5F);color:#14213D}
 .cboard-desc{margin-top:5px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cboard-check{
   position:absolute;top:13px;right:13px;display:none;align-items:center;gap:2px;
@@ -716,6 +722,7 @@ pre#specPreview{
     <div class="cboard-tools">
       <input type="search" class="cboard-search" id="cboardSearch" placeholder="컬러 이름으로 찾기 (예: 화이트, 오크)" autocomplete="off" aria-label="샘플 컬러 이름 검색">
       <div class="cboard-chips" id="cboardChips" role="group" aria-label="그룹 선택"></div>
+      <p class="cboard-note" id="cboardHint" hidden></p>
     </div>
     <div class="cboard-meta">
       <span id="cboardCount"></span>
@@ -758,19 +765,87 @@ pre#specPreview{
     { id: 'etc',    label: '기타 가전',  ph: '예: 식기세척기 14인용 600×600, 와인셀러, 워시타워' }
   ];
 
-  /* 자주 쓰는 모델 : 선택하면 모델/규격명 + 가구장 제작 최소 내경(mm)이 입력칸에 채워짐 */
+  /* 자주 쓴 모델 : 선택하면 모델/규격명 + 가구장 제작 최소 내경(mm)이 입력잔에 채워짐
+     2026-12-18 — LG전자·삼성전자 공식 설치가이드의 설치 공간(가구장 내경) 수치로 냉장고를 다시 정리
+     · LG: lge.co.kr 설치가이드 냉장고 도면의 '설치(필요) 공간' 폭×높이×깊이
+     · 삼성: samsung.com 구매가이드 > 냉장고 설치가이드의 '냉장고장 內 규격' 폭×높이×깊이
+     · {g: 묶음이름, items: [{label, value}]} 모양이면 드롭다운에 optgroup으로 나뉜다. */
   var GEAR_PRESETS = {
     fridge: [
-      { label: 'LG 오브제 Fit&Max 1도어 3대 (냉장·냉동·김치)',
-        value: 'LG Fit&Max 1도어 3대 (가구장 폭 1,920×높이 1,875×깊이 700 이상)' },
-      { label: '삼성 Infinite 키친핏 1도어 4대 (냉동·김치·와인·냉장)',
-        value: '삼성 Infinite 키친핏 4대 (가구장 폭 2,420×높이 1,900×깊이 700 이상)' },
-      { label: '삼성 비스포크 키친핏 1도어 3대',
-        value: '삼성 비스포크 키친핏 3대 (가구장 폭 1,825×높이 1,900×깊이 700 이상)' },
-      { label: '삼성 비스포크 4도어 프리스탠딩',
-        value: '삼성 비스포크 4도어 (가구장 폭 1,008×높이 1,900×깊이 980 이상)' },
-      { label: 'LG 오브제 4도어 프리스탠딩',
-        value: 'LG 오브제 4도어 (가구장 폭 1,013×높이 1,900×깊이 980 이상)' }
+      { g: 'LG · Fit&Max 단품 (가구장 내경)', items: [
+        { label: '모던엣지 400L Q405 (26년형)',
+          value: 'LG 디오스 모던엣지 400L Q405 (가구장 폭 705×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)' },
+        { label: '모던엣지 300L Q336 (26년형)',
+          value: 'LG 디오스 모던엣지 300L Q336 (가구장 폭 605×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)' },
+        { label: '상냉장/하냉동 600L G646 (26년형)',
+          value: 'LG 디오스 상냉장하냉동 600L G646 (가구장 폭 919×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 깊이 700이면 후면핸들 제거)' },
+        { label: '상냉장/하냉동 600L M626 (25년형)',
+          value: 'LG 디오스 상냉장하냉동 600L M626 (가구장 폭 919×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm, 720 권장)' },
+        { label: '상냉장/하냉동 500L M516 (25년형)',
+          value: 'LG 디오스 상냉장하냉동 500L M516 (가구장 폭 843×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)' },
+        { label: '컨버터블 드로어 600L D646 (26년형)',
+          value: 'LG 디오스 컨버터블 드로어 600L D646 (가구장 폭 919×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 후면핸들 제거)' },
+        { label: '김치톡톡 400L Z484 (25년형)',
+          value: 'LG 디오스 김치톡톡 400L Z484 (가구장 폭 843×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)' },
+        { label: '김치톡톡 300L Z386 (26년형)',
+          value: 'LG 디오스 김치톡톡 300L Z386 (가구장 폭 705×높이 1,869×깊이 700mm / 좌우 4·상단 9mm)' },
+        { label: '김치톡톡 300L Z334 (25년형)',
+          value: 'LG 디오스 김치톡톡 300L Z334 (가구장 폭 674×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)' },
+        { label: '컨버터블 패키지 300L X326 (26년형)',
+          value: 'LG 디오스 컨버터블 300L X326 (가구장 폭 606×높이 1,869×깊이 700mm / 좌우 4·상단 9·후면 40mm)' },
+        { label: '컨버터블 패키지 300L X324 (25년형)',
+          value: 'LG 디오스 컨버터블 300L X324 (가구장 폭 606×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 40mm)' }
+      ] },
+      { g: 'LG · 2~3대 조합 (가구장 내경)', items: [
+        { label: '모던엣지 400L 2대 (Q405×2)',
+          value: 'LG Fit&Max 모던엣지 400L 2대 (가구장 폭 1,410×높이 1,869×깊이 700mm / 제품 간 8·좌우 4·상단 9mm)' },
+        { label: '모던엣지 400L 3대 (Q405×3)',
+          value: 'LG Fit&Max 모던엣지 400L 3대 (가구장 폭 2,115×높이 1,869×깊이 700mm / 계산 697×3+8×2+4×2)' },
+        { label: '상냉장 600L+김치 400L (M626+Z484)',
+          value: 'LG Fit&Max 상냉장 600L+김치 400L (가구장 폭 1,762×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)' },
+        { label: '상냉장 500L+김치 400L (M516+Z484)',
+          value: 'LG Fit&Max 상냉장 500L+김치 400L (가구장 폭 1,686×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)' },
+        { label: '상냉장 500L+김치 300L (M516+Z334)',
+          value: 'LG Fit&Max 상냉장 500L+김치 300L (가구장 폭 1,514×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)' }
+      ] },
+      { g: 'LG · 프리스탠딩 (가구장 설치 불가)', items: [
+        { label: '디오스 양문형 800L S836 (25년형)',
+          value: 'LG 디오스 양문형 800L S836 (설치 공간 폭 1,013×높이 1,810×깊이 963mm / 제품 913×1,790×913, 후면·좌우 50·상단 20mm)' }
+      ] },
+      { g: '삼성 · 키친핏 맥스 (2025년~, 가구장 내경)', items: [
+        { label: '비스포크 4도어 키친핏 맥스 RM**F63*/F64*',
+          value: '삼성 비스포크 4도어 키친핏 맥스 RM**F63*/F64* (가구장 폭 916×높이 1,873×깊이 700mm / 측면 4mm, 콘센트 있으면 깊이 720)' },
+        { label: '비스포크 김치플러스 4도어 맥스 RK**F42*',
+          value: '삼성 비스포크 김치플러스 4도어 키친핏 맥스 RK**F42* (가구장 폭 803×높이 1,873×깊이 700mm / 측면 4mm, 콘센트 있으면 720)' }
+      ] },
+      { g: '삼성 · 키친핏 (2021년~, 가구장 내경)', items: [
+        { label: '비스포크 4도어 키친핏 RF60*',
+          value: '삼성 비스포크 4도어 키친핏 RF60* (가구장 폭 936×높이 1,900×깊이 700mm / 측면 12mm, 콘센트 있으면 720)' },
+        { label: '비스포크 1도어 냉장/냉동 RR70*/RZ70*',
+          value: '삼성 비스포크 1도어 키친핏 냉장·냉동 RR70*/RZ70* (가구장 폭 619×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 10mm)' },
+        { label: '비스포크 1도어 변온/와인 455',
+          value: '삼성 비스포크 1도어 변온·와인 455 (가구장 폭 479×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7~15mm)' },
+        { label: '비스포크 김치플러스 3도어 키친핏 695',
+          value: '삼성 비스포크 김치플러스 3도어 키친핏 695 (가구장 폭 719×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7mm)' }
+      ] },
+      { g: '삼성 · 2대 이상 조합 (가구장 내경)', items: [
+        { label: '키친핏 맥스 4+4도어 (냉장 4도어+김치 4도어)',
+          value: '삼성 키친핏 맥스 4+4도어 (가구장 폭 1,717×높이 1,873×깊이 700mm / 측면 4·제품 간 6mm)' },
+        { label: '키친핏 4+3도어 (냉장 4도어+김치 3도어)',
+          value: '삼성 키친핏 4+3도어 (가구장 폭 1,638×높이 1,900×깊이 700mm / 측면 12·제품 간 7mm)' },
+        { label: '키친핏 1도어 4대 (냉동+냉장+김치+변온)',
+          value: '삼성 키친핏 1도어 4대 (가구장 폭 2,299×높이 1,900×깊이 700mm / 측면 12mm, 간격 10·10·15mm, 페어키트 필요)' },
+        { label: '키친핏 1도어 3대 (냉장+냉동+김치)',
+          value: '삼성 키친핏 1도어 3대 (가구장 폭 1,829×높이 1,900×깊이 700mm / 계산 595×3+10×2+12×2)' },
+        { label: 'Infinite Line 1도어 4대 (냉동+김치+와인+냉장)',
+          value: '삼성 Infinite Line 1도어 4대 (가구장 폭 2,420×높이 1,900×깊이 700mm / 측면 5·제품 간 10mm)' }
+      ] },
+      { g: '삼성 · 프리스탠딩 (가구장 설치 불가)', items: [
+        { label: '비스포크 4도어 프리스탠딩 RF85/RF90/RM70F91',
+          value: '삼성 비스포크 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면 50·측면 본체 50(도어 246~295)mm / 페어·키친핏 설치 불가)' },
+        { label: '비스포크 김치플러스 4도어 프리스탠딩',
+          value: '삼성 비스포크 김치플러스 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면·좌우 50mm)' }
+      ] }
     ],
     oven: [
       { label: '빌트인 오븐 600 표준',
@@ -803,6 +878,13 @@ pre#specPreview{
         value: 'LG 워시타워 (내경 폭 750×높이 1,920×깊이 850 이상)' }
     ]
   };
+
+  /* 자주 쓰는 모델 목록을 묶음 모양으로 맞춘다 (예전 낱개 목록도 그대로 쓸 수 있게) */
+  function gearPresetGroups(id) {
+    var list = GEAR_PRESETS[id] || [];
+    if (list.length && list[0].items) return list;
+    return list.length ? [{ g: '자주 쓰는 모델', items: list }] : [];
+  }
 
   /* 질문별 선택 상태: { kind: 'opt' | 'custom' | 'consult' | null, value: '', text: '' } */
   var state = {};
@@ -1017,13 +1099,19 @@ pre#specPreview{
     input.id = 'gear-' + g.id;
     input.placeholder = g.ph;
     input.autocomplete = 'off';
+    var gnote = document.createElement('p');
+    gnote.className = 'gear-note';
+    gnote.hidden = true;
+
     input.addEventListener('input', function () {
       gear[g.id] = input.value;
+      gnote.hidden = true;          /* 직접 고치면 불러온 모델 안내는 감춘다 */
       refresh();
     });
 
-    /* 자주 쓰는 모델 불러오기 */
-    var presets = GEAR_PRESETS[g.id] || [];
+    /* 자주 쓰는 모델 불러오기 — 묶음(optgroup)으로 나뉜 목록 */
+    var presetGroups = gearPresetGroups(g.id);
+    var presetFlat = [];
     var picker = document.createElement('select');
     picker.className = 'gear-pick';
     picker.id = 'pick-' + g.id;
@@ -1036,15 +1124,28 @@ pre#specPreview{
       picker.appendChild(o);
     }
     addOption(-1, '📋 모델 불러오기');
-    presets.forEach(function (p, pi) { addOption(pi, p.label); });
+    presetGroups.forEach(function (gr) {
+      var og = document.createElement('optgroup');
+      og.label = gr.g;
+      gr.items.forEach(function (p) {
+        presetFlat.push(p);
+        var o = document.createElement('option');
+        o.value = String(presetFlat.length - 1);
+        o.textContent = p.label;
+        og.appendChild(o);
+      });
+      picker.appendChild(og);
+    });
     picker.selectedIndex = 0;
 
     picker.addEventListener('change', function () {
       var idx = parseInt(picker.value, 10);
-      var preset = idx >= 0 ? presets[idx] : null;
+      var preset = idx >= 0 ? presetFlat[idx] : null;
       if (!preset) return;
       input.value = preset.value;
       gear[g.id] = preset.value;
+      gnote.textContent = preset.value;
+      gnote.hidden = false;
       refresh();
       try { input.setSelectionRange(0, 0); } catch (e) {}
       picker.selectedIndex = 0;
@@ -1056,6 +1157,7 @@ pre#specPreview{
 
     field.appendChild(head);
     field.appendChild(input);
+    field.appendChild(gnote);
     gearFieldsEl.appendChild(field);
   });
 
@@ -1085,17 +1187,25 @@ pre#specPreview{
   /* 홈페이지는 세라믹 상판 18종 · 주방 하드웨어 1,492종만 싣는다 → 컬러 보드 링크도 세라믹만 */
   function boardHref(mat) { return BOARD_BASE + '?v=' + mat + '#products'; }
 
-  /* 드롭다운 안의 묶음 — 한솔스토리보드는 라인업(시그니처·스페셜·엔트리·틴타) + 소재(LPM) */
+  /* 드롭다운 안의 묶음
+     · 한솔스토리보드: 소재 분류 5가지(스폐셜·앤트리·우드·스톤·아뜰리에)로 나눈다.
+       분류는 서로 겹치지 않으므로 115종이 한 번씩만 들어간다.
+       (시그니처는 라인업이라 드롭다운 묶움으로는 쓰지 않고, 샘풀 팝업의 '시그니처' 탭에서 본다)
+     · LX 하이막스·세라믹: 원래 묶음 그대로 */
   function pickerGroups(p) {
     var out = [];
     if (!COLORS) return out;
     if (p.id === 'door') {
       if (!COLORS.door) return out;
+      if (COLORS.door.items && COLORS.door.classes) {
+        COLORS.door.classes.forEach(function (cls) {
+          var items = COLORS.door.items.filter(function (it) { return it.cat === cls; });
+          if (items.length) out.push({ label: cls, base: cls, items: items });
+        });
+        return out;
+      }
       COLORS.door.groups.forEach(function (g) {
         out.push({ label: g.g, base: g.g, items: g.items });
-      });
-      (COLORS.door.extraGroups || []).forEach(function (g) {
-        out.push({ label: g.g + ' · 소재', base: g.g, items: g.items });
       });
       return out;
     }
@@ -1356,6 +1466,7 @@ pre#specPreview{
   var boardSearch = document.getElementById('cboardSearch');
   var boardChips = document.getElementById('cboardChips');
   var boardCount = document.getElementById('cboardCount');
+  var boardHint = document.getElementById('cboardHint');
   var boardGrid = document.getElementById('cboardGrid');
   var boardClose = document.getElementById('cboardClose');
   var boardState = { open: false, mat: '', group: 'all', term: '', hist: false, histSkip: false, col: null, lastFocus: null };
@@ -1365,6 +1476,27 @@ pre#specPreview{
     if (!set) return { title: '', groups: [], all: [] };
     var groups = [];
     var all = [];
+    /* 한솔스토리보드: 스폐셜 · 앤트리 · 시그니처 · 우드 · 스톤 · 아뜰리에 6개 탭 */
+    if (mat === 'door' && set.items && set.filters) {
+      set.items.forEach(function (it) {
+        all.push({
+          n: it.n, c: it.c || '', mat: it.mat || '', d: it.d || '', i: it.i || '', w: it.w || null,
+          g: it.g || it.line || '', cat: it.cat || '', line: it.line || ''
+        });
+      });
+      set.filters.forEach(function (f) {
+        var items = all.filter(function (it) {
+          return f.by === 'line' ? it.line === f.key : it.cat === f.key;
+        });
+        groups.push({ key: f.key, label: f.label, note: f.note || '', items: items });
+      });
+      return {
+        title: set.label + ' 샘플 ' + (set.total || all.length) + '종',
+        groups: groups,
+        all: all,
+        hint: '시그니처는 한솔 공식 라인업 기준(56종)이라 우드·스톤·아뜰리에와 겹쳐 보입니다.'
+      };
+    }
     set.groups.forEach(function (g) {
       var items = g.items.map(function (it) {
         return { n: it.n, c: it.c || '', mat: it.mat || '', d: it.d || '', i: it.i || '', w: it.w || null, g: g.g };
@@ -1416,7 +1548,8 @@ pre#specPreview{
     var t = (boardState.term || '').replace(/\s+/g, '').toLowerCase();
     if (!t) return src;
     return src.filter(function (it) {
-      var hay = (it.n + ' ' + it.c + ' ' + it.d + ' ' + it.mat).replace(/\s+/g, '').toLowerCase();
+      var hay = (it.n + ' ' + it.c + ' ' + it.d + ' ' + it.mat + ' ' + (it.cat || '') + ' ' + (it.line || ''))
+        .replace(/\s+/g, '').toLowerCase();
       return hay.indexOf(t) !== -1;
     });
   }
@@ -1474,6 +1607,17 @@ pre#specPreview{
       nm.textContent = it.n;
       card.appendChild(nm);
 
+      /* 라인업 / 분류 (예: 시그니처 · 우드 / 스페셜 / 앤트리 / 틴타 · 아뜰리에) */
+      if (it.cat || it.line) {
+        var lineRow = document.createElement('span');
+        lineRow.className = 'cboard-sub';
+        var grp = document.createElement('span');
+        grp.className = 'cboard-grp' + (it.line === '시그니처' ? ' sig' : '');
+        grp.textContent = (it.line && it.cat && it.line !== it.cat) ? it.line + ' · ' + it.cat : (it.cat || it.line);
+        lineRow.appendChild(grp);
+        card.appendChild(lineRow);
+      }
+
       if (it.c || it.mat) {
         var sub = document.createElement('span');
         sub.className = 'cboard-sub';
@@ -1526,6 +1670,10 @@ pre#specPreview{
     boardState.group = 'all';
     boardState.term = '';
     boardState.col = boardCollections(mat);
+    if (boardHint) {
+      boardHint.textContent = boardState.col.hint || '';
+      boardHint.hidden = !boardState.col.hint;
+    }
     boardState.lastFocus = document.activeElement;
     if (boardTitle) boardTitle.textContent = boardState.col.title;
     if (boardSearch) boardSearch.value = '';
