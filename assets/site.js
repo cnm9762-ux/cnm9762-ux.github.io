@@ -555,6 +555,15 @@
     a.addEventListener('click', function () { openHW(true); });
   });
 
+  /* 메뉴 '04 부품소개' → 메뉴를 닫고 하드웨어 패널을 펼친 뒤 그 자리로 이동 */
+  $$('[data-hw-link]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (drawer && drawer.classList.contains('open')) closeDrawer();
+      setTimeout(function () { openHW(true); }, reduce ? 0 : 420);
+    });
+  });
+
   /* header search */
   var hdSearch = $('#hdSearch');
   if (hdSearch) hdSearch.addEventListener('click', function () {

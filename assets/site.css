@@ -556,6 +556,7 @@ body.is-standalone .drawer-pwa{display:none}
   position:fixed;inset:0;z-index:400;background:var(--deep);color:#fff;
   display:flex;flex-direction:column;padding:22px max(20px,var(--pad)) 30px;
   transform:translateY(-100%);transition:transform .55s var(--ease-out);visibility:hidden;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
 .drawer.open{transform:none;visibility:visible}
 .drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
@@ -811,6 +812,10 @@ body.is-standalone .drawer-pwa{display:none}
   .marquee span{padding:12px 20px;font-size:10.5px;letter-spacing:.2em;gap:20px}
   .quickfind{margin-top:16px}
   .qf-search{height:52px}
+  /* 작은 폰에서도 소재 칩 4개가 한 줄에 (360px까지) */
+  .qf-chips{gap:5px}
+  .qf-chip{gap:4px;padding:7px 9px;font-size:11px;letter-spacing:-.02em}
+  .qf-chip b{font-size:9px}
   .cats{gap:9px}
   .cat-card .meta{padding:12px 13px 13px}
   .cat-card .nm{font-size:13.5px}
@@ -847,6 +852,10 @@ body.is-standalone .drawer-pwa{display:none}
 }
 @media (max-width:374px){
   .quote-side h2{font-size:22px}
+  /* 375px 미만: 소재 칩 4개 한 줄 유지 */
+  .qf-chips{gap:4px}
+  .qf-chip{gap:3px;padding:6px 8px;font-size:10.5px}
+  .qf-chip b{font-size:8.5px}
 }
 @media (max-width:339px){
   .quote-side h2{font-size:20px}
