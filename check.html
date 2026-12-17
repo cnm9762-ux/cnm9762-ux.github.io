@@ -250,6 +250,32 @@ pre#preview{
 .spec-chip:active{background:#f1ece2}
 .spec-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
+/* 컬러 카탈로그(한솔 스토리보드 115 · LX 하이막스 15 · 블룸 세라믹 18) 연결 */
+.spec-pick{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-2)}
+.spec-pick-top{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.spec-boards{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.spec-pick-lab{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;line-height:1.4}
+.spec-board{
+  display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--gold);background:#fffdf8;color:#8a6a2f;
+  font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.spec-board:active{background:var(--gold-soft)}
+.spec-board.on{background:var(--gold);border-color:var(--gold);color:#14213D}
+.spec-find{
+  width:100%;height:42px;margin-top:7px;padding:0 12px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;font-size:13px;
+}
+.spec-select{
+  width:100%;height:50px;margin-top:7px;padding:0 10px;border:1px solid var(--line);
+  border-radius:11px;background:#fbfaf7;font-size:14px;font-weight:600;color:var(--ink);
+  letter-spacing:-.01em;
+}
+.spec-select:active{background:#f6f3ec}
+.spec-pick-note{margin-top:7px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.spec-pick-note.on{color:var(--ok);font-weight:700}
+
 /* ---------- 도면 우측용 사양표 ---------- */
 .spec-box{background:#fff;border-color:#e3d8c3}
 pre#specPreview{
@@ -476,7 +502,7 @@ pre#specPreview{
   <!-- 도면 기재용 세부 사양 (도어·상판 칼라) -->
   <section class="card" aria-labelledby="detailTitle">
     <h2 class="card-title" id="detailTitle"><span class="bar"></span>도면 기재용 세부 사양</h2>
-    <p class="card-desc">도면 우측에 적는 <b>도어 칼라·재질</b>과 <b>상판 칼라</b>, 몸통·손잡이를 미리 적어 두면 도면에서 빠지지 않습니다. (선택 입력 · 자주 쓰는 색은 눌러서 고르세요)</p>
+    <p class="card-desc">도면 우측에 적는 <b>도어 칼라·재질</b>과 <b>상판 칼라</b>, 몸통·손잡이를 미리 적어 두면 도면에서 빠지지 않습니다. (선택 입력 · 자주 쓰는 색은 눌러서 고르세요)<br><b>한솔 스토리보드 도어 115종 · LX 하이막스 15종 · 블룸 세라믹 18종</b>은 아래 <b>컬러 고르기</b>에서 바로 고를 수 있고, <b>🎨 컬러 보드</b>를 누르면 실제 스와치 색을 눈으로 보고 고를 수 있습니다.</p>
     <div class="spec-grid" id="specFields"></div>
   </section>
 
@@ -565,6 +591,7 @@ pre#specPreview{
   </div>
 </div>
 
+<script src="assets/check-colors.js"></script>
 <script>
 (function () {
   'use strict';
@@ -905,15 +932,41 @@ pre#specPreview{
 
   var SPEC_FIELDS = [
     { id: 'door',   label: '도어 칼라 / 재질',   ph: '예: 무광 화이트 하이그로시 18T',
-      hints: ['무광 화이트', '하이그로시 화이트', '아이보리', '크림', '그레이', '린넨그레이', '블랙', '오크', '월넛', '유백'] },
+      hints: ['무광 화이트', '하이그로시 화이트', '아이보리', '크림', '그레이', '린넨그레이', '블랙', '오크', '월넛', '유백'],
+      pick: { kind: 'door', find: true,
+              label: '한솔 스토리보드 115종에서 고르기',
+              note: '고르면 「한솔 스토리보드 · 라인업 · 컬러명」이 입력칸에 들어갑니다. 색은 🎨 컬러 보드에서 눈으로 보고 고르세요.' } },
     { id: 'topCol', label: '상판 칼라 / 무늬',   ph: '예: 칼라 화이트, 마블 그레이',
-      hints: ['칼라 화이트', '마블 화이트', '그레이 마블', '베이지 마블', '블랙 마블', '우드', '세라믹 화이트'] },
+      hints: ['칼라 화이트', '마블 화이트', '그레이 마블', '베이지 마블', '블랙 마블', '우드', '세라믹 화이트'],
+      pick: { kind: 'top', find: false,
+              label: 'LX 하이막스 15종 / 블룸 세라믹 18종에서 고르기',
+              note: '고르면 컬러명이 입력칸에 들어가고 상판 종류(인조대리석·세라믹)도 함께 맞춰집니다.' } },
     { id: 'body',   label: '몸통 / 엣지 색',     ph: '예: 백색 / 백색, 크림 / 우드',
       hints: ['백색 / 백색', '크림 / 크림', '그레이 / 그레이', '우드 / 백색'] },
     { id: 'hw',     label: '손잡이 / 하드웨어',  ph: '예: 무손잡이(푸시), 골드 바 128',
       hints: ['무손잡이(푸시)', '골드 바', '실버 바', '블랙 바', '엣지 핸들', '컷팅 손잡이', '매립 손잡이'] },
     { id: 'etc2',   label: '마감 · 기타 특이',   ph: '예: 걸레받이 100 화이트, 아일랜드 2면 마감', hints: [] }
   ];
+
+  /* ============================================================
+     컬러 카탈로그 연결 (assets/check-colors.js · 홈페이지와 같은 원본 데이터)
+     ============================================================ */
+  var COLORS = window.BLOOM_COLORS || null;
+  var BOARD_BASE = 'https://cnm9762-ux.github.io/';
+
+  function boardHref(mat) { return BOARD_BASE + '?mat=' + mat + '#products'; }
+
+  function boardLink(text, mat, title) {
+    var a = document.createElement('a');
+    a.className = 'spec-board';
+    a.href = boardHref(mat);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('data-board', mat);
+    a.textContent = text;
+    a.title = title || '(주)블룸 홈페이지 컬러 보드에서 실제 색 보기';
+    return a;
+  }
 
   SPEC_FIELDS.forEach(function (f) {
     spec[f.id] = '';
@@ -957,8 +1010,179 @@ pre#specPreview{
       field.appendChild(hints);
     }
 
+    if (f.pick) buildPick(field, input, f);
+
     specFieldsEl.appendChild(field);
   });
+
+  /* ---------- 컬러 고르기 (도어 115 · 하이막스 15 · 세라믹 18) ---------- */
+  function buildPick(field, input, f) {
+    var cfg = f.pick;
+    var isDoor = cfg.kind === 'door';
+    if (!COLORS || !COLORS.door) return;
+    if (isDoor ? !COLORS.door : !(COLORS.himacs && COLORS.ceramic)) return;
+
+    /* 선택지 그룹 만들기 — select 안의 optgroup과 똑가은 순서 */
+    var groups = [];
+    if (isDoor) {
+      COLORS.door.groups.forEach(function (g) {
+        groups.push({ label: g.g, tag: '', base: g.g, mat: 'door', items: g.items });
+      });
+      (COLORS.door.extraGroups || []).forEach(function (g) {
+        groups.push({ label: g.g, tag: '소재', base: '', mat: 'door', items: g.items });
+      });
+    } else {
+      COLORS.himacs.groups.forEach(function (g) {
+        groups.push({ label: 'LX 하이막스 · ' + g.g, tag: '', base: g.g, mat: 'himacs', items: g.items });
+      });
+      COLORS.ceramic.groups.forEach(function (g) {
+        groups.push({ label: '블룸 세라믹 · ' + g.g, tag: '', base: g.g, mat: 'ceramic', items: g.items });
+      });
+    }
+
+    var wrap = document.createElement('div');
+    wrap.className = 'spec-pick';
+
+    var top = document.createElement('div');
+    top.className = 'spec-pick-top';
+    var lab = document.createElement('span');
+    lab.className = 'spec-pick-lab';
+    lab.textContent = cfg.label;
+    top.appendChild(lab);
+    var boards = [];
+    var boardBox = document.createElement('div');
+    boardBox.className = 'spec-boards';
+    if (isDoor) {
+      var lb = boardLink('🎨 컬러 보드 보기', 'door', '한솔 스토리보드 도어 115종 컬러 보드 (새 창)');
+      boardBox.appendChild(lb); boards.push(lb);
+    } else {
+      var lh = boardLink('🎨 하이막스 보드', 'himacs', 'LX 하이막스 15종 컬러 보드 (새 창)');
+      var lc = boardLink('🎨 세라믹 보드', 'ceramic', '블룸 세라믹 18종 컬러 보드 (새 창)');
+      boardBox.appendChild(lh); boardBox.appendChild(lc);
+      boards.push(lh, lc);
+    }
+    top.appendChild(boardBox);
+    wrap.appendChild(top);
+
+    /* 115종은 이름으로 좁혀서 고를 수 있게 (검색칸) */
+    var find = null;
+    if (cfg.find) {
+      find = document.createElement('input');
+      find.type = 'text';
+      find.className = 'spec-find';
+      find.placeholder = '컬러 이름으로 찾기 (예: 화이트, 오크)';
+      find.autocomplete = 'off';
+      find.setAttribute('aria-label', cfg.label + ' 이름 검색');
+      wrap.appendChild(find);
+    }
+
+    var sel = document.createElement('select');
+    sel.className = 'spec-select';
+    sel.id = 'pick-' + f.id;
+    sel.setAttribute('aria-label', cfg.label);
+    wrap.appendChild(sel);
+
+    var note = document.createElement('p');
+    note.className = 'spec-pick-note';
+    note.textContent = cfg.note;
+    wrap.appendChild(note);
+
+    var flat = [];   /* option value = flat 인덱스 */
+    var picked = null;   /* 마지막으로 고른 컬러 — 검색으로 목록을 다시 그려도 선택이 보이게 */
+
+    function paint(term) {
+      var t = (term || '').replace(/\s+/g, '').toLowerCase();
+      flat = [];
+      sel.innerHTML = '';
+      var head = document.createElement('option');
+      head.value = '';
+      head.textContent = t ? '— 찾은 컬러를 고르세요 —' : '— 컬러를 고르세요 —';
+      sel.appendChild(head);
+      var shown = 0;
+      groups.forEach(function (g) {
+        var hits = g.items.filter(function (it) {
+          return !t || it.n.replace(/\s+/g, '').toLowerCase().indexOf(t) !== -1;
+        });
+        if (!hits.length) return;
+        var og = document.createElement('optgroup');
+        og.label = g.label + (g.tag ? ' · ' + g.tag : '') + ' (' + hits.length + ')';
+        hits.forEach(function (it) {
+          var o = document.createElement('option');
+          o.value = String(flat.length);
+          o.textContent = it.n;
+          flat.push({ mat: g.mat, g: it.g || g.base, n: it.n, c: it.c || '', door: it });
+          og.appendChild(o);
+          shown++;
+        });
+        sel.appendChild(og);
+      });
+      if (!shown) {
+        var none = document.createElement('option');
+        none.value = '';
+        none.textContent = '해당 이름의 컬러가 없습니다';
+        sel.appendChild(none);
+      }
+      /* 목록을 다시 그려도 방금 고른 컬러가 그대로 보이게 */
+      if (picked) {
+        for (var i = 0; i < flat.length; i++) {
+          if (flat[i].mat === picked.mat && flat[i].n === picked.n && flat[i].g === picked.g) {
+            sel.value = String(i);
+            break;
+          }
+        }
+      }
+    }
+    paint('');
+
+    if (find) {
+      find.addEventListener('input', function () { paint(find.value); });
+    }
+
+    sel.addEventListener('change', function () {
+      var it = flat[Number(sel.value)];
+      if (!it) return;
+      picked = it;
+      if (isDoor) {
+        /* 도면에 그대로 적을 수 있는 형식: 한솔 스토리보드 · 라인업 · 컬러명 */
+        var line = '한솔 스토리보드 · ' + it.g + ' · ' + it.n;
+        input.value = line;
+        spec[f.id] = line;
+        note.textContent = '선택: ' + it.n + (it.door.mat ? ' · 소재 ' + it.door.mat : '');
+        note.classList.add('on');
+        refresh();
+        showToast('도어 칼라를 넣었습니다: ' + it.n);
+      } else {
+        var kind = it.mat === 'himacs' ? '인조대리석' : '세라믹';
+        var text = it.n + (it.mat === 'himacs' && it.c ? ' (' + it.c + ')' : '');
+        input.value = text;
+        spec[f.id] = text;
+        var linked = setTopKind(kind);
+        note.textContent = '선택: ' + (it.mat === 'himacs'
+          ? 'LX 하이막스' + (it.c ? ' · ' + it.c : '')
+          : '블룸 세라믹 · ' + it.g) + (linked ? ' — 상판 종류를 「' + kind + '」로 맞췄습니다' : '');
+        note.classList.add('on');
+        boards.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-board') === it.mat); });
+        refresh();
+        showToast('상판 칼라를 넣었습니다: ' + it.n);
+      }
+    });
+
+    field.appendChild(wrap);
+  }
+
+  /* 상판 종류(필수 사양 첫 항목)를 선택한 컬러에 맞춰 준다 */
+  function setTopKind(kind) {
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var q = QUESTIONS[i];
+      if (q.id !== 'top') continue;
+      if (q.options.indexOf(kind) < 0) return false;
+      state.top = { kind: 'opt', value: kind, text: '' };
+      if (q._customWrap) q._customWrap.hidden = true;
+      syncQuestion(q);
+      return true;
+    }
+    return false;
+  }
 
   /* ============================================================
      값 계산 · 요약 생성
