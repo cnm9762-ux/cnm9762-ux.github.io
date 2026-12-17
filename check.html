@@ -202,8 +202,65 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
   100%{background:#fff;border-color:var(--line)}
 }
 @media (min-width:520px){
-  .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+  .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;grid-auto-flow:dense}
 }
+
+/* ---------- 냉장고 — 📐 모델·도면 보기 버튼 · 설치도면 카드 ---------- */
+.gear-head{gap:6px}
+.gear-mdl{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 9px;
+  border:1px solid var(--gold);border-radius:999px;background:#fffdf8;color:#8a6a2f;
+  font-family:inherit;font-size:11.5px;font-weight:700;line-height:30px;letter-spacing:-.02em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+.gear-mdl:active{background:var(--gold-soft)}
+.gear-mdl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gear-mdl.on{background:var(--gold);border-color:var(--gold);color:#14213D}
+#field-fridge .gear-pick{max-width:52%}
+
+.fridge-draw{
+  grid-column:1/-1;margin-top:1px;padding:11px 12px 12px;
+  border:1px solid #e3d6bd;border-radius:14px;background:#fffdf8;
+  animation:drop .22s var(--ease);
+}
+.fridge-draw[hidden]{display:none}
+.fridge-draw.fold .fd-body{display:none}
+.fd-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.fd-badge{
+  flex:none;padding:1px 7px;border-radius:999px;color:#fff;
+  font-size:9.5px;font-weight:800;line-height:1.7;letter-spacing:-.01em;
+}
+.fd-badge.lg{background:#A50034}
+.fd-badge.ss{background:#1428A0}
+.fd-name{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3;word-break:keep-all}
+.fd-fold,.fd-x{
+  flex:none;height:26px;padding:0 8px;border-radius:999px;border:1px solid #e3d6bd;background:#fff;
+  color:#8a6a2f;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.02em;
+  -webkit-tap-highlight-color:transparent;
+}
+.fd-x{margin-left:auto;border-color:#e6dfd2;color:var(--muted)}
+.fd-fold:active,.fd-x:active{background:var(--gold-soft)}
+.fd-specs{display:flex;flex-direction:column;gap:2px;margin-bottom:9px}
+.fd-specs span{display:flex;gap:6px;font-size:11.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em}
+.fd-specs b{flex:0 0 46px;font-size:10.5px;font-weight:800;color:#8a6a2f;padding-top:1.5px}
+.fd-specs i{font-style:normal;font-weight:800;color:var(--navy)}
+.fd-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fd-img{
+  position:relative;display:flex;flex-direction:column;height:188px;padding:0;
+  border:1px solid #ece3d2;border-radius:10px;background:#fff;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.fd-img.wide{grid-column:1/-1;height:auto}
+.fd-cap{
+  flex:none;display:block;padding:3px 0;text-align:center;
+  background:#fbf7ee;border-bottom:1px solid #f1e8d6;
+  font-size:9.5px;font-weight:800;color:#8a6a2f;line-height:1.7;letter-spacing:-.01em;
+}
+.fd-img img{display:block;flex:1;min-height:0;margin:0 auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;padding:4px}
+.fd-img.wide img{width:100%;height:auto;max-height:none;flex:none}
+.fd-img:active{background:#f8f4ec}
+.fd-note{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+.fd-note b{color:var(--navy);font-weight:800}
 
 /* ---------- memo ---------- */
 .memo textarea{
@@ -439,6 +496,107 @@ pre#specPreview{
   .pwa-txt b{font-size:12px}
   .pwa-txt span{display:none}
 }
+
+/* ---------- 냉장고 모델 · 도면 팝업 / 도면 확대 ---------- */
+.fmodal{
+  position:fixed;inset:0;z-index:620;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(8,18,30,.6);backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s;
+}
+.fmodal[hidden]{display:none}
+.fmodal.open{opacity:1;visibility:visible}
+.fmodal-box{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:1060px;
+  height:90vh;height:90dvh;background:#fff;border-radius:20px 20px 0 0;overflow:hidden;
+  box-shadow:0 -20px 60px rgba(0,0,0,.38);transform:translateY(24px);transition:transform .32s var(--ease);
+}
+.fmodal.open .fmodal-box{transform:none}
+.fmodal-box::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));
+}
+.fmodal-head{display:flex;align-items:center;gap:10px;padding:15px 16px 10px;border-bottom:1px solid var(--line-2);flex:none;background:#fff}
+.fmodal-ttl{flex:1;min-width:0}
+.fmodal-kicker{display:block;font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:2px}
+.fmodal-ttl h3{font-size:17px;line-height:1.3;letter-spacing:-.035em;color:var(--navy);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmodal-x{
+  flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:#f4f2ed;color:var(--navy);font-size:22px;line-height:1;font-weight:500;
+  -webkit-tap-highlight-color:transparent;
+}
+.fmodal-x:active{background:var(--gold-soft)}
+.fmodal-tools{padding:11px 16px 0;flex:none;background:#fff}
+.fmodal-search{
+  width:100%;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fbfaf7;font-size:15px;
+}
+.fmodal-search::placeholder{color:#a3aab8}
+.fmodal-search:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(20,33,61,.08);background:#fff}
+.fmodal-chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fmodal-chips::-webkit-scrollbar{display:none}
+.fmodal-chip{
+  flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.fmodal-chip small{font-size:10.5px;font-weight:700;opacity:.72;margin-left:3px}
+.fmodal-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fmodal-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;flex:none;font-size:11.5px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line-2)}
+.fmodal-meta b{color:var(--navy);font-weight:800}
+.fmodal-list{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  display:grid;gap:8px;align-content:start;padding:10px 14px calc(18px + env(safe-area-inset-bottom));background:#faf8f4;
+}
+.fm-card{
+  display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;text-align:left;
+  padding:11px 12px;border-radius:14px;border:1.5px solid #e9e4d9;background:#fff;
+  box-shadow:0 1px 2px rgba(20,33,61,.04);transition:border-color .15s,box-shadow .15s,transform .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.fm-card:active{transform:scale(.988)}
+.fm-card.on{border-color:var(--gold);background:#fffdf8;box-shadow:0 0 0 2px rgba(197,155,95,.24)}
+.fm-left{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fm-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fm-brand{padding:1px 7px;border-radius:999px;color:#fff;font-size:9.5px;font-weight:800;line-height:1.7;letter-spacing:-.01em;white-space:nowrap}
+.fm-brand.lg{background:#A50034}
+.fm-brand.ss{background:#1428A0}
+.fm-type{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3;word-break:keep-all}
+.fm-cap{font-size:10.5px;font-weight:800;color:#8a6a2f;background:var(--gold-soft);border-radius:999px;padding:0 6px;line-height:1.75}
+.fm-model{font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em}
+.fm-model b{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.fm-row{display:flex;gap:6px;font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-.01em}
+.fm-row i{font-style:normal;flex:0 0 44px;font-size:10.5px;font-weight:800;color:#8a6a2f;padding-top:1px}
+.fm-row b{font-weight:800;color:var(--navy)}
+.fm-kit{font-size:11px;font-weight:700;color:#8a6a2f;letter-spacing:-.01em}
+.fm-thumb{align-self:center;height:78px;border:1px solid #ece3d2;border-radius:9px;background:#fff;display:grid;place-items:center;padding:3px;overflow:hidden}
+.fm-thumb img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.fm-empty{grid-column:1/-1;padding:44px 16px;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.7}
+.fmodal-note{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.fmodal-note[hidden]{display:none}
+@media (min-width:560px){
+  .fmodal{align-items:center;padding:24px}
+  .fmodal-box{height:min(88vh,880px);border-radius:20px}
+  .fmodal-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 20px 22px}
+}
+
+/* 도면 확대 팝업 */
+.fzoom{position:fixed;inset:0;z-index:700;display:flex;flex-direction:column;background:#0b1622;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),visibility .2s}
+.fzoom[hidden]{display:none}
+.fzoom.open{opacity:1;visibility:visible}
+.fzoom-bar{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;flex:none;color:#fff}
+.fzoom-bar b{font-size:13px;font-weight:700;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fzoom-x{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1}
+.fzoom-x:active{background:rgba(255,255,255,.26)}
+.fzoom-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 6px 12px;text-align:center}
+.fzoom-body img{display:block;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.fzoom-foot{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 14px calc(14px + env(safe-area-inset-bottom));flex:none}
+.fzoom-foot button{
+  min-width:88px;height:44px;padding:0 14px;border-radius:11px;background:rgba(255,255,255,.14);color:#fff;
+  font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;
+  -webkit-tap-highlight-color:transparent;
+}
+.fzoom-foot button:active{background:rgba(255,255,255,.28)}
+.fzoom-hint{padding:0 14px 6px;font-size:11px;color:rgba(255,255,255,.6);text-align:center;flex:none}
 
 /* ---------- 컬러 샘플 팝업 (한솔스토리보드 · LX 하이막스 · 블룸세라믹) ---------- */
 .cboard{
@@ -732,6 +890,46 @@ pre#specPreview{
   </div>
 </div>
 
+<!-- ================= 냉장고 모델 · 설치도면 팝업 (LG · 삼성) ================= -->
+<div class="fmodal" id="fridgeModels" role="dialog" aria-modal="true" aria-labelledby="fridgeModelsTitle" hidden>
+  <div class="fmodal-box">
+    <div class="fmodal-head">
+      <div class="fmodal-ttl">
+        <span class="fmodal-kicker">FRIDGE MODEL &amp; DRAWING</span>
+        <h3 id="fridgeModelsTitle">냉장고 모델 · 설치도면</h3>
+      </div>
+      <button type="button" class="fmodal-x" id="fridgeModelsClose" aria-label="냉장고 모델 팝업 닫기">×</button>
+    </div>
+    <div class="fmodal-tools">
+      <input type="search" class="fmodal-search" id="fridgeModelsSearch" placeholder="모델명·용량으로 찾기 (예: D646, 600L)" autocomplete="off" aria-label="냉장고 모델 검색">
+      <div class="fmodal-chips" id="fridgeModelsChips" role="group" aria-label="브랜드 선택"></div>
+      <p class="fmodal-note" id="fridgeModelsNote">모델을 누르면 설치치수와 공식 설치도면이 바로 뜨고, 이 팝업은 닫힙니다.</p>
+    </div>
+    <div class="fmodal-meta">
+      <span id="fridgeModelsCount"></span>
+      <span>공식 설치가이드 기준</span>
+    </div>
+    <div class="fmodal-list" id="fridgeModelsList"></div>
+  </div>
+</div>
+
+<!-- ================= 설치도면 확대 ================= -->
+<div class="fzoom" id="drawZoom" role="dialog" aria-modal="true" aria-labelledby="drawZoomTitle" hidden>
+  <div class="fzoom-bar">
+    <b id="drawZoomTitle">설치도면</b>
+    <button type="button" class="fzoom-x" id="drawZoomClose" aria-label="확대 보기 닫기">×</button>
+  </div>
+  <div class="fzoom-body" id="drawZoomBody">
+    <img id="drawZoomImg" alt="냉장고 설치도면 확대 이미지" decoding="async">
+  </div>
+  <p class="fzoom-hint" id="drawZoomHint">손가락으로 벌려도 크게 볼 수 있습니다.</p>
+  <div class="fzoom-foot">
+    <button type="button" id="drawZoomOut">− 축소</button>
+    <button type="button" id="drawZoomFit">화면에 맞춤</button>
+    <button type="button" id="drawZoomIn">+ 확대</button>
+  </div>
+</div>
+
 <script src="assets/check-colors.js"></script>
 <script>
 (function () {
@@ -770,81 +968,187 @@ pre#specPreview{
      · LG: lge.co.kr 설치가이드 냉장고 도면의 '설치(필요) 공간' 폭×높이×깊이
      · 삼성: samsung.com 구매가이드 > 냉장고 설치가이드의 '냉장고장 內 규격' 폭×높이×깊이
      · {g: 묶음이름, items: [{label, value}]} 모양이면 드롭다운에 optgroup으로 나뉜다. */
+  /* 자주 쓴 모델 : 선택하면 모델/규격명 + 가구장 제작 최소 내경(mm)이 입력칸에 채워지고,
+     그 아래에 그 모델의 공식 설치도면(전면·상단)이 함께 뜬다.
+     2026-12-18 — LG전자·삼성전자 공식 설치가이드의 설치 공간(가구장 내경) 수치와 도면으로 정리
+     · LG: lge.co.kr 설치가이드 냉장고 도면의 '설치(필요) 공간' 폭×높이×깊이 + 설치키트표(FM-KIT1·OC-KIT6/7/8)
+     · 삼성: samsung.com 구매가이드 > 냉장고 설치가이드의 '냉장고장 內 규격' 폭×높이×깊이
+     · {g: 묶음이름, items: [{label, value, ...}]} 모양이면 드롭다운에 optgroup으로 나뉜다.
+     · 항목 하나가 담는 것
+         label/value : 드롭다운 글자 · 입력칸과 요약·사양표에 들어가는 문장 (예전 그대로)
+         b/badge/type/cap/model/kit/yr : 📐 모델·도면 보기 팝업 카드에 쓰는 알맹이
+         size/gap     : 가구장 치수 · 여백 (도면 카드에 크게 보이는 숫자)
+         imgs         : images/fridge/ 안의 도면 파일 이름 (전면, 상단)
+         note         : 도면에 덧붙일 한 줄 (공식 조합 도면이 없을 때 등)
+     도면을 새로 넣을 때는 work/fridge_diag/build_fridge_imgs.py 로 images/fridge/ 에 webp를 만들고
+     여기 imgs에 파일 이름만 적으면 된다. */
   var GEAR_PRESETS = {
     fridge: [
       { g: 'LG · Fit&Max 단품 (가구장 내경)', items: [
         { label: '모던엣지 400L Q405 (26년형)',
-          value: 'LG 디오스 모던엣지 400L Q405 (가구장 폭 705×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)' },
+          value: 'LG 디오스 모던엣지 400L Q405 (가구장 폭 705×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)',
+          b: 'LG', badge: 'Fit & Max', type: '모던엣지 (상냉장·하냉동)', cap: '400L', model: 'Q405', kit: 'FM-KIT1', yr: '26년형', size: '705 × 1,869 × 700', gap: '좌우 4 · 상단 9',
+          imgs: ['lg-q405-01', 'lg-q405-02']
+        },
         { label: '모던엣지 300L Q336 (26년형)',
-          value: 'LG 디오스 모던엣지 300L Q336 (가구장 폭 605×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)' },
+          value: 'LG 디오스 모던엣지 300L Q336 (가구장 폭 605×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)',
+          b: 'LG', badge: 'Fit & Max', type: '모던엣지 (상냉장·하냉동)', cap: '300L', model: 'Q336', kit: 'FM-KIT1', yr: '26년형', size: '605 × 1,869 × 700', gap: '좌우 4 · 상단 9',
+          imgs: ['lg-q336-01', 'lg-q336-02']
+        },
         { label: '상냉장/하냉동 600L G646 (26년형)',
-          value: 'LG 디오스 상냉장하냉동 600L G646 (가구장 폭 919×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 깊이 700이면 후면핸들 제거)' },
+          value: 'LG 디오스 상냉장하냉동 600L G646 (가구장 폭 919×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 깊이 700이면 후면핸들 제거)',
+          b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동', cap: '600L', model: 'G646', kit: 'FM-KIT1', yr: '26년형', size: '919 × 1,869 × 700', gap: '좌우 4 · 상단 9 · 후면핸들 제거',
+          imgs: ['lg-g646-01', 'lg-g646-02']
+        },
         { label: '상냉장/하냉동 600L M626 (25년형)',
-          value: 'LG 디오스 상냉장하냉동 600L M626 (가구장 폭 919×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm, 720 권장)' },
+          value: 'LG 디오스 상냉장하냉동 600L M626 (가구장 폭 919×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm, 720 권장)',
+          b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동', cap: '600L', model: 'M626', kit: 'OC-KIT6', yr: '25년형', size: '919 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
+          imgs: ['lg-m626-01', 'lg-m626-02']
+        },
         { label: '상냉장/하냉동 500L M516 (25년형)',
-          value: 'LG 디오스 상냉장하냉동 500L M516 (가구장 폭 843×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)' },
+          value: 'LG 디오스 상냉장하냉동 500L M516 (가구장 폭 843×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)',
+          b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동', cap: '500L', model: 'M516', kit: 'OC-KIT6', yr: '25년형', size: '843 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
+          imgs: ['lg-m516-01', 'lg-m516-02']
+        },
         { label: '컨버터블 드로어 600L D646 (26년형)',
-          value: 'LG 디오스 컨버터블 드로어 600L D646 (가구장 폭 919×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 후면핸들 제거)' },
+          value: 'LG 디오스 컨버터블 드로어 600L D646 (가구장 폭 919×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 후면핸들 제거)',
+          b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동 (컨버터블 드로어)', cap: '600L', model: 'D646', kit: 'FM-KIT1', yr: '26년형', size: '919 × 1,869 × 700', gap: '좌우 4 · 상단 9 · 후면핸들 제거',
+          imgs: ['lg-d646-01', 'lg-d646-02']
+        },
         { label: '김치톡톡 400L Z484 (25년형)',
-          value: 'LG 디오스 김치톡톡 400L Z484 (가구장 폭 843×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)' },
+          value: 'LG 디오스 김치톡톡 400L Z484 (가구장 폭 843×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)',
+          b: 'LG', badge: 'Fit & Max', type: '김치냉장고 (김치톡톡)', cap: '400L', model: 'Z484', kit: 'OC-KIT6', yr: '25년형', size: '843 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
+          imgs: ['lg-z484-01', 'lg-z484-02']
+        },
         { label: '김치톡톡 300L Z386 (26년형)',
-          value: 'LG 디오스 김치톡톡 300L Z386 (가구장 폭 705×높이 1,869×깊이 700mm / 좌우 4·상단 9mm)' },
+          value: 'LG 디오스 김치톡톡 300L Z386 (가구장 폭 705×높이 1,869×깊이 700mm / 좌우 4·상단 9mm)',
+          b: 'LG', badge: 'Fit & Max', type: '김치냉장고 (김치톡톡)', cap: '300L', model: 'Z386', kit: 'FM-KIT1', yr: '26년형', size: '705 × 1,869 × 700', gap: '좌우 4 · 상단 9',
+          imgs: ['lg-z386-01', 'lg-z386-02']
+        },
         { label: '김치톡톡 300L Z334 (25년형)',
-          value: 'LG 디오스 김치톡톡 300L Z334 (가구장 폭 674×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)' },
+          value: 'LG 디오스 김치톡톡 300L Z334 (가구장 폭 674×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm)',
+          b: 'LG', badge: 'Fit & Max', type: '김치냉장고 (김치톡톡)', cap: '300L', model: 'Z334', kit: 'OC-KIT6', yr: '25년형', size: '674 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
+          imgs: ['lg-z334-01', 'lg-z334-02']
+        },
         { label: '컨버터블 패키지 300L X326 (26년형)',
-          value: 'LG 디오스 컨버터블 300L X326 (가구장 폭 606×높이 1,869×깊이 700mm / 좌우 4·상단 9·후면 40mm)' },
+          value: 'LG 디오스 컨버터블 300L X326 (가구장 폭 606×높이 1,869×깊이 700mm / 좌우 4·상단 9·후면 40mm)',
+          b: 'LG', badge: 'Fit & Max', type: '컨버터블 패키지', cap: '300L', model: 'X326', yr: '26년형', size: '606 × 1,869 × 700', gap: '좌우 4 · 상단 9 · 후면 40',
+          imgs: ['lg-x326-01', 'lg-x326-02']
+        },
         { label: '컨버터블 패키지 300L X324 (25년형)',
-          value: 'LG 디오스 컨버터블 300L X324 (가구장 폭 606×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 40mm)' }
+          value: 'LG 디오스 컨버터블 300L X324 (가구장 폭 606×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 40mm)',
+          b: 'LG', badge: 'Fit & Max', type: '컨버터블 패키지', cap: '300L', model: 'X324', yr: '25년형', size: '606 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 40',
+          imgs: ['lg-x324-01', 'lg-x324-02']
+        }
       ] },
       { g: 'LG · 2~3대 조합 (가구장 내경)', items: [
         { label: '모던엣지 400L 2대 (Q405×2)',
-          value: 'LG Fit&Max 모던엣지 400L 2대 (가구장 폭 1,410×높이 1,869×깊이 700mm / 제품 간 8·좌우 4·상단 9mm)' },
+          value: 'LG Fit&Max 모던엣지 400L 2대 (가구장 폭 1,410×높이 1,869×깊이 700mm / 제품 간 8·좌우 4·상단 9mm)',
+          b: 'LG', badge: 'Fit & Max', type: '2대 조합 · 모던엣지 400L ×2', cap: '800L', model: 'Q405 ×2', kit: 'FM-KIT2', size: '1,410 × 1,869 × 700', gap: '제품 간 8 · 좌우 4 · 상단 9',
+          imgs: ['lg-set-q405-q405-01', 'lg-set-q405-q405-02']
+        },
         { label: '모던엣지 400L 3대 (Q405×3)',
-          value: 'LG Fit&Max 모던엣지 400L 3대 (가구장 폭 2,115×높이 1,869×깊이 700mm / 계산 697×3+8×2+4×2)' },
+          value: 'LG Fit&Max 모던엣지 400L 3대 (가구장 폭 2,115×높이 1,869×깊이 700mm / 계산 697×3+8×2+4×2)',
+          b: 'LG', badge: 'Fit & Max', type: '3대 조합 · 모던엣지 400L ×3', cap: '1,200L', model: 'Q405 ×3', kit: 'FM-KIT2 2개', size: '2,115 × 1,869 × 700', gap: '계산 697×3 + 8×2 + 4×2',
+          imgs: ['lg-q405-01', 'lg-q405-02'],
+          note: '3대 조합은 LG 공식 도면이 없어 단품(Q405) 도면으로 보여 드립니다. 폭 2,115mm는 공식 제품 폭·간격으로 계산한 값입니다.'
+        },
         { label: '상냉장 600L+김치 400L (M626+Z484)',
-          value: 'LG Fit&Max 상냉장 600L+김치 400L (가구장 폭 1,762×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)' },
+          value: 'LG Fit&Max 상냉장 600L+김치 400L (가구장 폭 1,762×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)',
+          b: 'LG', badge: 'Fit & Max', type: '2대 조합 · 상냉장 600L + 김치 400L', cap: '1,000L', model: 'M626+Z484', kit: 'OC-KIT7', size: '1,762 × 1,875 × 700', gap: '제품 간 8 · 좌우 4 · 상단 15',
+          imgs: ['lg-set-m626-z484-01', 'lg-set-m626-z484-02']
+        },
         { label: '상냉장 500L+김치 400L (M516+Z484)',
-          value: 'LG Fit&Max 상냉장 500L+김치 400L (가구장 폭 1,686×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)' },
+          value: 'LG Fit&Max 상냉장 500L+김치 400L (가구장 폭 1,686×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)',
+          b: 'LG', badge: 'Fit & Max', type: '2대 조합 · 상냉장 500L + 김치 400L', cap: '900L', model: 'M516+Z484', kit: 'OC-KIT7', size: '1,686 × 1,875 × 700', gap: '제품 간 8 · 좌우 4 · 상단 15',
+          imgs: ['lg-set-m516-z484-01', 'lg-set-m516-z484-02']
+        },
         { label: '상냉장 500L+김치 300L (M516+Z334)',
-          value: 'LG Fit&Max 상냉장 500L+김치 300L (가구장 폭 1,514×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)' }
+          value: 'LG Fit&Max 상냉장 500L+김치 300L (가구장 폭 1,514×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)',
+          b: 'LG', badge: 'Fit & Max', type: '2대 조합 · 상냉장 500L + 김치 300L', cap: '800L', model: 'M516+Z334', kit: 'OC-KIT7', size: '1,514 × 1,875 × 700', gap: '제품 간 8 · 좌우 4 · 상단 15',
+          imgs: ['lg-set-m516-z334-01', 'lg-set-m516-z334-02']
+        }
       ] },
       { g: 'LG · 프리스탠딩 (가구장 설치 불가)', items: [
         { label: '디오스 양문형 800L S836 (25년형)',
-          value: 'LG 디오스 양문형 800L S836 (설치 공간 폭 1,013×높이 1,810×깊이 963mm / 제품 913×1,790×913, 후면·좌우 50·상단 20mm)' }
+          value: 'LG 디오스 양문형 800L S836 (설치 공간 폭 1,013×높이 1,810×깊이 963mm / 제품 913×1,790×913, 후면·좌우 50·상단 20mm)',
+          b: 'LG', badge: '프리스탠딩', type: '양문형 (가구장 설치 불가)', cap: '800L', model: 'S836', yr: '25년형', size: '설치 공간 1,013 × 1,810 × 963', gap: '제품 913×1,790×913 · 후면·좌우 50 · 상단 20',
+          imgs: ['lg-s836-01', 'lg-s836-02']
+        }
       ] },
       { g: '삼성 · 키친핏 맥스 (2025년~, 가구장 내경)', items: [
         { label: '비스포크 4도어 키친핏 맥스 RM**F63*/F64*',
-          value: '삼성 비스포크 4도어 키친핏 맥스 RM**F63*/F64* (가구장 폭 916×높이 1,873×깊이 700mm / 측면 4mm, 콘센트 있으면 깊이 720)' },
+          value: '삼성 비스포크 4도어 키친핏 맥스 RM**F63*/F64* (가구장 폭 916×높이 1,873×깊이 700mm / 측면 4mm, 콘센트 있으면 깊이 720)',
+          b: '삼성', badge: '키친핏 맥스', type: '비스포크 4도어', model: 'RM**F63*/F64*', size: '916 × 1,873 × 700', gap: '측면 4 · 콘센트 있으면 720',
+          imgs: ['ss-kfmax-4door']
+        },
         { label: '비스포크 김치플러스 4도어 맥스 RK**F42*',
-          value: '삼성 비스포크 김치플러스 4도어 키친핏 맥스 RK**F42* (가구장 폭 803×높이 1,873×깊이 700mm / 측면 4mm, 콘센트 있으면 720)' }
+          value: '삼성 비스포크 김치플러스 4도어 키친핏 맥스 RK**F42* (가구장 폭 803×높이 1,873×깊이 700mm / 측면 4mm, 콘센트 있으면 720)',
+          b: '삼성', badge: '키친핏 맥스', type: '비스포크 김치플러스 4도어', model: 'RK**F42*', size: '803 × 1,873 × 700', gap: '측면 4 · 콘센트 있으면 720',
+          imgs: ['ss-kfmax-kimchi-4door']
+        }
       ] },
       { g: '삼성 · 키친핏 (2021년~, 가구장 내경)', items: [
         { label: '비스포크 4도어 키친핏 RF60*',
-          value: '삼성 비스포크 4도어 키친핏 RF60* (가구장 폭 936×높이 1,900×깊이 700mm / 측면 12mm, 콘센트 있으면 720)' },
+          value: '삼성 비스포크 4도어 키친핏 RF60* (가구장 폭 936×높이 1,900×깊이 700mm / 측면 12mm, 콘센트 있으면 720)',
+          b: '삼성', badge: '키친핏', type: '비스포크 4도어', model: 'RF60*', size: '936 × 1,900 × 700', gap: '측면 12 · 콘센트 있으면 720',
+          imgs: ['ss-kf-4door-rf60']
+        },
         { label: '비스포크 1도어 냉장/냉동 RR70*/RZ70*',
-          value: '삼성 비스포크 1도어 키친핏 냉장·냉동 RR70*/RZ70* (가구장 폭 619×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 10mm)' },
+          value: '삼성 비스포크 1도어 키친핏 냉장·냉동 RR70*/RZ70* (가구장 폭 619×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: '비스포크 1도어 (냉장·냉동)', model: 'RR70*/RZ70*', size: '619 × 1,900 × 700', gap: '측면 12 · 제품 간 10',
+          imgs: ['ss-kf-1door-rr70-rz70']
+        },
         { label: '비스포크 1도어 변온/와인 455',
-          value: '삼성 비스포크 1도어 변온·와인 455 (가구장 폭 479×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7~15mm)' },
+          value: '삼성 비스포크 1도어 변온·와인 455 (가구장 폭 479×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7~15mm)',
+          b: '삼성', badge: '키친핏', type: '비스포크 1도어 (변온·와인)', model: 'RZ24*/RW24*', size: '479 × 1,900 × 700', gap: '측면 12 · 제품 간 7~15',
+          imgs: ['ss-kf-1door-rz24-rw24']
+        },
         { label: '비스포크 김치플러스 3도어 키친핏 695',
-          value: '삼성 비스포크 김치플러스 3도어 키친핏 695 (가구장 폭 719×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7mm)' }
+          value: '삼성 비스포크 김치플러스 3도어 키친핏 695 (가구장 폭 719×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7mm)',
+          b: '삼성', badge: '키친핏', type: '비스포크 김치플러스 3도어', model: '김치 3도어', size: '719 × 1,900 × 700', gap: '측면 12 · 제품 간 7',
+          imgs: ['ss-kf-kimchi-3door']
+        }
       ] },
       { g: '삼성 · 2대 이상 조합 (가구장 내경)', items: [
         { label: '키친핏 맥스 4+4도어 (냉장 4도어+김치 4도어)',
-          value: '삼성 키친핏 맥스 4+4도어 (가구장 폭 1,717×높이 1,873×깊이 700mm / 측면 4·제품 간 6mm)' },
+          value: '삼성 키친핏 맥스 4+4도어 (가구장 폭 1,717×높이 1,873×깊이 700mm / 측면 4·제품 간 6mm)',
+          b: '삼성', badge: '키친핏 맥스', type: '2대 조합 · 4도어 + 김치 4도어', model: 'RM**F6* + RK**F42*', kit: 'RA-C00K1DAA', size: '1,717 × 1,873 × 700', gap: '측면 4 · 제품 간 6',
+          imgs: ['ss-set-4plus4-max']
+        },
         { label: '키친핏 4+3도어 (냉장 4도어+김치 3도어)',
-          value: '삼성 키친핏 4+3도어 (가구장 폭 1,638×높이 1,900×깊이 700mm / 측면 12·제품 간 7mm)' },
+          value: '삼성 키친핏 4+3도어 (가구장 폭 1,638×높이 1,900×깊이 700mm / 측면 12·제품 간 7mm)',
+          b: '삼성', badge: '키친핏', type: '2대 조합 · 4도어 + 김치 3도어', model: '4도어 + 김치 3도어', kit: 'RA-C00K1DAA', size: '1,638 × 1,900 × 700', gap: '측면 12 · 제품 간 7',
+          imgs: ['ss-set-4plus3']
+        },
         { label: '키친핏 1도어 4대 (냉동+냉장+김치+변온)',
-          value: '삼성 키친핏 1도어 4대 (가구장 폭 2,299×높이 1,900×깊이 700mm / 측면 12mm, 간격 10·10·15mm, 페어키트 필요)' },
+          value: '삼성 키친핏 1도어 4대 (가구장 폭 2,299×높이 1,900×깊이 700mm / 측면 12mm, 간격 10·10·15mm, 페어키트 필요)',
+          b: '삼성', badge: '키친핏', type: '4대 조합 · 1도어 ×4', cap: '1,895L', model: '1도어 ×4', kit: 'RA-C00K1DAA', size: '2,299 × 1,900 × 700', gap: '측면 12 · 간격 10·10·15',
+          imgs: ['ss-set-1door-x4']
+        },
         { label: '키친핏 1도어 3대 (냉장+냉동+김치)',
-          value: '삼성 키친핏 1도어 3대 (가구장 폭 1,829×높이 1,900×깊이 700mm / 계산 595×3+10×2+12×2)' },
+          value: '삼성 키친핏 1도어 3대 (가구장 폭 1,829×높이 1,900×깊이 700mm / 계산 595×3+10×2+12×2)',
+          b: '삼성', badge: '키친핏', type: '3대 조합 · 1도어 ×3', cap: '1,500L', model: '1도어 ×3', kit: 'RA-C00K1DAA', size: '1,829 × 1,900 × 700', gap: '계산 595×3 + 10×2 + 12×2',
+          imgs: [],
+          note: '3대 조합은 삼성 공식 도면이 없어 수치만 적습니다. 폭 1,829mm는 공식 제품 폭·간격으로 계산한 값입니다.'
+        },
         { label: 'Infinite Line 1도어 4대 (냉동+김치+와인+냉장)',
-          value: '삼성 Infinite Line 1도어 4대 (가구장 폭 2,420×높이 1,900×깊이 700mm / 측면 5·제품 간 10mm)' }
+          value: '삼성 Infinite Line 1도어 4대 (가구장 폭 2,420×높이 1,900×깊이 700mm / 측면 5·제품 간 10mm)',
+          b: '삼성', badge: 'Infinite Line', type: '4대 조합 · 1도어 ×4', model: 'Infinite 1도어 ×4', size: '2,420 × 1,900 × 700', gap: '측면 5 · 제품 간 10',
+          imgs: ['ss-set-infinite-1door-x4']
+        }
       ] },
       { g: '삼성 · 프리스탠딩 (가구장 설치 불가)', items: [
         { label: '비스포크 4도어 프리스탠딩 RF85*/RF90*/RF91*/RM70F91*',
-          value: '삼성 비스포크 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면 50·측면 본체부 50·도어부 246~295mm / 페어·키친핏 설치 불가)' },
+          value: '삼성 비스포크 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면 50·측면 본체부 50·도어부 246~295mm / 페어·키친핏 설치 불가)',
+          b: '삼성', badge: '프리스탠딩', type: '비스포크 4도어 (가구장 설치 불가)', model: 'RF90* (RM90*)', size: '설치 공간 높이 1,900 이상', gap: '후면 50 · 측면 본체 50 · 도어부 246~295',
+          imgs: ['ss-fs-4door-rm90']
+        },
         { label: '비스포크 김치플러스 4도어 프리스탠딩 RK**F49*/F58*·RQ49*/RQ58*',
-          value: '삼성 비스포크 김치플러스 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면·좌우 50mm / 페어·키친핏 설치 불가)' }
+          value: '삼성 비스포크 김치플러스 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면·좌우 50mm / 페어·키친핏 설치 불가)',
+          b: '삼성', badge: '프리스탠딩', type: '비스포크 김치플러스 4도어 (가구장 설치 불가)', model: 'RK**F49*', size: '설치 공간 높이 1,900 이상', gap: '후면·좌우 50',
+          imgs: ['ss-fs-kimchi-4door']
+        }
       ] }
     ],
     oven: [
@@ -895,6 +1199,8 @@ pre#specPreview{
   var togglesEl = $('#toggles');
   var gearFieldsEl = $('#gearFields');
   var gear = {};
+  /* 냉장고 칸 손잡이 (모델 선택 → 설치도면 카드) — GEAR 목록을 만들 때 채운다 */
+  var FRIDGE = { el: null, field: null, input: null, picker: null, gnote: null, mdlBtn: null, entry: null };
   var previewEl = $('#preview');
   var previewState = $('#previewState');
   var progEl = $('#prog');
@@ -1085,6 +1391,7 @@ pre#specPreview{
 
     var field = document.createElement('div');
     field.className = 'field';
+    field.id = 'field-' + g.id;
 
     var label = document.createElement('label');
     label.setAttribute('for', 'gear-' + g.id);
@@ -1106,6 +1413,7 @@ pre#specPreview{
     input.addEventListener('input', function () {
       gear[g.id] = input.value;
       gnote.hidden = true;          /* 직접 고치면 불러온 모델 안내는 감춘다 */
+      if (g.id === 'fridge') hideFridgeDraw();   /* 직접 고치면 설치도면 카드도 감춘다 */
       refresh();
     });
 
@@ -1142,6 +1450,8 @@ pre#specPreview{
       var idx = parseInt(picker.value, 10);
       var preset = idx >= 0 ? presetFlat[idx] : null;
       if (!preset) return;
+      /* 냉장고는 고른 모델의 공식 설치도면까지 같이 띄운다 */
+      if (g.id === 'fridge') { applyFridgeEntry(preset); return; }
       input.value = preset.value;
       gear[g.id] = preset.value;
       gnote.textContent = preset.value;
@@ -1155,11 +1465,387 @@ pre#specPreview{
     });
     head.appendChild(picker);
 
+    /* 냉장고 라벨 옆 「📐 모델·도면 보기」 — LG·삼성 모델을 사진 카드처럼 한번에 본다 */
+    var mdlBtn = null;
+    if (g.id === 'fridge') {
+      mdlBtn = document.createElement('button');
+      mdlBtn.type = 'button';
+      mdlBtn.className = 'gear-mdl';
+      mdlBtn.id = 'fridgeModelsBtn';
+      mdlBtn.setAttribute('aria-haspopup', 'dialog');
+      mdlBtn.setAttribute('aria-label', '냉장고 모델과 설치도면 한번에 보기');
+      mdlBtn.textContent = '📐 모델·도면 보기';
+      mdlBtn.addEventListener('click', openFridgeModels);
+      head.appendChild(mdlBtn);
+    }
+
     field.appendChild(head);
     field.appendChild(input);
     field.appendChild(gnote);
     gearFieldsEl.appendChild(field);
+
+    /* 냉장고 설치도면 카드 — 가전 칸 전체 폭을 쓰도록 그리드 밖이 아니라 바로 다음 칸으로 */
+    if (g.id === 'fridge') {
+      var drawEl = document.createElement('div');
+      drawEl.className = 'fridge-draw';
+      drawEl.id = 'fridgeDraw';
+      drawEl.hidden = true;
+      gearFieldsEl.appendChild(drawEl);
+
+      FRIDGE.el = drawEl;
+      FRIDGE.field = field;
+      FRIDGE.input = input;
+      FRIDGE.picker = picker;
+      FRIDGE.gnote = gnote;
+      FRIDGE.mdlBtn = mdlBtn;
+    }
   });
+
+  /* ============================================================
+     냉장고 공식 설치도면 — 모델을 고르면 도면 카드가 따라 붙는다
+     · 도면 파일: images/fridge/*.webp
+       (LG전자·삼성전자 설치가이드를 받아 여백만 잘라 만든 것 — work/fridge_diag/build_fridge_imgs.py)
+     · 도면을 누르면 확대 팝업, 라벨 옆 📐 모델·도면 보기로 전체 모델 목록
+     ============================================================ */
+  var FDRW_BASE = 'images/fridge/';
+  var FRIDGE_ITEMS = [];
+  (GEAR_PRESETS.fridge || []).forEach(function (gr) {
+    (gr.items || []).forEach(function (it) { FRIDGE_ITEMS.push(it); });
+  });
+
+  function fdEl(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function fridgeEntryByValue(v) {
+    v = (v || '').trim();
+    if (!v) return null;
+    for (var i = 0; i < FRIDGE_ITEMS.length; i++) {
+      if (FRIDGE_ITEMS[i].value === v) return FRIDGE_ITEMS[i];
+    }
+    return null;
+  }
+
+  function renderFridgeDraw(entry) {
+    var box = FRIDGE.el;
+    if (!box || !entry) return;
+    FRIDGE.entry = entry;
+    box.innerHTML = '';
+    box.classList.remove('fold');
+
+    var head = fdEl('div', 'fd-head');
+    head.appendChild(fdEl('span', 'fd-badge ' + (entry.b === 'LG' ? 'lg' : 'ss'), entry.b + ' · ' + entry.badge));
+    var nameTxt = (entry.model || entry.label) + (entry.cap ? ' · ' + entry.cap : '') + (entry.yr ? ' · ' + entry.yr : '');
+    head.appendChild(fdEl('span', 'fd-name', nameTxt));
+    var fold = fdEl('button', 'fd-fold', '접기');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', '설치도면 접기');
+    var close = fdEl('button', 'fd-x', '닫기');
+    close.type = 'button';
+    close.setAttribute('aria-label', '설치도면 카드 닫기');
+    head.appendChild(fold);
+    head.appendChild(close);
+    box.appendChild(head);
+
+    var body = fdEl('div', 'fd-body');
+
+    var specs = fdEl('div', 'fd-specs');
+    function specRow(label, value) {
+      var s = fdEl('span');
+      s.appendChild(fdEl('b', null, label));
+      s.appendChild(fdEl('i', null, value));
+      specs.appendChild(s);
+    }
+    var sizeLabel = (entry.badge === '프리스탠딩') ? '설치 공간' : '가구장';
+    specRow(sizeLabel, entry.size + ' mm');
+    specRow('여백', entry.gap);
+    if (entry.kit) specRow('설치키트', entry.kit);
+    body.appendChild(specs);
+
+    var imgs = entry.imgs || [];
+    if (imgs.length) {
+      var grid = fdEl('div', 'fd-imgs');
+      imgs.forEach(function (fn, i) {
+        var cap = (imgs.length === 1) ? '윁면·전면 도면 · 눌러서 확대' : (i === 0 ? '전면 도면 · 눌러서 확대' : '상단 도면 · 눌러서 확대');
+        var b = fdEl('button', 'fd-img' + (imgs.length === 1 ? ' wide' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-label', (entry.model || '냉장고') + ' ' + cap);
+        b.appendChild(fdEl('span', 'fd-cap', cap));
+        var im = fdEl('img');
+        im.src = FDRW_BASE + fn + '.webp';
+        im.alt = (entry.model || '냉장고') + ' 설치도면';
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        b.appendChild(im);
+        b.addEventListener('click', function () { openDrawZoom(im.src, im.alt); });
+        grid.appendChild(b);
+      });
+      body.appendChild(grid);
+    }
+
+    if (entry.note) body.appendChild(fdEl('p', 'fd-note', entry.note));
+    body.appendChild(fdEl('p', 'fd-note', '출처: ' + (entry.b === 'LG' ? 'LG전자' : '삼성전자') + ' 설치가이드 · 도면을 누르면 크게 볼 수 있습니다.'));
+    box.appendChild(body);
+
+    box.hidden = false;
+    if (FRIDGE.mdlBtn) FRIDGE.mdlBtn.classList.add('on');
+
+    fold.addEventListener('click', function () {
+      box.classList.toggle('fold');
+      fold.textContent = box.classList.contains('fold') ? '펼치기' : '접기';
+    });
+    close.addEventListener('click', hideFridgeDraw);
+  }
+
+  function hideFridgeDraw() {
+    var box = FRIDGE.el;
+    if (!box) return;
+    box.hidden = true;
+    box.innerHTML = '';
+    box.classList.remove('fold');
+    FRIDGE.entry = null;
+    if (FRIDGE.mdlBtn) FRIDGE.mdlBtn.classList.remove('on');
+  }
+
+  function applyFridgeEntry(entry, silent) {
+    if (!entry || !FRIDGE.input) return;
+    FRIDGE.input.value = entry.value;
+    gear.fridge = entry.value;
+    FRIDGE.gnote.textContent = entry.value;
+    FRIDGE.gnote.hidden = false;
+    if (FRIDGE.picker) FRIDGE.picker.selectedIndex = 0;
+    FRIDGE.input.classList.remove('gear-filled');
+    void FRIDGE.input.offsetWidth;
+    FRIDGE.input.classList.add('gear-filled');
+    renderFridgeDraw(entry);
+    refresh();
+    try { FRIDGE.input.setSelectionRange(0, 0); } catch (e) {}
+    if (!silent) showToast('냉장고 ' + (entry.model || '') + ' 설치치수와 공식 도면을 넣었습니다.');
+  }
+
+  /* ---------- 도면 확대 ---------- */
+  var ZOOM = { open: false, scale: 1, hist: false, histSkip: false, lastFocus: null };
+  var zoomEl = document.getElementById('drawZoom');
+  var zoomImg = document.getElementById('drawZoomImg');
+  var zoomBody = document.getElementById('drawZoomBody');
+  var zoomTitle = document.getElementById('drawZoomTitle');
+
+  function setDrawZoom(s) {
+    if (!zoomImg) return;
+    ZOOM.scale = Math.min(3.4, Math.max(1, Math.round(s * 100) / 100));
+    zoomImg.style.width = (ZOOM.scale * 100) + '%';
+    if (ZOOM.scale === 1 && zoomBody) zoomBody.scrollTop = 0;
+  }
+
+  function openDrawZoom(src, title) {
+    if (!zoomEl || !src) return;
+    if (zoomTitle) zoomTitle.textContent = title || '설치도면';
+    zoomImg.src = src;
+    setDrawZoom(1);
+    ZOOM.lastFocus = document.activeElement;
+    zoomEl.hidden = false;
+    window.setTimeout(function () { zoomEl.classList.add('open'); }, 10);
+    document.body.classList.add('lock');
+    ZOOM.open = true;
+    if (!ZOOM.hist) {
+      try { window.history.pushState({ bloomDrawZoom: 1 }, ''); ZOOM.hist = true; } catch (e) { ZOOM.hist = false; }
+    }
+  }
+
+  function closeDrawZoom(fromBack) {
+    if (!ZOOM.open) return;
+    ZOOM.open = false;
+    if (zoomEl) {
+      zoomEl.classList.remove('open');
+      window.setTimeout(function () { if (!ZOOM.open) zoomEl.hidden = true; }, 220);
+    }
+    document.body.classList.remove('lock');
+    if (fromBack) {
+      ZOOM.hist = false;
+    } else if (ZOOM.hist) {
+      ZOOM.hist = false;
+      ZOOM.histSkip = true;
+      try { window.history.back(); } catch (e) { }
+    }
+  }
+
+  if (zoomEl) {
+    document.getElementById('drawZoomClose').addEventListener('click', function () { closeDrawZoom(false); });
+    document.getElementById('drawZoomFit').addEventListener('click', function () { setDrawZoom(1); });
+    document.getElementById('drawZoomIn').addEventListener('click', function () { setDrawZoom(ZOOM.scale + 0.6); });
+    document.getElementById('drawZoomOut').addEventListener('click', function () { setDrawZoom(ZOOM.scale - 0.6); });
+    zoomBody.addEventListener('click', function (e) { if (e.target === zoomBody) closeDrawZoom(false); });
+    window.addEventListener('popstate', function () {
+      if (ZOOM.histSkip) { ZOOM.histSkip = false; return; }
+      if (ZOOM.open) closeDrawZoom(true);
+    });
+  }
+
+  /* ---------- 📐 냉장고 모델 · 도면 팝업 ---------- */
+  var FM = { open: false, brand: 'all', term: '', hist: false, histSkip: false, lastFocus: null };
+  var fmEl = document.getElementById('fridgeModels');
+  var fmList = document.getElementById('fridgeModelsList');
+  var fmChips = document.getElementById('fridgeModelsChips');
+  var fmCount = document.getElementById('fridgeModelsCount');
+  var fmSearch = document.getElementById('fridgeModelsSearch');
+  var fmClose = document.getElementById('fridgeModelsClose');
+
+  function fridgeMatches(it) {
+    if (FM.brand !== 'all' && it.b !== FM.brand) return false;
+    var t = (FM.term || '').replace(/\s+/g, '').toLowerCase();
+    if (!t) return true;
+    var hay = [it.label, it.model, it.type, it.cap, it.kit, it.badge, it.yr, it.size, it.gap].join(' ')
+      .replace(/\s+/g, '').toLowerCase();
+    return hay.indexOf(t) !== -1;
+  }
+
+  function renderFridgeChips() {
+    if (!fmChips) return;
+    fmChips.innerHTML = '';
+    var n = { all: FRIDGE_ITEMS.length, LG: 0, '삼성': 0 };
+    FRIDGE_ITEMS.forEach(function (it) { n[it.b] = (n[it.b] || 0) + 1; });
+    [['all', '전체', n.all], ['LG', 'LG', n.LG], ['삼성', '삼성', n['삼성']]].forEach(function (c) {
+      var b = fdEl('button', 'fmodal-chip' + (FM.brand === c[0] ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-brand', c[0]);
+      b.setAttribute('aria-pressed', FM.brand === c[0] ? 'true' : 'false');
+      b.appendChild(document.createTextNode(c[1]));
+      b.appendChild(fdEl('small', null, String(c[2])));
+      b.addEventListener('click', function () { FM.brand = c[0]; renderFridgeChips(); renderFridgeList(); });
+      fmChips.appendChild(b);
+    });
+  }
+
+  function renderFridgeList() {
+    if (!fmList) return;
+    fmList.innerHTML = '';
+    var list = FRIDGE_ITEMS.filter(fridgeMatches);
+    if (fmCount) {
+      fmCount.innerHTML = '';
+      fmCount.appendChild(fdEl('b', null, list.length + '개 모델'));
+      fmCount.appendChild(document.createTextNode(' / 전체 ' + FRIDGE_ITEMS.length + '개'));
+    }
+    if (!list.length) {
+      fmList.appendChild(fdEl('div', 'fm-empty', '찾는 모델이 없습니다. 모델명(예: D646)이나 용량(예: 600L)으로 다시 찾아보세요.'));
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    list.forEach(function (it) {
+      var card = fdEl('button', 'fm-card' + (FRIDGE.entry && FRIDGE.entry.value === it.value ? ' on' : ''));
+      card.type = 'button';
+      card.setAttribute('data-model', it.model || it.label);
+
+      var left = fdEl('span', 'fm-left');
+      var top = fdEl('span', 'fm-top');
+      top.appendChild(fdEl('span', 'fm-brand ' + (it.b === 'LG' ? 'lg' : 'ss'), it.b + ' · ' + it.badge));
+      if (it.cap) top.appendChild(fdEl('span', 'fm-cap', it.cap));
+      left.appendChild(top);
+      left.appendChild(fdEl('span', 'fm-type', it.type));
+
+      var mrow = fdEl('span', 'fm-model');
+      mrow.appendChild(document.createTextNode('모델명 '));
+      mrow.appendChild(fdEl('b', null, it.model || '-'));
+      if (it.yr) mrow.appendChild(document.createTextNode(' · ' + it.yr));
+      left.appendChild(mrow);
+
+      function row(label, value) {
+        var r = fdEl('span', 'fm-row');
+        r.appendChild(fdEl('i', null, label));
+        r.appendChild(fdEl('b', null, value));
+        return r;
+      }
+      left.appendChild(row(it.badge === '프리스탠딩' ? '설치 공간' : '가구장', it.size + ' mm'));
+      left.appendChild(row('여백', it.gap));
+      if (it.kit) left.appendChild(row('설치키트', it.kit));
+      card.appendChild(left);
+
+      if (it.imgs && it.imgs.length) {
+        var th = fdEl('span', 'fm-thumb');
+        var tim = fdEl('img');
+        tim.src = FDRW_BASE + it.imgs[0] + '.webp';
+        tim.alt = (it.model || '냉장고') + ' 설치도면 미리보기';
+        tim.loading = 'lazy';
+        tim.decoding = 'async';
+        th.appendChild(tim);
+        card.appendChild(th);
+      }
+
+      card.addEventListener('click', function () {
+        applyFridgeEntry(it, false);
+        closeFridgeModels(false);
+        scrollToFridge();
+      });
+      frag.appendChild(card);
+    });
+    fmList.appendChild(frag);
+  }
+
+  function scrollToFridge() {
+    var el = FRIDGE.field;
+    if (!el) return;
+    window.setTimeout(function () {
+      var y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 70;
+      window.scrollTo({ top: y > 0 ? y : 0, behavior: 'smooth' });
+    }, 240);
+  }
+
+  function openFridgeModels() {
+    if (!fmEl) return;
+    if (FM.open) return;
+    FM.lastFocus = document.activeElement;
+    renderFridgeChips();
+    renderFridgeList();
+    fmEl.hidden = false;
+    window.setTimeout(function () { fmEl.classList.add('open'); if (fmList) fmList.scrollTop = 0; }, 10);
+    document.body.classList.add('lock');
+    FM.open = true;
+    if (!FM.hist) {
+      try { window.history.pushState({ bloomFridgeModels: 1 }, ''); FM.hist = true; } catch (e) { FM.hist = false; }
+    }
+  }
+
+  function closeFridgeModels(fromBack) {
+    if (!FM.open) return;
+    FM.open = false;
+    if (fmEl) {
+      fmEl.classList.remove('open');
+      window.setTimeout(function () { if (!FM.open) fmEl.hidden = true; }, 300);
+    }
+    document.body.classList.remove('lock');
+    if (fromBack) {
+      FM.hist = false;
+    } else if (FM.hist) {
+      FM.hist = false;
+      FM.histSkip = true;
+      try { window.history.back(); } catch (e) { }
+    }
+    var lf = FM.lastFocus;
+    if (lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) { } }
+  }
+
+  if (fmEl) {
+    if (fmClose) fmClose.addEventListener('click', function () { closeFridgeModels(false); });
+    fmEl.addEventListener('click', function (e) { if (e.target === fmEl) closeFridgeModels(false); });
+    if (fmSearch) {
+      fmSearch.addEventListener('input', function () {
+        FM.term = fmSearch.value || '';
+        renderFridgeList();
+        if (fmList) fmList.scrollTop = 0;
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (ZOOM.open) { closeDrawZoom(false); return; }
+      if (FM.open) closeFridgeModels(false);
+    });
+    window.addEventListener('popstate', function () {
+      if (FM.histSkip) { FM.histSkip = false; return; }
+      if (FM.open) closeFridgeModels(true);
+    });
+  }
 
   /* ============================================================
      도어 · 상판 컬러 고르기 (한솔스토리보드 · LX 하이막스 · 블룸세라믹)
@@ -2366,6 +3052,10 @@ pre#specPreview{
       var input = document.getElementById('gear-' + g.id);
       if (input) input.value = v;
     });
+
+    /* 불러온 냉장고 값이 모델 목록에 있으면 설치도면 카드도 같이 되살린다 */
+    var fe = fridgeEntryByValue(gear.fridge || '');
+    if (fe) renderFridgeDraw(fe); else hideFridgeDraw();
 
     ['door', 'himacs', 'ceramic'].forEach(function (k) {
       var c = d.c && d.c[k];
