@@ -438,6 +438,111 @@ pre#specPreview{
   .pwa-txt span{display:none}
 }
 
+/* ---------- 컬러 샘플 팝업 (한솔스토리보드 · LX 하이막스 · 블룸세라믹) ---------- */
+.cboard{
+  position:fixed;inset:0;z-index:600;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(8,18,30,.6);backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s;
+}
+.cboard[hidden]{display:none}
+.cboard.open{opacity:1;visibility:visible}
+.cboard-box{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:1060px;
+  height:92vh;height:92dvh;background:#fff;border-radius:20px 20px 0 0;overflow:hidden;
+  box-shadow:0 -20px 60px rgba(0,0,0,.38);transform:translateY(24px);transition:transform .32s var(--ease);
+}
+.cboard.open .cboard-box{transform:none}
+.cboard-box::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));
+}
+.cboard-head{
+  display:flex;align-items:center;gap:10px;padding:16px 16px 10px;border-bottom:1px solid var(--line-2);
+  background:#fff;flex:none;
+}
+.cboard-ttl{flex:1;min-width:0}
+.cboard-kicker{display:block;font-size:9.5px;font-weight:700;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:2px}
+.cboard-ttl h3{font-size:18px;line-height:1.3;letter-spacing:-.035em;color:var(--navy);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cboard-x{
+  flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:#f4f2ed;color:var(--navy);font-size:22px;line-height:1;font-weight:500;
+  -webkit-tap-highlight-color:transparent;
+}
+.cboard-x:active{background:var(--gold-soft)}
+.cboard-tools{padding:12px 16px 0;flex:none;background:#fff}
+.cboard-search{
+  width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fbfaf7;font-size:15px;
+}
+.cboard-search::placeholder{color:#a3aab8}
+.cboard-search:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(20,33,61,.08);background:#fff}
+.cboard-chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cboard-chips::-webkit-scrollbar{display:none}
+.cboard-chip{
+  flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.cboard-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cboard-chip small{font-size:10.5px;font-weight:700;opacity:.72;margin-left:2px}
+.cboard-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 16px;flex:none;font-size:11.5px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line-2)}
+.cboard-meta b{color:var(--navy);font-weight:800}
+.cboard-grid{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;
+  padding:12px 14px calc(20px + env(safe-area-inset-bottom));background:#faf8f4;
+}
+.cboard-card{
+  position:relative;display:flex;flex-direction:column;gap:0;text-align:left;
+  padding:8px;border-radius:14px;border:1.5px solid #e9e4d9;background:#fff;
+  box-shadow:0 1px 2px rgba(20,33,61,.04);transition:border-color .15s,box-shadow .15s,transform .15s;
+  -webkit-tap-highlight-color:transparent;overflow:hidden;
+}
+.cboard-card:active{transform:scale(.985)}
+.cboard-card.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(197,155,95,.28),0 6px 16px rgba(197,155,95,.18);background:#fffdf8}
+.cboard-sw{
+  display:block;position:relative;width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#efede8;
+  box-shadow:inset 0 0 0 1px rgba(20,33,61,.07);margin-bottom:7px;
+}
+.cboard-sw img{display:block;max-width:none}
+.cboard-sw img.cb-sprite{position:absolute}
+.cboard-sw img.cb-full{width:100%;height:100%;object-fit:cover}
+.cboard-name{display:block;font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.32;word-break:keep-all}
+.cboard-sub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:2px}
+.cboard-code{font-size:10.5px;font-weight:700;color:#8a6a2f;background:var(--gold-soft);border-radius:999px;padding:0 6px;line-height:1.7;letter-spacing:-.01em}
+.cboard-mat{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.cboard-desc{margin-top:5px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cboard-check{
+  position:absolute;top:13px;right:13px;display:none;align-items:center;gap:2px;
+  padding:3px 8px;border-radius:999px;background:linear-gradient(180deg,#d9b782,#C59B5F);color:#14213D;
+  font-size:10.5px;font-weight:800;letter-spacing:-.02em;box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+.cboard-card.on .cboard-check{display:inline-flex}
+.cboard-empty{grid-column:1/-1;padding:46px 16px;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.7}
+@media (min-width:560px){
+  .cboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px 20px}
+  .cboard-name{font-size:14px}
+  .cboard-desc{font-size:11.5px}
+}
+@media (min-width:720px){
+  .cboard{align-items:center;padding:24px}
+  .cboard-box{height:min(88vh,880px);border-radius:20px;transform:translateY(14px) scale(.985)}
+  .cboard.open .cboard-box{transform:none}
+  .cboard-head{padding:18px 22px 12px}
+  .cboard-ttl h3{font-size:20px}
+  .cboard-tools{padding:14px 22px 0}
+  .cboard-meta{padding:10px 22px}
+  .cboard-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:16px 22px 24px}
+}
+@media (min-width:1000px){
+  .cboard-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:359px){
+  .cboard-grid{gap:8px;padding-left:10px;padding-right:10px}
+  .cboard-head,.cboard-tools,.cboard-meta{padding-left:12px;padding-right:12px}
+  .cboard-name{font-size:12px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
@@ -595,6 +700,28 @@ pre#specPreview{
     <div class="pwa-guide-btns">
       <button class="btn btn-sms" type="button" id="pwaGuideOk">확인</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= 컬러 샘플 팝업 (한솔스토리보드 · LX 하이막스 · 블룸세라믹) ================= -->
+<div class="cboard" id="colorBoard" role="dialog" aria-modal="true" aria-labelledby="cboardTitle" hidden>
+  <div class="cboard-box">
+    <div class="cboard-head">
+      <div class="cboard-ttl">
+        <span class="cboard-kicker">COLOR SAMPLE</span>
+        <h3 id="cboardTitle">한솔스토리보드 샘플 115종</h3>
+      </div>
+      <button type="button" class="cboard-x" id="cboardClose" aria-label="샘플 팝업 닫기">×</button>
+    </div>
+    <div class="cboard-tools">
+      <input type="search" class="cboard-search" id="cboardSearch" placeholder="컬러 이름으로 찾기 (예: 화이트, 오크)" autocomplete="off" aria-label="샘플 컬러 이름 검색">
+      <div class="cboard-chips" id="cboardChips" role="group" aria-label="그룹 선택"></div>
+    </div>
+    <div class="cboard-meta">
+      <span id="cboardCount"></span>
+      <span>샘플을 누르면 바로 선택됩니다</span>
+    </div>
+    <div class="cboard-grid" id="cboardGrid"></div>
   </div>
 </div>
 
@@ -1022,18 +1149,15 @@ pre#specPreview{
     tag.className = 'spec-tag';
     tag.textContent = p.tag;
 
-    /* 컬러 보드 보기는 세라믹만 — 홈페이지 세라믹 목록으로 넘긴다 */
-    var board = null;
-    if (p.id === 'ceramic') {
-      board = document.createElement('a');
-      board.className = 'spec-board';
-      board.href = boardHref(p.mat);
-      board.target = '_blank';
-      board.rel = 'noopener';
-      board.setAttribute('data-board', p.mat);
-      board.textContent = '🎨 컬러 보드 보기';
-      board.title = p.title + ' ' + p.tag + ' 컬러 보드 (새 창)';
-    }
+    /* 세 항목 모두 이 페이지 안에서 샘플 팝업을 바로 연다 (홈페이지로 이동하지 않음) */
+    var board = document.createElement('button');
+    board.type = 'button';
+    board.className = 'spec-board';
+    board.setAttribute('data-board', p.mat);
+    board.setAttribute('aria-haspopup', 'dialog');
+    board.textContent = '🎨 컬러 보드 보기';
+    board.title = p.title + ' ' + p.tag + ' 샘플 모두 보기';
+    board.addEventListener('click', function () { openColorBoard(p.id); });
 
     head.appendChild(num);
     head.appendChild(name);
@@ -1131,7 +1255,7 @@ pre#specPreview{
       });
       if (!shown) {
         sel.disabled = true;
-        note.textContent = '컬러 목록을 불러오지 못했습니다. 🎨 컬러 보드에서 확인해 주세요.';
+        note.textContent = '컬러 목록을 불러오지 못했습니다. 🎨 컬러 보드 보기에서 확인해 주세요.';
       }
       /* 목록을 다시 그려도 방금 고른 컬러가 그대로 보이게 */
       if (chosen) {
@@ -1155,6 +1279,7 @@ pre#specPreview{
       picked[p.id] = colorText(p, it);
       sel.classList.add('on');
       item.classList.add('done');
+      if (board) board.classList.add('on');
 
       var otherCleared = false;
       if (p.id === 'himacs' || p.id === 'ceramic') {
@@ -1181,6 +1306,7 @@ pre#specPreview{
         sel.value = '';
         sel.classList.remove('on');
         item.classList.remove('done');
+        if (board) board.classList.remove('on');
         note.textContent = '';
         swatch.hidden = true;
       },
@@ -1191,6 +1317,7 @@ pre#specPreview{
       /* 컬러 이름으로 골라 넣기 — 홈페이지 컬러 보드의 「이 제품 선정하기」·되살리기에 사용 */
       apply: function (name, group, silent) {
         if (!name) return false;
+        if (find && find.value) { find.value = ''; paint(''); }   /* 이름 검색으로 좁혀 둔 목록 초기화 */
         var idx = -1, i;
         for (i = 0; i < flat.length; i++) {
           if (flat[i].n === name && (!group || flat[i].g === group)) { idx = i; break; }
@@ -1218,6 +1345,246 @@ pre#specPreview{
 
     specFieldsEl.appendChild(item);
   });
+
+  /* ============================================================
+     컬러 샘플 팝업 — check.html 안에서 바로 열린다 (홈페이지 이동 없음)
+     · 상단 🎨 컬러 보드 보기 버튼 → 모든 샘플 그리드 + 검색 + 그룹 필터
+     · 샘플 카드를 누르면 그 컬러가 바로 선택되고 팝업이 닫힌다
+     ============================================================ */
+  var boardEl = document.getElementById('colorBoard');
+  var boardTitle = document.getElementById('cboardTitle');
+  var boardSearch = document.getElementById('cboardSearch');
+  var boardChips = document.getElementById('cboardChips');
+  var boardCount = document.getElementById('cboardCount');
+  var boardGrid = document.getElementById('cboardGrid');
+  var boardClose = document.getElementById('cboardClose');
+  var boardState = { open: false, mat: '', group: 'all', term: '', hist: false, histSkip: false, col: null, lastFocus: null };
+
+  function boardCollections(mat) {
+    var set = COLORS && COLORS[mat];
+    if (!set) return { title: '', groups: [], all: [] };
+    var groups = [];
+    var all = [];
+    set.groups.forEach(function (g) {
+      var items = g.items.map(function (it) {
+        return { n: it.n, c: it.c || '', mat: it.mat || '', d: it.d || '', i: it.i || '', w: it.w || null, g: g.g };
+      });
+      groups.push({ key: g.g, label: g.g, items: items });
+      items.forEach(function (it) { all.push(it); });
+    });
+    /* 한솔스토리보드의 LPM 도어 28종은 소재로도 찾아볼 수 있게 별도 칩 */
+    if (mat === 'door') {
+      var lpm = all.filter(function (it) { return it.mat === 'LPM'; });
+      if (lpm.length) groups.push({ key: 'mat:LPM', label: 'LPM 소재', items: lpm });
+    }
+    return { title: set.label + ' 샘플 ' + (set.total || all.length) + '종', groups: groups, all: all };
+  }
+
+  function renderBoardChips() {
+    if (!boardChips || !boardState.col) return;
+    boardChips.innerHTML = '';
+    var chips = [{ key: 'all', label: '전체', count: boardState.col.all.length }];
+    boardState.col.groups.forEach(function (g) { chips.push({ key: g.key, label: g.label, count: g.items.length }); });
+    chips.forEach(function (ch) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cboard-chip' + (boardState.group === ch.key ? ' on' : '');
+      b.setAttribute('data-group', ch.key);
+      b.setAttribute('aria-pressed', boardState.group === ch.key ? 'true' : 'false');
+      b.appendChild(document.createTextNode(ch.label));
+      var sm = document.createElement('small');
+      sm.textContent = String(ch.count);
+      b.appendChild(sm);
+      b.addEventListener('click', function () {
+        boardState.group = ch.key;
+        renderBoardChips();
+        renderBoardGrid();
+      });
+      boardChips.appendChild(b);
+    });
+  }
+
+  function boardVisible() {
+    var col = boardState.col;
+    if (!col) return [];
+    var src = col.all;
+    if (boardState.group !== 'all') {
+      var g = null;
+      col.groups.forEach(function (x) { if (x.key === boardState.group) g = x; });
+      src = g ? g.items : col.all;
+    }
+    var t = (boardState.term || '').replace(/\s+/g, '').toLowerCase();
+    if (!t) return src;
+    return src.filter(function (it) {
+      var hay = (it.n + ' ' + it.c + ' ' + it.d + ' ' + it.mat).replace(/\s+/g, '').toLowerCase();
+      return hay.indexOf(t) !== -1;
+    });
+  }
+
+  function renderBoardGrid() {
+    if (!boardGrid || !boardState.col) return;
+    var col = boardState.col;
+    var list = boardVisible();
+    var chosen = PICKER_UI[boardState.mat] ? PICKER_UI[boardState.mat].get() : null;
+    boardGrid.innerHTML = '';
+    if (boardCount) {
+      boardCount.innerHTML = '';
+      var b = document.createElement('b');
+      b.textContent = list.length + '종';
+      boardCount.appendChild(b);
+      boardCount.appendChild(document.createTextNode(' / 전체 ' + col.all.length + '종'));
+    }
+    if (!list.length) {
+      var em = document.createElement('div');
+      em.className = 'cboard-empty';
+      em.textContent = '찾는 컬러가 없습니다. 다른 이름이나 그룹으로 찾아보세요.';
+      boardGrid.appendChild(em);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    list.forEach(function (it) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'cboard-card';
+      var isOn = !!(chosen && chosen.n === it.n && (boardState.mat !== 'door' || chosen.g === it.g));
+      if (isOn) { card.classList.add('on'); card.setAttribute('aria-pressed', 'true'); }
+      card.setAttribute('data-name', it.n);
+      card.setAttribute('aria-label', it.n + (it.c ? ' (' + it.c + ')' : '') + ' 샘플 선택');
+
+      var sw = document.createElement('span');
+      sw.className = 'cboard-sw';
+      var im = document.createElement('img');
+      im.alt = it.n + ' 샘플';
+      im.decoding = 'async';
+      im.src = it.i;
+      if (it.w && it.w.length === 4) {
+        im.className = 'cb-sprite';
+        im.style.width = (it.w[2] * 100) + '%';
+        im.style.height = (it.w[3] * 100) + '%';
+        im.style.left = (-it.w[0] * 100) + '%';
+        im.style.top = (-it.w[1] * 100) + '%';
+      } else {
+        im.className = 'cb-full';
+      }
+      sw.appendChild(im);
+      card.appendChild(sw);
+
+      var nm = document.createElement('span');
+      nm.className = 'cboard-name';
+      nm.textContent = it.n;
+      card.appendChild(nm);
+
+      if (it.c || it.mat) {
+        var sub = document.createElement('span');
+        sub.className = 'cboard-sub';
+        if (it.c) {
+          var code = document.createElement('span');
+          code.className = 'cboard-code';
+          code.textContent = it.c;
+          sub.appendChild(code);
+        }
+        if (it.mat) {
+          var mt = document.createElement('span');
+          mt.className = 'cboard-mat';
+          mt.textContent = it.mat;
+          sub.appendChild(mt);
+        }
+        card.appendChild(sub);
+      }
+      if (it.d) {
+        var ds = document.createElement('span');
+        ds.className = 'cboard-desc';
+        ds.textContent = it.d;
+        card.appendChild(ds);
+      }
+      var ck = document.createElement('span');
+      ck.className = 'cboard-check';
+      ck.textContent = '✓ 선택됨';
+      card.appendChild(ck);
+
+      card.addEventListener('click', function () { chooseFromBoard(it); });
+      frag.appendChild(card);
+    });
+    boardGrid.appendChild(frag);
+    if (chosen) {
+      var on = boardGrid.querySelector('.cboard-card.on');
+      if (on) {
+        window.setTimeout(function () {
+          try { on.scrollIntoView({ block: 'center' }); } catch (e) { }
+        }, 80);
+      }
+    }
+  }
+
+  function openColorBoard(mat) {
+    if (!boardEl || !COLORS || !COLORS[mat]) {
+      showToast('컬러 목록을 불러오지 못했습니다.');
+      return;
+    }
+    if (boardState.open) return;
+    boardState.mat = mat;
+    boardState.group = 'all';
+    boardState.term = '';
+    boardState.col = boardCollections(mat);
+    boardState.lastFocus = document.activeElement;
+    if (boardTitle) boardTitle.textContent = boardState.col.title;
+    if (boardSearch) boardSearch.value = '';
+
+    boardEl.hidden = false;
+    renderBoardChips();
+    renderBoardGrid();
+    if (boardGrid) boardGrid.scrollTop = 0;      /* 이전에 보던 팝업의 스크롤 위치 초기화 (보인 뒤에 해야 반영됨) */
+    window.setTimeout(function () { boardEl.classList.add('open'); if (boardGrid) boardGrid.scrollTop = 0; }, 10);
+    document.body.classList.add('lock');
+    boardState.open = true;
+    if (!boardState.hist) {
+      try { window.history.pushState({ bloomCheckColorBoard: 1 }, ''); boardState.hist = true; } catch (e) { boardState.hist = false; }
+    }
+  }
+
+  function chooseFromBoard(it) {
+    var ui = PICKER_UI[boardState.mat];
+    if (!ui) return;
+    var ok = ui.apply(it.n, boardState.mat === 'door' ? it.g : '', false);
+    if (ok) closeColorBoard(false);
+  }
+
+  function closeColorBoard(fromBack) {
+    if (!boardState.open) return;
+    boardState.open = false;
+    if (boardEl) {
+      boardEl.classList.remove('open');
+      window.setTimeout(function () { if (!boardState.open) boardEl.hidden = true; }, 300);
+    }
+    document.body.classList.remove('lock');
+    if (fromBack) {
+      boardState.hist = false;
+    } else if (boardState.hist) {
+      boardState.hist = false;
+      boardState.histSkip = true;
+      try { window.history.back(); } catch (e) { }
+    }
+    var lf = boardState.lastFocus;
+    if (lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) { } }
+  }
+
+  if (boardEl) {
+    if (boardClose) boardClose.addEventListener('click', function () { closeColorBoard(false); });
+    boardEl.addEventListener('click', function (e) { if (e.target === boardEl) closeColorBoard(false); });
+    if (boardSearch) {
+      boardSearch.addEventListener('input', function () {
+        boardState.term = boardSearch.value || '';
+        renderBoardGrid();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && boardState.open) closeColorBoard(false);
+    });
+    window.addEventListener('popstate', function () {
+      if (boardState.histSkip) { boardState.histSkip = false; return; }
+      if (boardState.open) closeColorBoard(true);
+    });
+  }
 
   /* ============================================================
      상판 종류(01) ↔ 컬러 고르기 연동
