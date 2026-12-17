@@ -507,19 +507,33 @@ figure{margin:0}
 /* ============================================================
    FOOTER
    ============================================================ */
-.ftr{background:var(--deep);color:rgba(255,255,255,.62);padding:clamp(44px,6vw,76px) 0 30px;position:relative;overflow:hidden}
-.ftr-in{display:grid;grid-template-columns:1.4fr .7fr 1fr;gap:clamp(24px,4vw,56px)}
-.ftr .logo{color:#fff}
-.ftr .logo .bloom-logo{height:46px}
-.ftr-tag{margin-top:18px;font-size:13px;line-height:1.85;color:rgba(255,255,255,.5);max-width:34ch}
-.ftr h4{color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
-.ftr-links{display:grid;gap:9px;font-size:13.5px}
-.ftr-links a:hover{color:var(--gold-2)}
-.ftr-info{display:grid;gap:9px;font-size:13px;font-variant-numeric:tabular-nums}
-.ftr-info a:hover{color:var(--gold-2)}
-.ftr-bottom{margin-top:clamp(30px,4vw,52px);padding-top:22px;padding-right:64px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.42)}
-.ftr-legal{display:flex;flex-wrap:wrap;gap:6px 16px}
-.ftr-legal b{color:rgba(255,255,255,.72);font-weight:600}
+/* 간결한 중앙 정렬 푸터 — 회사명·주소·연락처 · 점선 · 안내 · 점선 · 저작권 */
+.ftr{background:var(--deep);color:rgba(255,255,255,.6);padding:clamp(44px,6.4vw,72px) 0 clamp(30px,4.4vw,46px);position:relative;overflow:hidden}
+.ftr-min{max-width:640px;margin:0 auto;text-align:center}
+.ftr-co{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.3}
+.ftr-sub{margin-top:6px;font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.4);letter-spacing:-.01em}
+.ftr-addr{margin-top:11px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.56);letter-spacing:-.01em}
+.ftr-tel,.ftr-mail{margin-top:3px;font-size:12.5px;line-height:1.95;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ftr-tel a,.ftr-mail a{color:inherit;transition:color .25s}
+.ftr-tel a:hover,.ftr-mail a:hover{color:var(--gold-2)}
+.ftr-tel .ftr-sep{margin:0 7px;color:rgba(255,255,255,.22)}
+.ftr-dash{width:100%;max-width:520px;margin:24px auto 0;border-top:1px dashed rgba(255,255,255,.2)}
+.ftr-dash::after{content:"";display:block;width:104px;margin:9px auto 0;border-top:1px dashed rgba(255,255,255,.2)}
+.ftr-note{margin-top:17px;display:grid;gap:3px;font-size:11.5px;line-height:1.85;color:rgba(255,255,255,.5);letter-spacing:-.01em}
+.ftr-note-h{font-size:12px;font-weight:700;color:rgba(255,255,255,.82);margin-bottom:6px}
+.ftr-copy{margin-top:17px;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.36)}
+@media (max-width:520px){
+  .ftr-co{font-size:16px}
+  .ftr-sub{font-size:11px}
+  .ftr-addr,.ftr-tel,.ftr-mail{font-size:12px}
+  .ftr-tel .ftr-sep{margin:0 5px}
+  .ftr-note{font-size:11px;line-height:1.8}
+  .ftr-copy{font-size:10px;letter-spacing:.05em}
+}
+/* 메뉴(≡) 안의 앱 저장 링크 */
+.drawer-pwa{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.55);text-align:left}
+.drawer-pwa:hover{color:var(--gold-2)}
+body.is-standalone .drawer-pwa{display:none}
 
 /* to top */
 .to-top{
@@ -706,7 +720,6 @@ figure{margin:0}
   .sign-badge .sb-desc{font-size:11.5px}
   .visit-info{padding-top:20px}
   .assure-in{grid-template-columns:1fr}
-  .ftr-in{grid-template-columns:1fr 1fr}
   .modal-box{grid-template-columns:1fr;max-height:calc(100vh - 24px)}
   .modal-img{min-height:0;padding:20px;border-right:0;border-bottom:1px solid var(--line-2)}
   .modal-img img{max-height:32vh}
@@ -802,8 +815,6 @@ figure{margin:0}
   .card .nm{font-size:13px}
   .card .meta{padding:11px 12px 12px}
   .chip{font-size:12px;padding:7px 12px}
-  .ftr-in{grid-template-columns:1fr}
-  .ftr-bottom{flex-direction:column}
   .resbar .hint{display:none}
   .m-actions .btn{flex:1 1 100%}
   /* keep the sticky bar compact on phones */
