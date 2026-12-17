@@ -532,8 +532,10 @@ pre#specPreview{
 }
 .fmodal-search::placeholder{color:#a3aab8}
 .fmodal-search:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(20,33,61,.08);background:#fff}
-.fmodal-chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fmodal-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;padding-bottom:2px}
 .fmodal-chips::-webkit-scrollbar{display:none}
+.fmodal-chip.cat{border-style:dashed}
+.fmodal-chip.cat.on{border-style:solid}
 .fmodal-chip{
   flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
   font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap;
@@ -902,8 +904,8 @@ pre#specPreview{
     </div>
     <div class="fmodal-tools">
       <input type="search" class="fmodal-search" id="fridgeModelsSearch" placeholder="모델명·용량으로 찾기 (예: D646, 600L)" autocomplete="off" aria-label="냉장고 모델 검색">
-      <div class="fmodal-chips" id="fridgeModelsChips" role="group" aria-label="브랜드 선택"></div>
-      <p class="fmodal-note" id="fridgeModelsNote">모델을 누르면 설치치수와 공식 설치도면이 바로 뜨고, 이 팝업은 닫힙니다.</p>
+      <div class="fmodal-chips" id="fridgeModelsChips" role="group" aria-label="브랜드·라인업 선택"></div>
+      <p class="fmodal-note" id="fridgeModelsNote">브랜드·라인업으로 좁힌 뒤 모델을 누르면 설치치수와 공식 설치도면이 바로 뜨고, 이 팝업은 닫힙니다.</p>
     </div>
     <div class="fmodal-meta">
       <span id="fridgeModelsCount"></span>
@@ -963,11 +965,6 @@ pre#specPreview{
     { id: 'etc',    label: '기타 가전',  ph: '예: 식기세척기 14인용 600×600, 와인셀러, 워시타워' }
   ];
 
-  /* 자주 쓴 모델 : 선택하면 모델/규격명 + 가구장 제작 최소 내경(mm)이 입력잔에 채워짐
-     2026-12-18 — LG전자·삼성전자 공식 설치가이드의 설치 공간(가구장 내경) 수치로 냉장고를 다시 정리
-     · LG: lge.co.kr 설치가이드 냉장고 도면의 '설치(필요) 공간' 폭×높이×깊이
-     · 삼성: samsung.com 구매가이드 > 냉장고 설치가이드의 '냉장고장 內 규격' 폭×높이×깊이
-     · {g: 묶음이름, items: [{label, value}]} 모양이면 드롭다운에 optgroup으로 나뉜다. */
   /* 자주 쓴 모델 : 선택하면 모델/규격명 + 가구장 제작 최소 내경(mm)이 입력칸에 채워지고,
      그 아래에 그 모델의 공식 설치도면(전면·상단)이 함께 뜬다.
      2026-12-18 — LG전자·삼성전자 공식 설치가이드의 설치 공간(가구장 내경) 수치와 도면으로 정리
@@ -975,11 +972,13 @@ pre#specPreview{
      · 삼성: samsung.com 구매가이드 > 냉장고 설치가이드의 '냉장고장 內 규격' 폭×높이×깊이
      · {g: 묶음이름, items: [{label, value, ...}]} 모양이면 드롭다운에 optgroup으로 나뉜다.
      · 항목 하나가 담는 것
-         label/value : 드롭다운 글자 · 입력칸과 요약·사양표에 들어가는 문장 (예전 그대로)
+         label/value : 드롭다운 글자 · 입력칸과 요약·사양표에 들어가는 문장
          b/badge/type/cap/model/kit/yr : 📐 모델·도면 보기 팝업 카드에 쓰는 알맹이
          size/gap     : 가구장 치수 · 여백 (도면 카드에 크게 보이는 숫자)
          imgs         : images/fridge/ 안의 도면 파일 이름 (전면, 상단)
-         note         : 도면에 덧붙일 한 줄 (공식 조합 도면이 없을 때 등)
+         note         : 도면에 덧붙일 한 줄 (공식 조합 도면이 없거나 페어 도면일 때 등)
+     · badge 값이 팝업의 필터가 된다 — 'Fit & Max' · '키친핏 맥스' · '키친핏' · '빌트인' · '프리스탠딩'
+       type에 '조합'이 들어가면 '조합' 필터에 걸린다.
      도면을 새로 넣을 때는 work/fridge_diag/build_fridge_imgs.py 로 images/fridge/ 에 webp를 만들고
      여기 imgs에 파일 이름만 적으면 된다. */
   var GEAR_PRESETS = {
@@ -990,9 +989,9 @@ pre#specPreview{
           b: 'LG', badge: 'Fit & Max', type: '모던엣지 (상냉장·하냉동)', cap: '400L', model: 'Q405', kit: 'FM-KIT1', yr: '26년형', size: '705 × 1,869 × 700', gap: '좌우 4 · 상단 9',
           imgs: ['lg-q405-01', 'lg-q405-02']
         },
-        { label: '모던엣지 300L Q336 (26년형)',
-          value: 'LG 디오스 모던엣지 300L Q336 (가구장 폭 605×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)',
-          b: 'LG', badge: 'Fit & Max', type: '모던엣지 (상냉장·하냉동)', cap: '300L', model: 'Q336', kit: 'FM-KIT1', yr: '26년형', size: '605 × 1,869 × 700', gap: '좌우 4 · 상단 9',
+        { label: '모던엣지 300L Q336·M336 (26년형)',
+          value: 'LG 디오스 모던엣지 300L Q336·M336 (가구장 폭 605×높이 1,869×깊이 700mm / 좌우 4·상단 9mm, 720 권장)',
+          b: 'LG', badge: 'Fit & Max', type: '모던엣지 (상냉장·하냉동)', cap: '300L', model: 'Q336/M336', kit: 'FM-KIT1', yr: '26년형', size: '605 × 1,869 × 700', gap: '좌우 4 · 상단 9',
           imgs: ['lg-q336-01', 'lg-q336-02']
         },
         { label: '상냉장/하냉동 600L G646 (26년형)',
@@ -1000,9 +999,9 @@ pre#specPreview{
           b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동', cap: '600L', model: 'G646', kit: 'FM-KIT1', yr: '26년형', size: '919 × 1,869 × 700', gap: '좌우 4 · 상단 9 · 후면핸들 제거',
           imgs: ['lg-g646-01', 'lg-g646-02']
         },
-        { label: '상냉장/하냉동 600L M626 (25년형)',
-          value: 'LG 디오스 상냉장하냉동 600L M626 (가구장 폭 919×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm, 720 권장)',
-          b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동', cap: '600L', model: 'M626', kit: 'OC-KIT6', yr: '25년형', size: '919 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
+        { label: '상냉장/하냉동 600L M626·M616 (25년형)',
+          value: 'LG 디오스 상냉장하냉동 600L M626·M616 (가구장 폭 919×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 25mm, 720 권장)',
+          b: 'LG', badge: 'Fit & Max', type: '상냉장·하냉동', cap: '600L', model: 'M626/M616', kit: 'OC-KIT6', yr: '25년형', size: '919 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
           imgs: ['lg-m626-01', 'lg-m626-02']
         },
         { label: '상냉장/하냉동 500L M516 (25년형)',
@@ -1030,18 +1029,40 @@ pre#specPreview{
           b: 'LG', badge: 'Fit & Max', type: '김치냉장고 (김치톡톡)', cap: '300L', model: 'Z334', kit: 'OC-KIT6', yr: '25년형', size: '674 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 25',
           imgs: ['lg-z334-01', 'lg-z334-02']
         },
-        { label: '컨버터블 패키지 300L X326 (26년형)',
-          value: 'LG 디오스 컨버터블 300L X326 (가구장 폭 606×높이 1,869×깊이 700mm / 좌우 4·상단 9·후면 40mm)',
-          b: 'LG', badge: 'Fit & Max', type: '컨버터블 패키지', cap: '300L', model: 'X326', yr: '26년형', size: '606 × 1,869 × 700', gap: '좌우 4 · 상단 9 · 후면 40',
+        { label: '컨버터블 패키지 300L X326·Y326·Z326 (26년형)',
+          value: 'LG 디오스 컨버터블 300L X326·Y326·Z326 (가구장 폭 606×높이 1,869×깊이 700mm / 좌우 4·상단 9·후면 40mm)',
+          b: 'LG', badge: 'Fit & Max', type: '컨버터블 패키지 (냉장·냉동·김치)', cap: '300L', model: 'X326/Y326/Z326', kit: 'OC-KIT8 (2대 페어)', yr: '26년형', size: '606 × 1,869 × 700', gap: '좌우 4 · 상단 9 · 후면 40',
           imgs: ['lg-x326-01', 'lg-x326-02']
         },
-        { label: '컨버터블 패키지 300L X324 (25년형)',
-          value: 'LG 디오스 컨버터블 300L X324 (가구장 폭 606×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 40mm)',
-          b: 'LG', badge: 'Fit & Max', type: '컨버터블 패키지', cap: '300L', model: 'X324', yr: '25년형', size: '606 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 40',
+        { label: '컨버터블 패키지 300L X324·Y324·Z324 (25년형)',
+          value: 'LG 디오스 컨버터블 300L X324·Y324·Z324 (가구장 폭 606×높이 1,875×깊이 700mm / 좌우 4·상단 15·후면 40mm)',
+          b: 'LG', badge: 'Fit & Max', type: '컨버터블 패키지 (냉장·냉동·김치)', cap: '300L', model: 'X324/Y324/Z324', kit: 'OC-KIT8 (2대 페어)', yr: '25년형', size: '606 × 1,875 × 700', gap: '좌우 4 · 상단 15 · 후면 40',
           imgs: ['lg-x324-01', 'lg-x324-02']
         }
       ] },
+      { g: 'LG · 빌트인 타입 (가구장 내경)', items: [
+        { label: '무드업 모던엣지 300L Q344 (24년형)',
+          value: 'LG 디오스 무드업 모던엣지 300L 빌트인 타입 Q344 (가구장 폭 628×높이 1,890×깊이 700mm / 본체 16.5·도어 22·상단 20mm, 720 권장)',
+          b: 'LG', badge: '빌트인', type: '빌트인 타입 (무드업 모던엣지)', cap: '300L', model: 'Q344', yr: '24년형', size: '628 × 1,890 × 700', gap: '좌우 본체 16.5 · 도어 22 · 상단 20',
+          imgs: ['lg-q344-01']
+        },
+        { label: '모던엣지 300L M344·Q343·Q342 (22~24년형)',
+          value: 'LG 디오스 모던엣지 300L 빌트인 타입 M344·Q343·Q342 (가구장 폭 628×높이 1,880×깊이 700mm / 본체 16.5·도어 22·상단 20mm)',
+          b: 'LG', badge: '빌트인', type: '빌트인 타입 (모던엣지)', cap: '300L', model: 'M344/Q343', yr: '22~24년형', size: '628 × 1,880 × 700', gap: '좌우 본체 16.5 · 도어 22 · 상단 20',
+          imgs: ['lg-m344-01']
+        },
+        { label: '컨버터블 패키지 300L X320·Y320·Z320 (21년형)',
+          value: 'LG 디오스 컨버터블 패키지 300L 빌트인 타입 X320·Y320·Z320 (가구장 폭 628×높이 1,880×깊이 700mm / 본체 16.5·도어 22·상단 20mm)',
+          b: 'LG', badge: '빌트인', type: '빌트인 타입 (컨버터블 패키지)', cap: '300L', model: 'X320/Y320/Z320', yr: '21년형', size: '628 × 1,880 × 700', gap: '좌우 본체 16.5 · 도어 22 · 상단 20',
+          imgs: ['lg-x320-01']
+        }
+      ] },
       { g: 'LG · 2~3대 조합 (가구장 내경)', items: [
+        { label: '상냉장 600L+김치 400L (G646+Z484, 26년형)',
+          value: 'LG Fit&Max 상냉장 600L+김치 400L 26년형 (가구장 폭 1,762×높이 1,875×깊이 700mm / 제품 간 8·좌우 4·상단 15mm)',
+          b: 'LG', badge: 'Fit & Max', type: '2대 조합 · 상냉장 600L + 김치 400L', cap: '1,000L', model: 'G646+Z484', kit: 'OC-KIT7', yr: '26년형', size: '1,762 × 1,875 × 700', gap: '제품 간 8 · 좌우 4 · 상단 15',
+          imgs: ['lg-set-g646-z484-01']
+        },
         { label: '모던엣지 400L 2대 (Q405×2)',
           value: 'LG Fit&Max 모던엣지 400L 2대 (가구장 폭 1,410×높이 1,869×깊이 700mm / 제품 간 8·좌우 4·상단 9mm)',
           b: 'LG', badge: 'Fit & Max', type: '2대 조합 · 모던엣지 400L ×2', cap: '800L', model: 'Q405 ×2', kit: 'FM-KIT2', size: '1,410 × 1,869 × 700', gap: '제품 간 8 · 좌우 4 · 상단 9',
@@ -1072,7 +1093,7 @@ pre#specPreview{
       { g: 'LG · 프리스탠딩 (가구장 설치 불가)', items: [
         { label: '디오스 양문형 800L S836 (25년형)',
           value: 'LG 디오스 양문형 800L S836 (설치 공간 폭 1,013×높이 1,810×깊이 963mm / 제품 913×1,790×913, 후면·좌우 50·상단 20mm)',
-          b: 'LG', badge: '프리스탠딩', type: '양문형 (가구장 설치 불가)', cap: '800L', model: 'S836', yr: '25년형', size: '설치 공간 1,013 × 1,810 × 963', gap: '제품 913×1,790×913 · 후면·좌우 50 · 상단 20',
+          b: 'LG', badge: '프리스탠딩', type: '양문형 (가구장 설치 불가)', cap: '800L', model: 'S836 (S834·J814)', yr: '25년형', size: '설치 공간 1,013 × 1,810 × 963', gap: '제품 913×1,790×913 · 후면·좌우 50 · 상단 20',
           imgs: ['lg-s836-01', 'lg-s836-02']
         }
       ] },
@@ -1088,7 +1109,7 @@ pre#specPreview{
           imgs: ['ss-kfmax-kimchi-4door']
         }
       ] },
-      { g: '삼성 · 키친핏 (2021년~, 가구장 내경)', items: [
+      { g: '삼성 · 키친핏 Infinite Line·비스포크 (가구장 내경)', items: [
         { label: '비스포크 4도어 키친핏 RF60*',
           value: '삼성 비스포크 4도어 키친핏 RF60* (가구장 폭 936×높이 1,900×깊이 700mm / 측면 12mm, 콘센트 있으면 720)',
           b: '삼성', badge: '키친핏', type: '비스포크 4도어', model: 'RF60*', size: '936 × 1,900 × 700', gap: '측면 12 · 콘센트 있으면 720',
@@ -1108,6 +1129,41 @@ pre#specPreview{
           value: '삼성 비스포크 김치플러스 3도어 키친핏 695 (가구장 폭 719×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 7mm)',
           b: '삼성', badge: '키친핏', type: '비스포크 김치플러스 3도어', model: '김치 3도어', size: '719 × 1,900 × 700', gap: '측면 12 · 제품 간 7',
           imgs: ['ss-kf-kimchi-3door']
+        },
+        { label: 'Infinite Line 냉장고 4도어 키친핏',
+          value: '삼성 Infinite Line 냉장고 4도어 키친핏 (가구장 폭 936×높이 1,900×깊이 700mm / 측면 12mm, 콘센트 있으면 720)',
+          b: '삼성', badge: '키친핏', type: 'Infinite Line 4도어', model: 'Infinite Line 4도어', size: '936 × 1,900 × 700', gap: '측면 12 · 콘센트 있으면 720',
+          imgs: ['ss-inf-4door-kf'],
+          note: '공식 도면은 4도어+김치 4도어 페어(1,741mm) 기준입니다. 4도어 단품은 폭 912mm·측면 12mm로 가구장 936mm입니다.'
+        },
+        { label: 'Infinite Line 1도어 (냉장·냉동·김치·와인)',
+          value: '삼성 Infinite Line 1도어 키친핏 RR40C9981APG 외 (가구장 폭 605×높이 1,900×깊이 700mm / 측면 5mm, 제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: 'Infinite Line 1도어 (냉장·냉동·김치·와인)', model: 'RR40C9981APG 외', size: '605 × 1,900 × 700', gap: '측면 5 · 제품 간 10',
+          imgs: ['ss-inf-1door-kf'],
+          note: '공식 도면은 1도어 2대 기준입니다. 1도어 단품은 폭 595mm·측면 5mm로 가구장 605mm입니다.'
+        },
+        { label: 'Infinite Line 김치플러스 4도어 키친핏 418L',
+          value: '삼성 Infinite Line 김치플러스 4도어 키친핏 418L RQ42DB99T2APG (가구장 폭 819×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: 'Infinite Line 김치플러스 4도어', cap: '418L', model: 'RQ42DB99T2APG', size: '819 × 1,900 × 700', gap: '측면 12 · 제품 간 10',
+          imgs: ['ss-inf-kimchi-4door-kf'],
+          note: '공식 도면은 4+4도어 페어 기준입니다. 김치 4도어 단품은 폭 795mm·측면 12mm로 가구장 819mm입니다.'
+        },
+        { label: 'Infinite Line 김치플러스 1도어 키친핏',
+          value: '삼성 Infinite Line 김치플러스 1도어 키친핏 (가구장 폭 605×높이 1,900×깊이 700mm / 측면 5mm, 제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: 'Infinite Line 김치플러스 1도어', model: 'Infinite 김치 1도어', size: '605 × 1,900 × 700', gap: '측면 5 · 제품 간 10',
+          imgs: ['ss-inf-kimchi-1door-kf'],
+          note: '공식 도면은 1도어 2대 기준입니다. 1도어 단품은 폭 595mm·측면 5mm로 가구장 605mm입니다.'
+        },
+        { label: '비스포크 2도어 키친핏 333L',
+          value: '삼성 비스포크 2도어 키친핏 333L RB33A3662AP 등 (가구장 폭 619×높이 1,900×깊이 700mm / 측면 12mm, 제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: '비스포크 2도어 (상냉장·하냉동)', cap: '333L', model: 'RB33A3662AP 등', size: '619 × 1,900 × 700', gap: '측면 12 · 제품 간 10',
+          imgs: ['ss-bs-2door-kf'],
+          note: '2도어 단품은 폭 595mm·측면 12mm로 가구장 619mm입니다.'
+        },
+        { label: '비스포크 김치플러스 4도어 키친핏 RQ42*',
+          value: '삼성 비스포크 김치플러스 4도어 키친핏 RQ42* (가구장 폭 819×높이 1,900×깊이 700mm / 측면 12mm, 콘센트 있으면 720)',
+          b: '삼성', badge: '키친핏', type: '비스포크 김치플러스 4도어', model: 'RQ42*', size: '819 × 1,900 × 700', gap: '측면 12 · 콘센트 있으면 720',
+          imgs: ['ss-bs-kimchi-rq42']
         }
       ] },
       { g: '삼성 · 2대 이상 조합 (가구장 내경)', items: [
@@ -1134,8 +1190,23 @@ pre#specPreview{
         },
         { label: 'Infinite Line 1도어 4대 (냉동+김치+와인+냉장)',
           value: '삼성 Infinite Line 1도어 4대 (가구장 폭 2,420×높이 1,900×깊이 700mm / 측면 5·제품 간 10mm)',
-          b: '삼성', badge: 'Infinite Line', type: '4대 조합 · 1도어 ×4', model: 'Infinite 1도어 ×4', size: '2,420 × 1,900 × 700', gap: '측면 5 · 제품 간 10',
+          b: '삼성', badge: '키친핏', type: '4대 조합 · 1도어 ×4', model: 'Infinite 1도어 ×4', kit: 'RA-C00K1CAA', size: '2,420 × 1,900 × 700', gap: '측면 5 · 제품 간 10',
           imgs: ['ss-set-infinite-1door-x4']
+        },
+        { label: 'Infinite Line 4+4도어 (냉장 4도어+김치 4도어)',
+          value: '삼성 Infinite Line 키친핏 4+4도어 (가구장 폭 1,741×높이 1,900×깊이 700mm / 측면 12·제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: '2대 조합 · 4도어 + 김치 4도어', model: 'Infinite 4도어 + 김치 4도어', kit: 'RA-C00K1DAA', size: '1,741 × 1,900 × 700', gap: '측면 12 · 제품 간 10',
+          imgs: ['ss-set-inf-4plus4']
+        },
+        { label: 'Infinite Line 1도어 2대 (냉동+냉장)',
+          value: '삼성 Infinite Line 키친핏 1+1도어 (가구장 폭 1,210×높이 1,900×깊이 700mm / 측면 5·제품 간 10mm)',
+          b: '삼성', badge: '키친핏', type: '2대 조합 · 1도어(냉동) + 1도어(냉장)', model: 'Infinite 1도어 ×2', kit: 'RA-C00K1CAA', size: '1,210 × 1,900 × 700', gap: '측면 5 · 제품 간 10',
+          imgs: ['ss-set-inf-1plus1']
+        },
+        { label: '비스포크 4+3+1도어 (냉장 4도어+김치 3도어+변온 1도어)',
+          value: '삼성 비스포크 키친핏 4+3+1도어 (가구장 폭 2,108×높이 1,900×깊이 700mm / 측면 12·제품 간 7·15mm)',
+          b: '삼성', badge: '키친핏', type: '3대 조합 · 4도어 + 김치 3도어 + 1도어', model: '4도어 + 김치 3도어 + 1도어', kit: 'RA-C00K1DAA', size: '2,108 × 1,900 × 700', gap: '측면 12 · 제품 간 7·15',
+          imgs: ['ss-set-bs-4plus3plus1']
         }
       ] },
       { g: '삼성 · 프리스탠딩 (가구장 설치 불가)', items: [
@@ -1148,6 +1219,23 @@ pre#specPreview{
           value: '삼성 비스포크 김치플러스 4도어 프리스탠딩 (설치 공간 높이 1,900 이상·후면·좌우 50mm / 페어·키친핏 설치 불가)',
           b: '삼성', badge: '프리스탠딩', type: '비스포크 김치플러스 4도어 (가구장 설치 불가)', model: 'RK**F49*', size: '설치 공간 높이 1,900 이상', gap: '후면·좌우 50',
           imgs: ['ss-fs-kimchi-4door']
+        },
+        { label: 'Infinite Line 4도어 프리스탠딩 RF10B9965APK',
+          value: '삼성 Infinite Line 4도어 프리스탠딩 RF10B9965APK (설치 공간 폭 1,012×높이 1,900 이상×깊이 980mm / 제품 912×1,856×930, 후면·좌우 50mm)',
+          b: '삼성', badge: '프리스탠딩', type: 'Infinite Line 4도어 (가구장 설치 불가)', model: 'RF10B9965APK', size: '1,012 × 1,900 이상 × 980', gap: '제품 912×1,856×930 · 후면·좌우 50',
+          imgs: ['ss-inf-4door-fs']
+        },
+        { label: '비스포크 양문형 RS80F*',
+          value: '삼성 비스포크 양문형 RS80F* (설치 공간 폭 1,012×높이 1,786×깊이 766mm / 제품 912×1,786×716, 후면·좌우 50mm)',
+          b: '삼성', badge: '프리스탠딩', type: '양문형 (가구장 설치 불가)', model: 'RS80F*', size: '1,012 × 1,786 × 766', gap: '제품 912×1,786×716 · 후면·좌우 50',
+          imgs: ['ss-fs-rs80f'],
+          note: '설치 공간은 공식 제품 치수에 뒤·옆 50mm 여유를 더한 값입니다.'
+        },
+        { label: '비스포크 양문형 RS63*',
+          value: '삼성 비스포크 양문형 RS63* (설치 공간 폭 1,012×높이 1,780×깊이 790mm / 제품 912×1,780×740, 후면·좌우 50mm)',
+          b: '삼성', badge: '프리스탠딩', type: '양문형 (가구장 설치 불가)', model: 'RS63*', size: '1,012 × 1,780 × 790', gap: '제품 912×1,780×740 · 후면·좌우 50',
+          imgs: ['ss-fs-rs63'],
+          note: '설치 공간은 공식 제품 치수에 뒤·옆 50mm 여유를 더한 값입니다.'
         }
       ] }
     ],
@@ -1685,7 +1773,10 @@ pre#specPreview{
   }
 
   /* ---------- 📐 냉장고 모델 · 도면 팝업 ---------- */
-  var FM = { open: false, brand: 'all', term: '', hist: false, histSkip: false, lastFocus: null };
+  /* 필터 : 브랜드(LG·삼성)는 하나만, 라인업(Fit & Max·키친핏 Max·키친핏·빌트인·프리스탠딩·조합)은 하나만.
+     브랜드를 누르면 라인업은 풀리고, 라인업을 누르면 브랜드는 '전체'로 돌아간다. */
+  var FM = { open: false, brand: 'all', tag: '', term: '', hist: false, histSkip: false, lastFocus: null };
+  var FM_TAGS = ['Fit & Max', '키친핏 Max', '키친핏', '빌트인', '프리스탠딩', '조합'];
   var fmEl = document.getElementById('fridgeModels');
   var fmList = document.getElementById('fridgeModelsList');
   var fmChips = document.getElementById('fridgeModelsChips');
@@ -1693,8 +1784,15 @@ pre#specPreview{
   var fmSearch = document.getElementById('fridgeModelsSearch');
   var fmClose = document.getElementById('fridgeModelsClose');
 
+  function fridgeHasTag(it, tag) {
+    if (tag === '조합') return /조합/.test(it.type || '');
+    if (tag === '키친핏 Max') return it.badge === '키친핏 맥스' || it.badge === '키친핏 Max';
+    return it.badge === tag;
+  }
+
   function fridgeMatches(it) {
     if (FM.brand !== 'all' && it.b !== FM.brand) return false;
+    if (FM.tag && !fridgeHasTag(it, FM.tag)) return false;
     var t = (FM.term || '').replace(/\s+/g, '').toLowerCase();
     if (!t) return true;
     var hay = [it.label, it.model, it.type, it.cap, it.kit, it.badge, it.yr, it.size, it.gap].join(' ')
@@ -1705,16 +1803,29 @@ pre#specPreview{
   function renderFridgeChips() {
     if (!fmChips) return;
     fmChips.innerHTML = '';
-    var n = { all: FRIDGE_ITEMS.length, LG: 0, '삼성': 0 };
-    FRIDGE_ITEMS.forEach(function (it) { n[it.b] = (n[it.b] || 0) + 1; });
-    [['all', '전체', n.all], ['LG', 'LG', n.LG], ['삼성', '삼성', n['삼성']]].forEach(function (c) {
-      var b = fdEl('button', 'fmodal-chip' + (FM.brand === c[0] ? ' on' : ''));
+    var chips = [{ key: 'all', label: '전체', kind: 'all' }];
+    ['LG', '삼성'].forEach(function (b) { chips.push({ key: 'b:' + b, label: b, kind: 'brand', value: b }); });
+    FM_TAGS.forEach(function (tg) { chips.push({ key: 't:' + tg, label: tg, kind: 'tag', value: tg }); });
+
+    function isOn(c) {
+      if (c.kind === 'all') return FM.brand === 'all' && !FM.tag;
+      if (c.kind === 'brand') return !FM.tag && FM.brand === c.value;
+      return FM.tag === c.value;
+    }
+
+    chips.forEach(function (c) {
+      var b = fdEl('button', 'fmodal-chip' + (c.kind === 'tag' ? ' cat' : '') + (isOn(c) ? ' on' : ''));
       b.type = 'button';
-      b.setAttribute('data-brand', c[0]);
-      b.setAttribute('aria-pressed', FM.brand === c[0] ? 'true' : 'false');
-      b.appendChild(document.createTextNode(c[1]));
-      b.appendChild(fdEl('small', null, String(c[2])));
-      b.addEventListener('click', function () { FM.brand = c[0]; renderFridgeChips(); renderFridgeList(); });
+      b.setAttribute('data-key', c.key);
+      b.setAttribute('aria-pressed', isOn(c) ? 'true' : 'false');
+      b.appendChild(document.createTextNode(c.label));
+      b.addEventListener('click', function () {
+        if (c.kind === 'all') { FM.brand = 'all'; FM.tag = ''; }
+        else if (c.kind === 'brand') { FM.brand = c.value; FM.tag = ''; }
+        else { FM.tag = (FM.tag === c.value) ? '' : c.value; FM.brand = 'all'; }
+        renderFridgeChips();
+        renderFridgeList();
+      });
       fmChips.appendChild(b);
     });
   }
@@ -1726,7 +1837,9 @@ pre#specPreview{
     if (fmCount) {
       fmCount.innerHTML = '';
       fmCount.appendChild(fdEl('b', null, list.length + '개 모델'));
-      fmCount.appendChild(document.createTextNode(' / 전체 ' + FRIDGE_ITEMS.length + '개'));
+      var scope = FM.term && FM.term.trim() ? ' 검색' : '';
+      var who = [FM.brand !== 'all' ? FM.brand : '', FM.tag].filter(Boolean).join(' · ');
+      fmCount.appendChild(document.createTextNode(' / 전체 ' + FRIDGE_ITEMS.length + '개' + (who ? ' · ' + who : scope ? ' 검색 결과' : '')));
     }
     if (!list.length) {
       fmList.appendChild(fdEl('div', 'fm-empty', '찾는 모델이 없습니다. 모델명(예: D646)이나 용량(예: 600L)으로 다시 찾아보세요.'));
