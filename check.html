@@ -276,6 +276,12 @@ pre#preview{
 .spec-select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .spec-note{margin-top:7px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ok);letter-spacing:-.01em}
 .spec-note:empty{display:none}
+.spec-swatch{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 9px;border:1px solid var(--line-2);border-radius:11px;background:#fbfaf7}
+.spec-swatch[hidden]{display:none}
+.spec-swatch-im{flex:none;width:44px;height:44px;border-radius:8px;background:#eee center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(20,33,61,.08)}
+.spec-swatch-tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.spec-swatch-tx b{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.spec-swatch-tx span{font-size:11px;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
 
 /* ---------- 도면 우측용 사양표 ---------- */
 .spec-box{background:#fff;border-color:#e3d8c3}
@@ -455,7 +461,7 @@ pre#specPreview{
   <div class="prog-in">
     <div class="prog-top">
       <span class="prog-label">필수 사양 선택</span>
-      <span class="prog-badge" id="progBadge">0/6 선택 완료</span>
+      <span class="prog-badge" id="progBadge">0/7 선택 완료</span>
     </div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
   </div>
@@ -495,7 +501,7 @@ pre#specPreview{
 
   <!-- 필수 사양 -->
   <section class="card" aria-labelledby="reqTitle">
-    <h2 class="card-title" id="reqTitle"><span class="bar"></span>필수 사양 <span style="font-size:12px;font-weight:700;color:var(--gold);margin-left:2px">6개 항목</span></h2>
+    <h2 class="card-title" id="reqTitle"><span class="bar"></span>필수 사양 <span style="font-size:12px;font-weight:700;color:var(--gold);margin-left:2px">7개 항목</span></h2>
     <p class="card-desc">각 항목에서 하나만 선택해 주세요. 모르시는 항목은 <b>미정(상담)</b>을 선택하시면 상담 시 함께 정합니다.</p>
     <div id="questions"></div>
   </section>
@@ -503,7 +509,7 @@ pre#specPreview{
   <!-- 도어 · 상판 컬러 고르기 (한솔스토리보드 · LX 하이막스 · 블룸세라믹) -->
   <section class="card" id="color-pick-card" aria-labelledby="detailTitle">
     <h2 class="card-title" id="detailTitle"><span class="bar"></span>도어 · 상판 컬러 고르기</h2>
-    <p class="card-desc">고른 컬러는 도면 사양표·요약에 그대로 들어갑니다.</p>
+    <p class="card-desc">위 <b>필수 사양</b>을 먼저 고르신 뒤, 원하시는 컬러를 골라 주세요. 고른 컬러는 스와치로 보이고 도면 사양표·요약에 그대로 들어갑니다.</p>
     <div id="specFields"></div>
   </section>
 
@@ -533,7 +539,7 @@ pre#specPreview{
   <section class="card preview" aria-labelledby="previewTitle">
     <div class="preview-head">
       <h2 class="card-title" id="previewTitle" style="margin-bottom:0"><span class="bar"></span>실시간 선택 요약</h2>
-      <span class="preview-state" id="previewState">필수 6개 항목을 선택해 주세요</span>
+      <span class="preview-state" id="previewState">필수 7개 항목을 선택해 주세요</span>
     </div>
     <pre id="preview" aria-live="polite"></pre>
 
@@ -604,6 +610,7 @@ pre#specPreview{
   var SMS_NO = '01097623000';
 
   var QUESTIONS = [
+    { id: 'top',    label: '상판 종류',   options: ['세라믹', '인조대리석(하이막스)'],                                     customLabel: '기타(직접 입력)', ph: '예: 그라니트, 엔지니어드 스톤 등' },
     { id: 'thick',  label: '상판 두께',   options: ['12T', '24T', '50T'],                                                          ph: '예: 20T, 30T' },
     { id: 'sink',   label: '씽크볼',      options: ['무포켓 850', '사각볼 860', '사각볼 깜뽀르떼 860'], customLabel: '기타(직접 입력)', ph: '예: 사각볼 780, 특수 규격' },
     { id: 'faucet', label: '수도 (수전)', options: ['보급형', '중급형', '고급형'],                                               ph: '예: 수입 브랜드, 특정 모델명' },
@@ -782,6 +789,7 @@ pre#specPreview{
         var st = state[q.id];
         if (kind === 'opt') {
           st.kind = 'opt'; st.value = value;
+          if (q.id === 'top') syncPickFromTop(value);
         } else if (kind === 'consult') {
           st.kind = 'consult'; st.value = '미정(상담)';
         } else if (kind === 'custom') {
@@ -947,7 +955,8 @@ pre#specPreview{
     { id: 'ceramic', title: '블룸세라믹',     tag: '세라믹 18종',      mat: 'ceramic', find: false }
   ];
 
-  function boardHref(mat) { return BOARD_BASE + '?mat=' + mat + '#products'; }
+  /* 홈페이지는 세라믹 상판 18종 · 주방 하드웨어 1,492종만 싣는다 → 컬러 보드 링크도 세라믹만 */
+  function boardHref(mat) { return BOARD_BASE + '?v=' + mat + '#products'; }
 
   /* 드롭다운 안의 묶음 — 한솔스토리보드는 라인업(시그니처·스페셜·엔트리·틴타) + 소재(LPM) */
   function pickerGroups(p) {
@@ -1013,19 +1022,23 @@ pre#specPreview{
     tag.className = 'spec-tag';
     tag.textContent = p.tag;
 
-    var board = document.createElement('a');
-    board.className = 'spec-board';
-    board.href = boardHref(p.mat);
-    board.target = '_blank';
-    board.rel = 'noopener';
-    board.setAttribute('data-board', p.mat);
-    board.textContent = '🎨 컬러 보드 보기';
-    board.title = p.title + ' ' + p.tag + ' 컬러 보드 (새 창)';
+    /* 컬러 보드 보기는 세라믹만 — 홈페이지 세라믹 목록으로 넘긴다 */
+    var board = null;
+    if (p.id === 'ceramic') {
+      board = document.createElement('a');
+      board.className = 'spec-board';
+      board.href = boardHref(p.mat);
+      board.target = '_blank';
+      board.rel = 'noopener';
+      board.setAttribute('data-board', p.mat);
+      board.textContent = '🎨 컬러 보드 보기';
+      board.title = p.title + ' ' + p.tag + ' 컬러 보드 (새 창)';
+    }
 
     head.appendChild(num);
     head.appendChild(name);
     head.appendChild(tag);
-    head.appendChild(board);
+    if (board) head.appendChild(board);
     item.appendChild(head);
 
     /* 한솔스토리보드 115종은 이름으로 좁혀서 고를 수 있게 */
@@ -1049,6 +1062,43 @@ pre#specPreview{
     var note = document.createElement('p');
     note.className = 'spec-note';
     item.appendChild(note);
+
+    /* 고른 컬러의 작은 스와치 + 설명 */
+    var swatch = document.createElement('div');
+    swatch.className = 'spec-swatch';
+    swatch.hidden = true;
+    var swIm = document.createElement('span');
+    swIm.className = 'spec-swatch-im';
+    var swTx = document.createElement('div');
+    swTx.className = 'spec-swatch-tx';
+    var swName = document.createElement('b');
+    var swDesc = document.createElement('span');
+    swTx.appendChild(swName);
+    swTx.appendChild(swDesc);
+    swatch.appendChild(swIm);
+    swatch.appendChild(swTx);
+    item.appendChild(swatch);
+
+    function paintSwatch(it) {
+      var src = it.src || {};
+      if (!src.i) { swatch.hidden = true; return; }
+      swIm.style.backgroundImage = 'url("' + src.i + '")';
+      if (src.w && src.w.length === 4) {
+        var c = src.w;
+        swIm.style.backgroundSize = (c[2] * 100) + '% ' + (c[3] * 100) + '%';
+        swIm.style.backgroundPosition =
+          (c[2] > 1 ? (c[0] / (c[2] - 1)) * 100 : 0) + '% ' +
+          (c[3] > 1 ? (c[1] / (c[3] - 1)) * 100 : 0) + '%';
+        swIm.style.backgroundRepeat = 'no-repeat';
+      } else {
+        swIm.style.backgroundSize = 'cover';
+        swIm.style.backgroundPosition = 'center';
+      }
+      swName.textContent = it.n + (it.c ? ' (' + it.c + ')' : '');
+      swDesc.textContent = src.d || (src.mat ? '소재 ' + src.mat : '');
+      swDesc.hidden = !swDesc.textContent;
+      swatch.hidden = false;
+    }
 
     var flat = [];        /* option value = flat 인덱스 */
     var chosen = null;    /* 마지막으로 고른 컬러 — 검색으로 목록을 다시 그려도 선택이 보이게 */
@@ -1114,7 +1164,9 @@ pre#specPreview{
           otherCleared = true;
         }
       }
+      paintSwatch(it);
       note.textContent = pickNote(p, it, otherCleared);
+      syncTopFromPick(p.id);
       refresh();
       if (!silent) showToast((p.id === 'door' ? '도어' : '상판') + ' 컬러를 넣었습니다: ' + it.n);
     }
@@ -1130,6 +1182,7 @@ pre#specPreview{
         sel.classList.remove('on');
         item.classList.remove('done');
         note.textContent = '';
+        swatch.hidden = true;
       },
       /* 지금 고른 컬러 (보관용) */
       get: function () {
@@ -1165,6 +1218,34 @@ pre#specPreview{
 
     specFieldsEl.appendChild(item);
   });
+
+  /* ============================================================
+     상판 종류(01) ↔ 컬러 고르기 연동
+     · 상판 컬러를 고르면 01 상판 종류가 그 소재로 자동 선택된다.
+     · 01 상판 종류를 직접 바꾸면 반대쪽 컬러 선택은 지운다.
+     ============================================================ */
+  var TOPQ = null;
+  QUESTIONS.forEach(function (q) { if (q.id === 'top') TOPQ = q; });
+
+  function topOptionFor(mat) {
+    return mat === 'ceramic' ? '세라믹' : '인조대리석(하이막스)';
+  }
+
+  /* 컬러를 골랐을 때 → 상판 종류 자동 선택 */
+  function syncTopFromPick(mat) {
+    if (!TOPQ || (mat !== 'ceramic' && mat !== 'himacs')) return;
+    state.top = { kind: 'opt', value: topOptionFor(mat), text: '' };
+    TOPQ._customWrap.hidden = true;
+    syncQuestion(TOPQ);
+  }
+
+  /* 상판 종류를 직접 골랐을 때 → 반대쪽 컬러 선택을 지운다 */
+  function syncPickFromTop(value) {
+    var wantCeramic = value === '세라믹';
+    var wantHimacs = value.indexOf('인조대리석') === 0;
+    if (wantCeramic && picked.himacs && PICKER_UI.himacs) PICKER_UI.himacs.clear();
+    if (wantHimacs && picked.ceramic && PICKER_UI.ceramic) PICKER_UI.ceramic.clear();
+  }
 
   /* ============================================================
      값 계산 · 요약 생성
@@ -1261,18 +1342,19 @@ pre#specPreview{
      ============================================================ */
   function refresh() {
     var n = answeredCount();
-    progBadge.textContent = n + '/6 선택 완료';
-    progEl.classList.toggle('complete', n === 6);
-    progFill.style.width = (n / 6 * 100) + '%';
+    var TOTAL = QUESTIONS.length;
+    progBadge.textContent = n + '/' + TOTAL + ' 선택 완료';
+    progEl.classList.toggle('complete', n === TOTAL);
+    progFill.style.width = (n / TOTAL * 100) + '%';
 
     var body = buildSummary();
     previewEl.textContent = body;
 
-    if (n === 6) {
-      previewState.textContent = '6개 항목 모두 선택 완료 ✓';
+    if (n === TOTAL) {
+      previewState.textContent = TOTAL + '개 항목 모두 선택 완료 ✓';
       previewState.classList.add('ok');
     } else {
-      previewState.textContent = '필수 6개 항목 중 ' + (6 - n) + '개 남았습니다';
+      previewState.textContent = '필수 ' + TOTAL + '개 항목 중 ' + (TOTAL - n) + '개 남았습니다';
       previewState.classList.remove('ok');
     }
 
@@ -1302,19 +1384,26 @@ pre#specPreview{
     return '';
   }
 
-  /* 고른 상판 컬러로 상판 종류(인조대리석 / 세라믹)를 정한다 */
+  /* 상판 종류 — 01 상판 종류 선택값을 먼저 쓰고, 없으면 고른 컬러에서 정한다 */
   function topKind() {
+    var st = state.top || {};
+    if (st.kind === 'opt' && st.value) {
+      return st.value.indexOf('인조대리석') === 0 ? '인조대리석' : st.value;
+    }
     if (picked.himacs) return '인조대리석';
     if (picked.ceramic) return '세라믹';
+    if (st.kind === 'custom' && (st.text || '').trim()) return st.text.trim();
+    if (st.kind === 'consult') return '미정(상담)';
     return '';
   }
-  /* 요약에 쓰는 상판 한 줄 — 인조대리석 · 12T · LX 하이막스 · 오로라 블랑 (M617) */
+  /* 요약에 쓰는 상판 한 줄 — 세라믹 · 블룸세라믹 · 판도라A (A)
+     (두께는 [필수 사양]의 '상판 두께'에 이미 나오므로 여기서는 소재와 컬러만) */
   function topKindText() {
     var kind = topKind();
     if (!kind) return '';
     var out = [kind];
-    var t = specValue('thick'); if (t) out.push(t);
-    out.push(picked.himacs || picked.ceramic);
+    var mat = picked.himacs || picked.ceramic;
+    if (mat) out.push(mat);
     return out.join(' · ');
   }
 
