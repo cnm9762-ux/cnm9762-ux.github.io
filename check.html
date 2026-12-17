@@ -236,6 +236,35 @@ pre#preview{
 .btn-copy:active{background:#f2f5fa}
 .send-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center}
 
+/* ---------- 도면 기재용 세부 사양 (도어·상판 칼라 등) ---------- */
+.spec-grid{display:grid;gap:14px}
+@media (min-width:520px){.spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}}
+.spec-grid .field{margin-top:0;min-width:0}.spec-grid .field input{height:50px}
+.spec-hint{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.spec-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fbfaf7;
+  font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;line-height:1.5;
+  transition:background .16s,border-color .16s,color .16s;
+  -webkit-tap-highlight-color:transparent;
+}
+.spec-chip:active{background:#f1ece2}
+.spec-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ---------- 도면 우측용 사양표 ---------- */
+.spec-box{background:#fff;border-color:#e3d8c3}
+pre#specPreview{
+  margin:0;padding:16px 15px;border-radius:12px;border:1px solid var(--line-2);background:#fbfaf6;
+  font-family:var(--sans);font-size:13.5px;line-height:1.78;color:#232b3e;white-space:pre-wrap;word-break:keep-all;
+  -webkit-user-select:text;user-select:text;letter-spacing:-.01em;
+}
+.btn-spec-copy{background:linear-gradient(180deg,#d9b782,#C59B5F);color:#14213D;box-shadow:0 6px 16px rgba(197,155,95,.3)}
+.btn-spec-img{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-spec-img:active{background:#f2f5fa}
+.spec-img-wrap{margin-top:12px;display:none}
+.spec-img-wrap.on{display:block;animation:drop .25s var(--ease)}
+.spec-img-wrap img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-2);box-shadow:0 8px 22px rgba(20,33,61,.12)}
+.spec-img-note{margin-top:7px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.55}
+
 .foot-links{display:grid;gap:9px;margin-top:16px}
 .link-btn{
   width:100%;min-height:50px;padding:10px 16px;border-radius:12px;background:#fff;
@@ -444,6 +473,13 @@ pre#preview{
     <div id="questions"></div>
   </section>
 
+  <!-- 도면 기재용 세부 사양 (도어·상판 칼라) -->
+  <section class="card" aria-labelledby="detailTitle">
+    <h2 class="card-title" id="detailTitle"><span class="bar"></span>도면 기재용 세부 사양</h2>
+    <p class="card-desc">도면 우측에 적는 <b>도어 칼라·재질</b>과 <b>상판 칼라</b>, 몸통·손잡이를 미리 적어 두면 도면에서 빠지지 않습니다. (선택 입력 · 자주 쓰는 색은 눌러서 고르세요)</p>
+    <div class="spec-grid" id="specFields"></div>
+  </section>
+
   <!-- 가전 제원 -->
   <section class="card" aria-labelledby="applTitle">
     <h2 class="card-title" id="applTitle"><span class="bar"></span>가전 제원 · 모델명 / 사이즈</h2>
@@ -483,6 +519,22 @@ pre#preview{
 
     <div class="foot-links">
       <button type="button" class="link-btn ghost" id="shareBtn">🔗 링크 공유하기</button>
+    </div>
+  </section>
+
+  <!-- 도면 우측용 사양표 -->
+  <section class="card spec-box" aria-labelledby="specTitle">
+    <h2 class="card-title" id="specTitle"><span class="bar"></span>📐 도면 우측용 사양표</h2>
+    <p class="card-desc">도면 프로그램(CAD·한글·엑셀·메모) 우측 텍스트 상자에 그대로 붙여넣는 고정 양식입니다. 비어 있는 칸은 <b>-</b>로 나와 누락된 곳을 바로 알 수 있습니다.</p>
+    <pre id="specPreview" aria-live="polite"></pre>
+    <div class="send">
+      <button type="button" class="btn btn-spec-copy" id="specCopyBtn">📋 도면 사양표 복사</button>
+      <button type="button" class="btn btn-spec-img" id="specImgBtn">🖼️ 도면 사양표 이미지 저장</button>
+    </div>
+    <p class="send-note">복사한 내용은 도면 우측 텍스트 상자에 붙여넣으시면 됩니다.<br>이미지는 도면에 바로 붙이기 좋은 세로형 PNG로 저장됩니다.</p>
+    <div class="spec-img-wrap" id="specImgWrap">
+      <img id="specImg" alt="도면 우측용 사양표 이미지 미리보기">
+      <p class="spec-img-note">저장되지 않으면 이 이미지를 길게 눌러 ‘이미지 저장’을 눌러 주세요.</p>
     </div>
   </section>
 
@@ -846,6 +898,69 @@ pre#preview{
   });
 
   /* ============================================================
+     도면 기재용 세부 사양 입력칸 (도어·상판 칼라 등)
+     ============================================================ */
+  var specFieldsEl = $('#specFields');
+  var spec = {};
+
+  var SPEC_FIELDS = [
+    { id: 'door',   label: '도어 칼라 / 재질',   ph: '예: 무광 화이트 하이그로시 18T',
+      hints: ['무광 화이트', '하이그로시 화이트', '아이보리', '크림', '그레이', '린넨그레이', '블랙', '오크', '월넛', '유백'] },
+    { id: 'topCol', label: '상판 칼라 / 무늬',   ph: '예: 칼라 화이트, 마블 그레이',
+      hints: ['칼라 화이트', '마블 화이트', '그레이 마블', '베이지 마블', '블랙 마블', '우드', '세라믹 화이트'] },
+    { id: 'body',   label: '몸통 / 엣지 색',     ph: '예: 백색 / 백색, 크림 / 우드',
+      hints: ['백색 / 백색', '크림 / 크림', '그레이 / 그레이', '우드 / 백색'] },
+    { id: 'hw',     label: '손잡이 / 하드웨어',  ph: '예: 무손잡이(푸시), 골드 바 128',
+      hints: ['무손잡이(푸시)', '골드 바', '실버 바', '블랙 바', '엣지 핸들', '컷팅 손잡이', '매립 손잡이'] },
+    { id: 'etc2',   label: '마감 · 기타 특이',   ph: '예: 걸레받이 100 화이트, 아일랜드 2면 마감', hints: [] }
+  ];
+
+  SPEC_FIELDS.forEach(function (f) {
+    spec[f.id] = '';
+
+    var field = document.createElement('div');
+    field.className = 'field';
+
+    var label = document.createElement('label');
+    label.setAttribute('for', 'spec-' + f.id);
+    label.textContent = f.label;
+
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'spec-' + f.id;
+    input.placeholder = f.ph;
+    input.autocomplete = 'off';
+    input.addEventListener('input', function () {
+      spec[f.id] = input.value;
+      refresh();
+    });
+
+    field.appendChild(label);
+    field.appendChild(input);
+
+    if (f.hints && f.hints.length) {
+      var hints = document.createElement('div');
+      hints.className = 'spec-hint';
+      f.hints.forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'spec-chip';
+        b.dataset.for = 'spec-' + f.id;
+        b.textContent = t;
+        b.addEventListener('click', function () {
+          input.value = (input.value.trim() === t) ? '' : t;
+          spec[f.id] = input.value;
+          refresh();
+        });
+        hints.appendChild(b);
+      });
+      field.appendChild(hints);
+    }
+
+    specFieldsEl.appendChild(field);
+  });
+
+  /* ============================================================
      값 계산 · 요약 생성
      ============================================================ */
   function isAnswered(q) {
@@ -890,6 +1005,19 @@ pre#preview{
     if (phone) lines.push('· 연락처 / 현장담당자: ' + phone);
     if (date) lines.push('· 희망 시공일: ' + date);
     if (site || phone || date) lines.push('');
+
+    /* 도면에 적는 세부 사양은 요약 맨 위쪽에 분명히 보이게 */
+    var detailLines = [];
+    if ((spec.door || '').trim()) detailLines.push('· 도어 칼라/재질: ' + spec.door.trim());
+    if ((spec.topCol || '').trim()) detailLines.push('· 상판 칼라: ' + spec.topCol.trim());
+    if ((spec.body || '').trim()) detailLines.push('· 몸통/엣지 색: ' + spec.body.trim());
+    if ((spec.hw || '').trim()) detailLines.push('· 손잡이/하드웨어: ' + spec.hw.trim());
+    if ((spec.etc2 || '').trim()) detailLines.push('· 마감·기타: ' + spec.etc2.trim());
+    if (detailLines.length) {
+      lines.push('[도면 기재 세부 사양]');
+      detailLines.forEach(function (l) { lines.push(l); });
+      lines.push('');
+    }
 
     lines.push('[필수 사양]');
     QUESTIONS.forEach(function (q) {
@@ -945,6 +1073,283 @@ pre#preview{
     }
 
     smsBtn.href = smsHref(body);
+
+    /* 도면 우측용 사양표 미리보기·색 버튼 상태 */
+    var specEl = document.getElementById('specPreview');
+    if (specEl) specEl.textContent = buildSpecText();
+    if (specFieldsEl) {
+      var sChips = specFieldsEl.querySelectorAll('.spec-chip');
+      for (var ci = 0; ci < sChips.length; ci++) {
+        var srcInput = document.getElementById(sChips[ci].dataset.for);
+        sChips[ci].classList.toggle('on', !!srcInput && srcInput.value.trim() === sChips[ci].textContent);
+      }
+    }
+  }
+
+  /* ============================================================
+     도면 우측용 사양표 (고정 양식 · 복사 / 이미지 저장)
+     ============================================================ */
+  var CANVAS_FONT = '"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
+
+  function specValue(qid) {
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var q = QUESTIONS[i];
+      if (q.id !== qid) continue;
+      if (!isAnswered(q)) return '';
+      var v = displayValue(q).trim();
+      return (v === '미선택') ? '' : v;
+    }
+    return '';
+  }
+
+  /* 도면 우측에 그대로 옮길 고정 항목 (비면 '-') */
+  function specRows() {
+    var site = $('#fSite').value.trim();
+
+    var top = [];
+    var t1 = specValue('top'); if (t1) top.push(t1);
+    var t2 = specValue('thick'); if (t2) top.push(t2);
+    var t3 = (spec.topCol || '').trim(); if (t3) top.push(t3);
+
+    var fac = [];
+    var bowl = specValue('sink'); if (bowl) fac.push('볼 ' + bowl);
+    var faucet = specValue('faucet'); if (faucet) fac.push('수전 ' + faucet);
+    var hood = specValue('hood'); if (hood) fac.push('후드 ' + hood);
+    var cook = specValue('cook'); if (cook) fac.push('쿡탑 ' + cook);
+
+    var gears = [];
+    GEAR.forEach(function (g) {
+      var v = gear[g.id].trim();
+      if (v) gears.push(g.label + ' ' + v);
+    });
+
+    var etc = [];
+    var mold = specValue('mold'); if (mold) etc.push('몰딩 ' + mold);
+    var picked = EXTRA_OPTIONS.filter(function (o) { return extras[o]; });
+    if (picked.length) etc.push(picked.join(', '));
+    var e2 = (spec.etc2 || '').trim(); if (e2) etc.push(e2);
+
+    return [
+      { label: '현장명',          value: site },
+      { label: '도어',            value: (spec.door || '').trim() },
+      { label: '상판',            value: top.join(' · ') },
+      { label: '몸통/엣지',       value: (spec.body || '').trim() },
+      { label: '손잡이/하드웨어', value: (spec.hw || '').trim() },
+      { label: '설비',            value: fac.join(' · ') },
+      { label: '가전 내경',       value: gears.join(' · ') },
+      { label: '기타 특이사항',   value: etc.join(' · ') }
+    ];
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayDot() {
+    var d = new Date();
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+
+  function buildSpecText() {
+    var rows = specRows();
+    var lines = ['[도면 사양표]'];
+    rows.forEach(function (r) {
+      lines.push(r.label + ' : ' + (r.value ? r.value : '-'));
+    });
+    lines.push('');
+    lines.push("※ '-' 는 미입력 항목입니다. — (주)블룸 " + todayDot());
+    return lines.join('\n');
+  }
+
+  /* 캔버스 줄바꿈 (공백 우선, 긴 단어는 글자 단위) */
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var lines = [], line = '', chars = String(text).split('');
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (!line || ctx.measureText(line + ch).width <= maxWidth) {
+        line += ch;
+      } else {
+        var sp = line.lastIndexOf(' ');
+        if (sp > 0 && line.length - sp <= 16) {
+          lines.push(line.slice(0, sp));
+          line = line.slice(sp + 1) + ch;
+        } else {
+          lines.push(line);
+          line = ch;
+        }
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  /* 세로형 도면 우측 사양표 PNG (3배율) */
+  function buildSpecCanvas() {
+    var rows = specRows();
+    var S = 3;                 /* 고해상도 3배율 */
+    var W = 780;
+    var M = 30;                /* 흰 여백 */
+    var P = 26;                /* 테두리 안쪽 여백 */
+    var cx = M + P, cw = W - (M + P) * 2;
+    var labelW = 180;
+    var valueX = cx + labelW;
+    var valueW = cw - labelW - 8;
+
+    var labelFont = '700 23px ' + CANVAS_FONT;
+    var valueFont = '400 25px ' + CANVAS_FONT;
+
+    var probe = document.createElement('canvas').getContext('2d');
+    probe.font = valueFont;
+
+    var data = rows.map(function (r) {
+      return {
+        label: r.label,
+        empty: !r.value,
+        lines: wrapCanvasText(probe, r.value ? r.value : '-', valueW)
+      };
+    });
+
+    var lineH = 36, rowPad = 10, headerH = 116, footerH = 96;
+    var rowsH = 0;
+    data.forEach(function (r) { rowsH += Math.max(52, r.lines.length * lineH + rowPad * 2); });
+    var H = M + P + headerH + 8 + rowsH + footerH + P + M;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(W * S);
+    canvas.height = Math.round(H * S);
+    var ctx = canvas.getContext('2d');
+    ctx.scale(S, S);
+    ctx.textBaseline = 'top';
+
+    /* 바탕 */
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    /* 네이비 테두리 + 골드 안쪽 선 */
+    ctx.strokeStyle = '#14213D';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(M, M, W - M * 2, H - M * 2);
+    ctx.strokeStyle = '#C59B5F';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(M + 9, M + 9, W - (M + 9) * 2, H - (M + 9) * 2);
+
+    /* 머리 띠 */
+    var headY = M + P;
+    var grd = ctx.createLinearGradient(cx, headY, cx + cw, headY + headerH);
+    grd.addColorStop(0, '#14213D');
+    grd.addColorStop(1, '#243c6e');
+    ctx.fillStyle = grd;
+    roundRect(ctx, cx, headY, cw, headerH, 10);
+    ctx.fill();
+
+    ctx.fillStyle = '#d9b782';
+    ctx.font = '700 12px ' + CANVAS_FONT;
+    ctx.fillText('BLOOM  BUILT-IN', cx + 22, headY + 20);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 40px ' + CANVAS_FONT;
+    ctx.fillText('도면 사양표', cx + 20, headY + 44);
+
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.font = '600 15px ' + CANVAS_FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText(todayDot(), cx + cw - 22, headY + 62);
+    ctx.textAlign = 'left';
+
+    /* 항목 줄 */
+    var y = headY + headerH + 8;
+    data.forEach(function (r, i) {
+      var rh = Math.max(52, r.lines.length * lineH + rowPad * 2);
+      if (i % 2 === 1) {
+        ctx.fillStyle = '#faf8f3';
+        ctx.fillRect(cx, y, cw, rh);
+      }
+
+      ctx.fillStyle = '#14213D';
+      ctx.font = labelFont;
+      ctx.fillText(r.label, cx + 10, y + rowPad + 6);
+
+      ctx.font = valueFont;
+      ctx.fillStyle = r.empty ? '#b3b9c6' : '#1b2233';
+      r.lines.forEach(function (ln, li) {
+        ctx.fillText(ln, valueX, y + rowPad + 4 + li * lineH);
+      });
+
+      ctx.strokeStyle = '#eae4d8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, y + rh + 0.5);
+      ctx.lineTo(cx + cw, y + rh + 0.5);
+      ctx.stroke();
+
+      y += rh;
+    });
+
+    /* 아래 안내 */
+    var fy = y + 12;
+    ctx.strokeStyle = '#C59B5F';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, fy);
+    ctx.lineTo(cx + cw, fy);
+    ctx.stroke();
+
+    ctx.fillStyle = '#7a8396';
+    ctx.font = '400 13px ' + CANVAS_FONT;
+    ctx.fillText("'-' 는 미입력 항목입니다. 도면 작성 전 확인해 주세요.", cx + 10, fy + 14);
+
+    ctx.fillStyle = '#14213D';
+    ctx.font = '700 15px ' + CANVAS_FONT;
+    ctx.fillText('(주)블룸 Bloom built-in', cx + 10, fy + 40);
+
+    ctx.fillStyle = '#7a8396';
+    ctx.font = '400 13px ' + CANVAS_FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText('T. 055-274-8989 · H. 010-9762-3000', cx + cw - 10, fy + 40);
+    ctx.textAlign = 'left';
+
+    return canvas;
+  }
+
+  function specFileName() {
+    var site = $('#fSite').value.trim()
+      .replace(/[\\/:*?"<>|]/g, '')
+      .replace(/\s+/g, '');
+    if (site.length > 24) site = site.slice(0, 24);
+    return '블룸_도면사양표' + (site ? '_' + site : '') + '.png';
+  }
+
+  function saveCanvasPNG(canvas, filename) {
+    function save(url) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(function () { document.body.removeChild(a); }, 1500);
+    }
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { save(canvas.toDataURL('image/png')); return; }
+        var url = URL.createObjectURL(blob);
+        save(url);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      }, 'image/png');
+    } else {
+      save(canvas.toDataURL('image/png'));
+    }
   }
 
   /* ============================================================
@@ -1016,6 +1421,45 @@ pre#preview{
         showToast(ok ? '링크가 복사됐어요!' : '주소창의 주소를 복사해 주세요.');
       });
     }
+  });
+
+  /* 4) 도면 우측용 사양표 복사 */
+  $('#specCopyBtn').addEventListener('click', function () {
+    copyText(buildSpecText(), function (ok) {
+      if (ok) showToast('도면 사양표가 복사됐어요. 도면 프로그램 우측 텍스트 상자에 붙여넣어 주세요.');
+      else showToast('복사하지 못했어요. 위 사양표를 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+
+  /* 5) 도면 우측용 사양표 이미지 저장 */
+  $('#specImgBtn').addEventListener('click', function () {
+    var canvas = null;
+    try {
+      canvas = buildSpecCanvas();
+    } catch (e) {
+      canvas = null;
+    }
+    if (!canvas) {
+      showToast('이미지를 만들지 못했어요. 「도면 사양표 복사」로 붙여넣어 주세요.');
+      return;
+    }
+
+    var saved = true;
+    try { saveCanvasPNG(canvas, specFileName()); } catch (e) { saved = false; }
+
+    /* 폰에서 저장이 막히는 경우에도 길게 눌러 저장할 수 있게 미리보기를 띄운다 */
+    var img = document.getElementById('specImg');
+    var wrap = document.getElementById('specImgWrap');
+    if (img && wrap) {
+      try {
+        img.src = canvas.toDataURL('image/png');
+        wrap.classList.add('on');
+      } catch (e) { }
+    }
+
+    showToast(saved
+      ? '도면 사양표 이미지를 만들었어요. 아래 미리보기도 길게 눌러 저장할 수 있습니다.'
+      : '아래 미리보기 이미지를 길게 눌러 저장해 주세요.');
   });
 
   /* 초기 렌더 */
