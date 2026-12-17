@@ -688,6 +688,13 @@
     });
     dl.hidden = !(p.sp && p.sp.length);
     $('#pNote').textContent = noteFor(p);
+
+    /* '이 제품 선정하기' — 도어·인조대리석·세라믹만 (하드웨어는 사양 체크에 없음) */
+    var pickBtn = $('#pPick');
+    if (pickBtn) {
+      var canPick = (p.k === 'door' || p.k === 'himacs' || p.k === 'ceramic');
+      pickBtn.style.display = canPick ? '' : 'none';
+    }
   }
 
   function bindGrid(g) {
@@ -723,6 +730,18 @@
     window.addEventListener('popstate', goQuote);
     window.setTimeout(goQuote, 600);
     setTimeout(function () { $('#fMemo').focus({ preventScroll: true }); }, reduce ? 0 : 640);
+  });
+
+  /* '이 제품 선정하기' — 고른 컬러를 사양 체크(check.html)로 넘겨 이어서 상판을 고르게 한다 */
+  var pickBtn2 = $('#pPick');
+  if (pickBtn2) pickBtn2.addEventListener('click', function () {
+    if (!currentP) return;
+    var p = currentP;
+    var key = p.k === 'door' ? 'door' : (p.k === 'himacs' ? 'himacs' : (p.k === 'ceramic' ? 'ceramic' : ''));
+    if (!key) return;
+    var payload = { mat: key, name: p.n, code: p.c || '', group: p._g || '', at: Date.now() };
+    try { window.localStorage.setItem('bloom.pick.v1', JSON.stringify(payload)); } catch (e) { }
+    window.location.href = 'check.html?pick_' + key + '=' + encodeURIComponent(p.n) + '#color-pick-card';
   });
 
   /* ============================================================
