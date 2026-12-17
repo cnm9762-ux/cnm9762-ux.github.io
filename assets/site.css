@@ -429,6 +429,7 @@ figure{margin:0}
    QUOTE
    ============================================================ */
 .quote-wrap{display:grid;grid-template-columns:.96fr 1.04fr;gap:clamp(24px,3.4vw,54px);align-items:start}
+.quote-wrap.single{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
 .quote-side{background:linear-gradient(165deg,#162d4c,#0e2338);color:#fff;padding:clamp(30px,4vw,52px);border-radius:4px;position:relative;overflow:hidden}
 .quote-side::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(211,178,131,.25)}
 .quote-side h2{font-family:var(--serif);color:#fff;font-size:clamp(24px,2.9vw,34px);line-height:1.42;letter-spacing:-.02em}
@@ -475,16 +476,17 @@ figure{margin:0}
 .btn-kakao:hover{background:#ffe93d;transform:translateY(-2px);box-shadow:0 16px 32px rgba(254,229,0,.46)}
 .qa-ico{font-size:16px;line-height:1;flex:none}
 .quote-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quote-actions-row .btn:only-child{grid-column:1 / -1}
 .quote-actions-row .btn{padding:14px 10px;font-size:13.5px;gap:7px}
 
 /* ============================================================
    VISIT
    ============================================================ */
-.visit-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(14px,2vw,26px);align-items:stretch}
-.addr-card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.6vw,18px)}
+.addr-card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(16px,2vw,24px) clamp(18px,2.4vw,32px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .addr-card .lbl{font-size:10.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
-.addr-card .addr{font-family:var(--serif);font-size:clamp(18px,2.1vw,24px);color:var(--ink);line-height:1.6;margin:14px 0 22px;letter-spacing:-.02em}
-.addr-card .addr em{font-style:normal;color:var(--muted);font-size:.72em;display:block;margin-bottom:4px;font-family:var(--sans);letter-spacing:.1em}
+.addr-card .addr{font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);color:var(--ink);line-height:1.55;margin:0;letter-spacing:-.02em}
+.addr-card .addr em{font-style:normal;color:var(--muted);font-size:.82em;display:inline;margin-right:7px;font-family:var(--sans);letter-spacing:.06em}
 .copy-row{display:flex;gap:8px;flex-wrap:wrap}
 .sign-badge{display:flex;align-items:center;gap:16px;margin:26px 0 0;padding:16px 18px;background:var(--stone);border:1px solid var(--line-2);border-radius:3px;min-width:0}
 .sign-badge img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(11,26,43,.16);background:#fff}
@@ -499,7 +501,7 @@ figure{margin:0}
 .map-box svg{width:100%;height:auto;display:block}
 .map-pin-note{font-size:11.5px;color:var(--muted);padding:14px 18px;border-top:1px solid var(--line-2);margin:0;line-height:1.7}
 .map-pin-note strong{color:var(--ink);font-weight:600}
-.map-frame{position:relative;flex:1 1 auto;min-height:clamp(260px,34vw,380px);background:#eef2f6}
+.map-frame{position:relative;flex:1 1 auto;min-height:clamp(170px,19vw,240px);background:#eef2f6}
 .map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:saturate(.95)}
 .map-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line-2);background:#fff}
 .map-nav .btn{flex:1 1 30%;justify-content:center;min-width:110px;white-space:nowrap}
@@ -508,10 +510,13 @@ figure{margin:0}
    FOOTER
    ============================================================ */
 /* 간결한 중앙 정렬 푸터 — 회사명·주소·연락처 · 점선 · 안내 · 점선 · 저작권 */
-.ftr{background:var(--deep);color:rgba(255,255,255,.6);padding:clamp(44px,6.4vw,72px) 0 clamp(30px,4.4vw,46px);position:relative;overflow:hidden}
-.ftr-min{max-width:640px;margin:0 auto;text-align:center}
-.ftr-co{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.3}
-.ftr-sub{margin-top:6px;font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.4);letter-spacing:-.01em}
+.ftr{background:var(--deep);color:rgba(255,255,255,.5);padding:clamp(26px,3.6vw,40px) 0 clamp(20px,2.8vw,30px);position:relative;overflow:hidden}
+.ftr-min{max-width:760px;margin:0 auto;text-align:center}
+.ftr-co{font-size:14.5px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.3}
+.ftr-co em{font-style:normal;font-weight:600;font-size:.82em;letter-spacing:.06em;color:rgba(255,255,255,.42);margin-left:5px}
+.ftr-sub{margin-top:5px;font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.42);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ftr-sub a{color:inherit;transition:color .25s}
+.ftr-sub a:hover{color:var(--gold-2)}
 .ftr-addr{margin-top:11px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.56);letter-spacing:-.01em}
 .ftr-tel,.ftr-mail{margin-top:3px;font-size:12.5px;line-height:1.95;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .ftr-tel a,.ftr-mail a{color:inherit;transition:color .25s}
@@ -519,9 +524,9 @@ figure{margin:0}
 .ftr-tel .ftr-sep{margin:0 7px;color:rgba(255,255,255,.22)}
 .ftr-dash{width:100%;max-width:520px;margin:24px auto 0;border-top:1px dashed rgba(255,255,255,.2)}
 .ftr-dash::after{content:"";display:block;width:104px;margin:9px auto 0;border-top:1px dashed rgba(255,255,255,.2)}
-.ftr-note{margin-top:17px;display:grid;gap:3px;font-size:11.5px;line-height:1.85;color:rgba(255,255,255,.5);letter-spacing:-.01em}
+.ftr-note{margin-top:9px;font-size:10px;line-height:1.75;color:rgba(255,255,255,.36);letter-spacing:-.01em}
 .ftr-note-h{font-size:12px;font-weight:700;color:rgba(255,255,255,.82);margin-bottom:6px}
-.ftr-copy{margin-top:17px;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.36)}
+.ftr-copy{margin-top:9px;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.3)}
 @media (max-width:520px){
   .ftr-co{font-size:16px}
   .ftr-sub{font-size:11px}

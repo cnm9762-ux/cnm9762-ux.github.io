@@ -761,7 +761,6 @@
   var result = $('#result');
 
   var KAKAO_ROOM = 'https://open.kakao.com/o/sFq6pM0i';
-  var SMS_NO = '01097623000';
   var MAIL_TO = 'cnm3000@naver.com';
 
   var toastEl = $('#shareToast');
@@ -804,14 +803,6 @@
       navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
     } else fallback();
   }
-  function isIOS() {
-    var ua = navigator.userAgent || '';
-    return /iPad|iPhone|iPod/.test(ua) ||
-      (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-  }
-  function smsHref(body) {
-    return 'sms:' + SMS_NO + (isIOS() ? '&body=' : '?body=') + encodeURIComponent(body);
-  }
   function mailHref(body, item) {
     return 'mailto:' + MAIL_TO + '?subject=' +
       encodeURIComponent('[블룸] 견적 문의 — ' + item) + '&body=' + encodeURIComponent(body);
@@ -835,7 +826,6 @@
       '위 내용으로 방문 실측 및 견적 부탁드립니다.'
     ].join('\n');
     $('#msg').value = body;
-    $('#smsBtn').href = smsHref(body);
     result.classList.add('on');
     return { body: body, item: item };
   }
@@ -865,18 +855,13 @@
       });
       return;
     }
-    if (ch === 'sms') {
-      showToast('문자 앱에 문구가 채워졌어요. 그대로 전송해 주세요.');
-      window.location.href = smsHref(r.body);
-      return;
-    }
     showToast('메일 앱에 문구가 채워졌어요. 그대로 전송해 주세요.');
     window.location.href = mailHref(r.body, r.item);
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); sendQuote('kakao'); });
-  $('#smsSendBtn').addEventListener('click', function () { sendQuote('sms'); });
-  $('#mailSendBtn').addEventListener('click', function () { sendQuote('mail'); });
+  var mailBtn = $('#mailSendBtn');
+  if (mailBtn) mailBtn.addEventListener('click', function () { sendQuote('mail'); });
   $('#fPhone').addEventListener('input', function () { phoneField.classList.remove('bad'); });
 
   $('#copyBtn').addEventListener('click', function () {
