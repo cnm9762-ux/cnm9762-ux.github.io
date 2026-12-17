@@ -17,7 +17,7 @@
     return e;
   }
   /* 스프라이트 시트 한 칸(sp=[열,행,전체열,전체행]) 또는 단일 사진을 배경으로 채운다 */
-  function paint(elx, src, sp) {
+  function paint(elx, src, sp, fit) {
     if (!elx) return;
     elx.style.backgroundImage = 'url("' + src + '")';
     if (sp && sp.length === 4) {
@@ -28,7 +28,7 @@
       elx.style.backgroundRepeat = 'no-repeat';
       elx.classList.add('spr');
     } else {
-      elx.style.backgroundSize = 'contain';
+      elx.style.backgroundSize = fit || 'contain';
       elx.style.backgroundPosition = 'center';
       elx.style.backgroundRepeat = 'no-repeat';
       elx.classList.add('plain');
@@ -227,7 +227,7 @@
     var pic = el('span', 'csw-im');
     pic.setAttribute('role', 'img');
     pic.setAttribute('aria-label', p.n);
-    paint(pic, p.img, p.spr);
+    paint(pic, p.img, p.spr, 'cover');
     ph.appendChild(pic);
     if (p.k === 'door' && p._g) ph.appendChild(el('span', 'csw-b', p._g));
     b.appendChild(ph);
@@ -638,7 +638,7 @@
     wrap.className = 'modal-img' + (p.k === 'ceramic' ? ' paint' : '');
     var img = $('#pImg');
     img.setAttribute('aria-label', p.n);
-    paint(img, p.img, p.spr);
+    paint(img, p.img, p.spr, 'contain');
     $('#pCrumb').textContent = crumbFor(p);
     $('#pName').textContent = p.n;
     $('#pEn').textContent = p.m && p.m !== p.n ? p.m : '';
@@ -658,10 +658,10 @@
         b.setAttribute('aria-label', (i === 0 ? '대표 사진' : '시공 사진 ' + i) + ' 크게 보기');
         b.setAttribute('aria-current', i === 0 ? 'true' : 'false');
         var im = el('span', 'gth-im');
-        paint(im, shot.src, shot.spr);
+        paint(im, shot.src, shot.spr, 'cover');
         b.appendChild(im);
         b.addEventListener('click', function () {
-          paint(img, shot.src, shot.spr);
+          paint(img, shot.src, shot.spr, 'contain');
           $$('.gth', gal).forEach(function (o) {
             o.setAttribute('aria-current', o === b ? 'true' : 'false');
           });
