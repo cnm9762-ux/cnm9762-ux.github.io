@@ -227,7 +227,7 @@
     var pic = el('span', 'csw-im');
     pic.setAttribute('role', 'img');
     pic.setAttribute('aria-label', p.n);
-    paint(pic, p.img, p.sp);
+    paint(pic, p.img, p.spr);
     ph.appendChild(pic);
     if (p.k === 'door' && p._g) ph.appendChild(el('span', 'csw-b', p._g));
     b.appendChild(ph);
@@ -638,7 +638,7 @@
     wrap.className = 'modal-img' + (p.k === 'ceramic' ? ' paint' : '');
     var img = $('#pImg');
     img.setAttribute('aria-label', p.n);
-    paint(img, p.img, p.sp);
+    paint(img, p.img, p.spr);
     $('#pCrumb').textContent = crumbFor(p);
     $('#pName').textContent = p.n;
     $('#pEn').textContent = p.m && p.m !== p.n ? p.m : '';
@@ -651,17 +651,17 @@
     var gal = $('#pGal');
     if (gal) {
       gal.innerHTML = '';
-      var shots = [{ src: p.img, sp: p.sp }].concat(p.gal || []);
+      var shots = [{ src: p.img, spr: p.spr }].concat(p.gal || []);
       shots.forEach(function (shot, i) {
         var b = el('button', 'gth');
         b.type = 'button';
         b.setAttribute('aria-label', (i === 0 ? '대표 사진' : '시공 사진 ' + i) + ' 크게 보기');
         b.setAttribute('aria-current', i === 0 ? 'true' : 'false');
         var im = el('span', 'gth-im');
-        paint(im, shot.src, shot.sp);
+        paint(im, shot.src, shot.spr);
         b.appendChild(im);
         b.addEventListener('click', function () {
-          paint(img, shot.src, shot.sp);
+          paint(img, shot.src, shot.spr);
           $$('.gth', gal).forEach(function (o) {
             o.setAttribute('aria-current', o === b ? 'true' : 'false');
           });
