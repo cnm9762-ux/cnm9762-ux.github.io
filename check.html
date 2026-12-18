@@ -184,7 +184,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
 .gear-grid .gear-head label{margin-bottom:0;flex:0 0 auto;min-width:0}
 .gear-pick{
   flex:0 1 auto;min-width:0;max-width:62%;height:32px;
-  padding:0 26px 0 11px;border:1px solid #e3d6bd;border-radius:999px;
+  padding:0 22px 0 10px;border:1px solid #e3d6bd;border-radius:999px;
   background-color:#fffdf9;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a5a2a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 10px center;background-size:9px 6px;
@@ -208,15 +208,15 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
 /* ---------- 냉장고 — 📐 모델·도면 보기 버튼 · 설치도면 카드 ---------- */
 .gear-head{gap:6px}
 .gear-mdl{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 9px;
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 8px;
   border:1px solid var(--gold);border-radius:999px;background:#fffdf8;color:#8a6a2f;
-  font-family:inherit;font-size:11.5px;font-weight:700;line-height:30px;letter-spacing:-.02em;white-space:nowrap;
+  font-family:inherit;font-size:11px;font-weight:700;line-height:30px;letter-spacing:-.03em;white-space:nowrap;
   -webkit-tap-highlight-color:transparent;cursor:pointer;
 }
 .gear-mdl:active{background:var(--gold-soft)}
 .gear-mdl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .gear-mdl.on{background:var(--gold);border-color:var(--gold);color:#14213D}
-#field-fridge .gear-pick{max-width:52%}
+#field-fridge .gear-pick,#field-oven .gear-pick,#field-robot .gear-pick,#field-water .gear-pick,#field-rice .gear-pick{max-width:52%}
 
 .fridge-draw{
   grid-column:1/-1;margin-top:1px;padding:11px 12px 12px;
@@ -242,7 +242,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 44px}
 .fd-fold:active,.fd-x:active{background:var(--gold-soft)}
 .fd-specs{display:flex;flex-direction:column;gap:2px;margin-bottom:9px}
 .fd-specs span{display:flex;gap:6px;font-size:11.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em}
-.fd-specs b{flex:0 0 46px;font-size:10.5px;font-weight:800;color:#8a6a2f;padding-top:1.5px}
+.fd-specs b{flex:0 0 50px;font-size:10.5px;font-weight:800;color:#8a6a2f;padding-top:1.5px}
 .fd-specs i{font-style:normal;font-weight:800;color:var(--navy)}
 .fd-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .fd-img{
@@ -567,7 +567,7 @@ pre#specPreview{
 .fm-model{font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em}
 .fm-model b{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
 .fm-row{display:flex;gap:6px;font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-.01em}
-.fm-row i{font-style:normal;flex:0 0 44px;font-size:10.5px;font-weight:800;color:#8a6a2f;padding-top:1px}
+.fm-row i{font-style:normal;flex:0 0 50px;font-size:10.5px;font-weight:800;color:#8a6a2f;padding-top:1px}
 .fm-row b{font-weight:800;color:var(--navy)}
 .fm-kit{font-size:11px;font-weight:700;color:#8a6a2f;letter-spacing:-.01em}
 .fm-thumb{align-self:center;height:78px;border:1px solid #ece3d2;border-radius:9px;background:#fff;display:grid;place-items:center;padding:3px;overflow:hidden}
@@ -713,9 +713,50 @@ pre#specPreview{
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
 }
+
+/* ---------- 거래처 전용 표시 · 대표님 전용 관리자 공유 바 ---------- */
+.foot-links{display:none}          /* 페이지 주소를 공유하는 버튼은 거래처 화면·대표님 화면 모두 숨긴다 */
+.partner-badge{
+  margin:14px auto 0;display:flex;align-items:center;justify-content:center;gap:5px;
+  width:fit-content;max-width:calc(100% - 28px);padding:7px 14px;border-radius:999px;
+  border:1px solid #e3d6bd;background:#fffdf8;color:#6b5a3c;
+  font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45;text-align:center;word-break:keep-all;
+}
+.partner-badge[hidden]{display:none}
+body.admin-mode .partner-badge{display:none}
+.admin-bar{
+  margin:14px auto 0;width:100%;max-width:720px;display:flex;align-items:center;gap:8px;
+  padding:9px 10px 9px 13px;border-radius:14px;border:1px solid #c8b78f;background:#14213D;color:#fff;
+  box-shadow:0 4px 14px rgba(20,33,61,.18);
+}
+.admin-bar[hidden]{display:none}
+.admin-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#e2c48f;line-height:1.4}
+.admin-share{
+  flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:40px;padding:6px 12px;border-radius:10px;border:0;background:var(--gold);color:#14213D;
+  font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+.admin-share:active{filter:brightness(.95)}
+@media (max-width:380px){
+  .admin-bar{flex-wrap:wrap}
+  .admin-tag{flex:1 1 100%;text-align:center}
+  .admin-share{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
+<script>
+/* 대표님 전용 관리자 모드 — ?admin=bloom 으로 한 번 열면 이 기기에 기억한다 */
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    if (q.get('admin') === 'bloom') localStorage.setItem('bloomCheckAdmin', '1');
+    else if (q.get('admin') === 'off') localStorage.removeItem('bloomCheckAdmin');
+    if (localStorage.getItem('bloomCheckAdmin') === '1') document.body.classList.add('admin-mode');
+  } catch (e) { }
+})();
+</script>
 
 <header class="hero">
   <div class="hero-in">
@@ -752,6 +793,15 @@ pre#specPreview{
     <button class="pwa-x" id="pwaClose" type="button" aria-label="저장 안내 닫기">×</button>
   </div>
 
+  <!-- 대표님 전용 관리자 공유 바 (관리자 모드에서만 보임) -->
+  <div class="admin-bar" id="adminBar" hidden>
+    <span class="admin-tag">🔐 대표님 전용</span>
+    <button type="button" class="admin-share" id="adminShareBtn">📤 거래처에 사양체크 링크 공유하기</button>
+  </div>
+
+  <!-- 거래처 화면 표시 (대표님 관리자 모드에서는 숨김) -->
+  <p class="partner-badge" id="partnerBadge"><span aria-hidden="true">🔒</span> (주)블룸 거래처 전용 · 무단 전재 및 재배포 금지</p>
+
   <!-- 기본 정보 -->
   <section class="card" aria-labelledby="basicTitle">
     <h2 class="card-title" id="basicTitle"><span class="bar"></span>기본 정보</h2>
@@ -787,7 +837,7 @@ pre#specPreview{
   <!-- 가전 제원 -->
   <section class="card" aria-labelledby="applTitle">
     <h2 class="card-title" id="applTitle"><span class="bar"></span>가전 제원 · 모델명 / 사이즈</h2>
-    <p class="card-desc">가전 사이즈가 다르면 가구장 수정이 필요합니다. 아는 항목만 <b>모델명</b> 또는 <b>가로×높이×깊이(mm)</b>로 적어 주세요. 모델이 기억나지 않으면 <b>📋 모델 불러오기</b>에서 비슷한 모델을 고르시면 가구장 최소 내경(mm)이 자동으로 채워집니다. (선택 입력)</p>
+    <p class="card-desc">가전 사이즈가 다르면 가구장 수정이 필요합니다. 아는 항목만 <b>모델명</b> 또는 <b>가로×높이×깊이(mm)</b>로 적어 주세요. 모델이 기억나지 않으면 <b>📋 모델 불러오기</b>에서 모델을 고르거나, <b>📐 모델·도면 보기</b>·<b>📐 모델·치수 보기</b>로 브랜드·종류별 공식 설치치수와 도면을 한번에 보고 고르시면 가구장 내경(mm)이 자동으로 채워집니다. (선택 입력)</p>
     <div class="gear-grid" id="gearFields"></div>
   </section>
 
@@ -915,6 +965,29 @@ pre#specPreview{
   </div>
 </div>
 
+<!-- ================= 오븐렌지·로봇청소기·정수기·밥솥 모델 · 치수/도면 팝업 ================= -->
+<div class="fmodal" id="applModels" role="dialog" aria-modal="true" aria-labelledby="applModelsTitle" hidden>
+  <div class="fmodal-box">
+    <div class="fmodal-head">
+      <div class="fmodal-ttl">
+        <span class="fmodal-kicker" id="applModelsKicker">MODEL &amp; DIMENSION</span>
+        <h3 id="applModelsTitle">모델 · 설치치수</h3>
+      </div>
+      <button type="button" class="fmodal-x" id="applModelsClose" aria-label="모델 팝업 닫기">×</button>
+    </div>
+    <div class="fmodal-tools">
+      <input type="search" class="fmodal-search" id="applModelsSearch" placeholder="모델명으로 찾기" autocomplete="off" aria-label="모델 검색">
+      <div class="fmodal-chips" id="applModelsChips" role="group" aria-label="브랜드·종류 선택"></div>
+      <p class="fmodal-note" id="applModelsNote"></p>
+    </div>
+    <div class="fmodal-meta">
+      <span id="applModelsCount"></span>
+      <span>제조사 공식 스펙 기준</span>
+    </div>
+    <div class="fmodal-list" id="applModelsList"></div>
+  </div>
+</div>
+
 <!-- ================= 설치도면 확대 ================= -->
 <div class="fzoom" id="drawZoom" role="dialog" aria-modal="true" aria-labelledby="drawZoomTitle" hidden>
   <div class="fzoom-bar">
@@ -942,6 +1015,7 @@ pre#specPreview{
      ============================================================ */
   var KAKAO_ROOM = 'https://open.kakao.com/o/sFq6pM0i';
   var SMS_NO = '01097623000';
+  var PARTNER_URL = 'https://cnm9762-ux.github.io/check.html';   /* 거래처에 보내는 기본 주소(관리자 파라미터 없음) */
 
   var QUESTIONS = [
     { id: 'top',    label: '상판 종류',   options: ['세라믹', '인조대리석(하이막스)'],                                     customLabel: '기타(직접 입력)', ph: '예: 그라니트, 엔지니어드 스톤 등' },
@@ -1240,26 +1314,540 @@ pre#specPreview{
       ] }
     ],
     oven: [
-      { label: '빌트인 오븐 600 표준',
-        value: '빌트인 오븐 600 표준 (타공 폭 560×높이 590×깊이 550 이상)' },
-      { label: '광파오븐 / 전자렌지 오픈장',
-        value: '광파오븐·전자렌지 오픈장 (내경 폭 560×높이 450×깊이 550 이상)' }
+      { g: "LG · 빌트인 광파오븐", items: [
+        { label: "디오스 빌트인 광파오븐 38L MZO38EBT (미스트 베이지)",
+          value: "LG 디오스 빌트인 광파오븐 38L MZO38EBT (설치공간 폭 564×높이 452×깊이 550mm / 상단 20·측면·후면 10cm 이상, 뒤 공기순환 45mm)",
+          b: "LG",
+          badge: "광파오븐",
+          type: "빌트인 광파오븐 38L",
+          cap: "38L",
+          model: "MZO38EBT",
+          yr: "2026년형",
+          sizeLabel: "가구장",
+          size: "564 × 452 × 550 mm",
+          prod: "제품 595 × 459 × 469 mm",
+          gap: "상단 20cm · 측면·후면 10cm 이상 · 바닥 85cm 이상",
+          extra: [["뒷판", "562 × 452mm 제거 · 공기순환 45mm"], ["장 외폭", "600mm · 바닥판·문 두께 10mm"], ["입력칸", "내부 562(+4) × 452(+2) × 깊이 550 이상"]],
+          imgs: ["lg-oven-guide"],
+          src: "LG전자 제품 페이지·설치가이드(lge.co.kr) · 2026-12-18 확인" },
+        { label: "디오스 빌트인 광파오븐 38L MZL94HBT (에센스 화이트)",
+          value: "LG 디오스 빌트인 광파오븐 38L MZL94HBT (설치공간 폭 564×높이 452×깊이 550mm / 상단 20·측면·후면 10cm 이상, 뒤 공기순환 45mm)",
+          b: "LG",
+          badge: "광파오븐",
+          type: "빌트인 광파오븐 38L",
+          cap: "38L",
+          model: "MZL94HBT",
+          yr: "2026년형",
+          sizeLabel: "가구장",
+          size: "564 × 452 × 550 mm",
+          prod: "제품 595 × 459 × 469 mm",
+          gap: "상단 20cm · 측면·후면 10cm 이상 · 바닥 85cm 이상",
+          extra: [["뒷판", "562 × 452mm 제거 · 공기순환 45mm"], ["장 외폭", "600mm · 바닥판·문 두께 10mm"]],
+          imgs: ["lg-oven-guide"],
+          src: "LG전자 제품 페이지·설치가이드(lge.co.kr) · 2026-12-18 확인" },
+        { label: "디오스 빌트인 광파오븐 38L 워밍드로어 MZ941CLCAT·MZ385EBTA",
+          value: "LG 디오스 빌트인 광파오븐 38L 워밍드로어 MZ941CLCAT·MZ385EBTA (설치공간 폭 564×높이 597×깊이 580mm / 뒤 45mm 이상·상부장 하중 50kg)",
+          b: "LG",
+          badge: "광파오븐",
+          type: "빌트인 광파오븐 38L + 워밍드로어",
+          cap: "38L",
+          model: "MZ941CLCAT / MZ385EBTA",
+          yr: "2023~24년형",
+          sizeLabel: "가구장",
+          size: "564 × 597 × 580 mm",
+          prod: "제품 595 × 596 × 575 mm",
+          gap: "뒷벽 45mm 이상 · 상부장 50kg 이상 지지",
+          extra: [["간격", "워밍드로어와 장식 간격 최소 10mm"], ["입력칸", "설치공간 562 × 597 × 580 mm"]],
+          note: "공식 도면 이미지는 따로 확보하지 못해 공식 사양 수치로 정리했습니다.",
+          src: "LG전자 B2B 제품 사양·DIOS 빌트인 카탈로그(lge.co.kr) · 2026-12-18 확인" }
+      ] },
+      { g: "삼성 · 빌트인 오븐", items: [
+        { label: "비스포크 빌트인 오븐 76L NV7B6675CAA 계열",
+          value: "삼성 비스포크 빌트인 오븐 76L NV7B6675CAA 계열 (가구장 폭 560×높이 590~600×깊이 550mm / 좌우 5mm·하부 환기 460×50)",
+          b: "삼성",
+          badge: "빌트인 오븐",
+          type: "비스포크 빌트인 오븐 76L (듀얼쿡 스팀)",
+          cap: "76L",
+          model: "NV7B6675CAA 계열",
+          yr: "NV7B66* 시리즈",
+          sizeLabel: "가구장",
+          size: "560 × 590~600 × 550 mm",
+          prod: "제품 595 × 596 × 570 mm (빌트인부 560×579×549)",
+          gap: "좌우 5mm · 문짝 2mm · 하부 환기 460×50 · 하부 선반-벽 50mm",
+          extra: [["장 내경", "최소 폭 560 · 높이 590~600 · 깊이 550"], ["주의", "설치 매뉴얼 도면 A~L 치수 참조"]],
+          imgs: ["ss-oven-dims", "ss-oven-cabinet"],
+          src: "삼성전자 Built-in Oven 설치 매뉴얼 NV7B66* 계열 · 2026-12-18 확인" },
+        { label: "비스포크 콤팩트 전기오븐 36L NQ36A6588CW",
+          value: "삼성 비스포크 콤팩트 전기오븐 36L NQ36A6588CW (타공 폭 564×높이 446×깊이 550mm / 제품 598×458×440mm)",
+          b: "삼성",
+          badge: "콤팩트 오븐",
+          type: "비스포크 콤팩트 복합오븐 36L",
+          cap: "36L",
+          model: "NQ36A6588CW",
+          yr: "2022년",
+          sizeLabel: "타공",
+          size: "564 × 446 × 550 mm",
+          prod: "제품 598 × 458 × 440 mm",
+          gap: "타공 깊이 550mm · 기존 36L 라인 동일 타공",
+          note: "공식 도면 이미지는 따로 확보하지 못해 공식 판매 사양(제조사 제공)으로 정리했습니다.",
+          src: "삼성전자 제품 판매 사양(제조사 제공) · 2026-12-18 확인" }
+      ] },
+      { g: "삼성 · 복합오븐 큐커 (개방형 설치)", items: [
+        { label: "비스포크 큐커 멀티 22L MO22A7797CW",
+          value: "삼성 비스포크 큐커 멀티 22L MO22A7797CW (설치 자리 폭 700×높이 585×깊이 515mm / 상단 20·좌우 10·후면 10cm, 콘센트 있으면 15cm)",
+          b: "삼성",
+          badge: "큐커",
+          type: "비스포크 큐커 멀티 22L (에어프라이·그릴·전자레인지·오븐)",
+          cap: "22L",
+          model: "MO22A7797CW (CW1·CF)",
+          yr: "2021년~",
+          sizeLabel: "설치 자리",
+          size: "700 × 585 × 515 mm (계산)",
+          prod: "제품 500 × 385 × 415 mm",
+          gap: "상단 20cm · 좌우 각 10cm · 후면 10cm(콘센트 있으면 15cm)",
+          extra: [["높이", "바닥에서 85cm 이상"], ["주의", "개방형·통풍 되는 평평한 자리 (밀폐 공간·장식문 뒤 금지)"]],
+          note: "설치 자리 수치는 공식 간격에 제품 치수를 더한 계산값입니다. 공식 도면 이미지 없음 — 공식 제품 치수·설명서 간격 기준.",
+          src: "삼성전자 전자레인지 사용설명서(MO22A7797 계열)·제품 사양 · 2026-12-18 확인" },
+        { label: "비스포크 큐커 32L MC32B7388LE",
+          value: "삼성 비스포크 큐커 32L MC32B7388LE (설치 자리 폭 723×높이 530×깊이 615mm / 상단 20·좌우 10·후면 10cm, 콘센트 있으면 15cm)",
+          b: "삼성",
+          badge: "큐커",
+          type: "비스포크 큐커 32L (스팀쿠커)",
+          cap: "32L",
+          model: "MC32B7388LE",
+          yr: "2025년~",
+          sizeLabel: "설치 자리",
+          size: "723 × 530 × 615 mm (계산)",
+          prod: "제품 523 × 330 × 515 mm",
+          gap: "상단 20cm · 좌우 각 10cm · 후면 10cm(콘센트 있으면 15cm)",
+          extra: [["높이", "바닥에서 85cm 이상"], ["전원", "220V 15A 이상 단독 콘센트 (멀티탭 금지)"]],
+          note: "설치 자리 수치는 공식 간격에 제품 치수를 더한 계산값입니다. 공식 도면 이미지 없음 — 공식 제품 치수·설명서 간격 기준.",
+          src: "삼성전자 전자레인지 사용설명서(MC32B7388** 공용) · 2026-12-18 확인" },
+        { label: "비스포크 큐커 직화오븐 35L MC35A8599LE",
+          value: "삼성 비스포크 큐커 직화오븐 35L MC35A8599LE (설치 자리 폭 728×높이 604×깊이 581mm / 상단 20·좌우 10·후면 10cm, 콘센트 있으면 15cm)",
+          b: "삼성",
+          badge: "큐커",
+          type: "비스포크 큐커 직화오븐 35L (직화 열풍·에어프라이)",
+          cap: "35L",
+          model: "MC35A8599LE",
+          yr: "2021년~",
+          sizeLabel: "설치 자리",
+          size: "728 × 604 × 581 mm (계산)",
+          prod: "제품 528 × 404 × 481 mm",
+          gap: "상단 20cm · 좌우 각 10cm · 후면 10cm(콘센트 있으면 15cm)",
+          extra: [["높이", "바닥에서 85cm 이상"], ["주의", "개방형·통풍 되는 평평한 자리 (밀폐 공간·장식문 뒤 금지)"]],
+          note: "설치 자리 수치는 삼성 전자레인지·오븐 공통 설치 간격(상단 20·좌우 10·후면 10cm)에 제품 치수를 더한 계산값입니다. 공식 도면 이미지 없음 — 공식 제품 치수 기준.",
+          src: "삼성닷컴 제품 사양·사용설명서(MC35A8599LE) · 2026-12-18 확인" }
+      ] }
     ],
     robot: [
-      { label: '직배수 스테이션 표준 (로보락·드리미 등)',
-        value: '직배수 스테이션 (내경 폭 420~440×높이 335×깊이 600 이상 / 걸레받이 135 이상)' },
-      { label: '일반 먼지비움 스테이션 (높은형)',
-        value: '일반 먼지비움 스테이션 (내경 폭 450×높이 500×깊이 600 이상 / 걸레받이 135 이상)' }
+      { g: "LG · 히든스테이션 / 빌트인 (직배수)", items: [
+        { label: "HOM-BOT RONi(로니) 히든스테이션 N95THU",
+          value: "LG HOM-BOT RONi 히든스테이션 N95THU (싱크대 폭 600×깊이 500×걸레받이 150~180mm / 전방 1m·수전 6m 이내)",
+          b: "LG",
+          badge: "직배수 빌트인",
+          type: "LG HOM-BOT RONi(로니) 히든스테이션 (자동 급배수)",
+          cap: "초슬림 15cm",
+          model: "N95THU / N95TWU",
+          yr: "2026년형",
+          sizeLabel: "싱크대",
+          size: "폭 600 이상 × 걸레받이 150~180 × 깊이 500 이상 mm",
+          prod: "로봇 349 × 103 × 349 mm · 스테이션 600 × 147 × 500 mm",
+          gap: "전방 1m 확보 필수 · 수전 6m 이내 · 걸레받이 150~180(180 이상 조건부)",
+          extra: [["매립", "걸레받이 공간 매립형(약 15cm 높이) · 싱크대 2개 이상 지지 불가"], ["급배수", "직배수 · 배수캡/Y커넥터 조건 확인"]],
+          imgs: ["lg-robot-hidden"],
+          note: "공식 로봇청소기 설치가이드의 히든스테이션 빌트인 설치환경 도면입니다(단위 mm).",
+          src: "LG전자 로봇청소기 설치가이드·제품 사양(lge.co.kr) · 2026-12-18 확인" },
+        { label: "코드제로 AI 로보킹 올인원 자동 급배수 B95AWBTH-S",
+          value: "LG 코드제로 AI 로보킹 올인원 자동 급배수 B95AWBTH-S (빌트인: 싱크대 폭 450~600×높이 800 이상×깊이 600 이상mm / 도어 하단 15cm·전방 1.2m)",
+          b: "LG",
+          badge: "직배수 빌트인",
+          type: "코드제로 AI 로보킹 올인원 (자동 급배수·빌트인 스타일)",
+          cap: "자동 급배수",
+          model: "B95AWBTH-S",
+          yr: "2025년형",
+          sizeLabel: "하부장",
+          size: "폭 450~600 × 높이 800 이상 × 깊이 600 이상 mm",
+          prod: "로봇 355 × 106 × 355 mm · 타워 411 × 497 × 441 mm",
+          gap: "도어 하단 15cm · 전방 1.2m·좌우 각 0.5m 권장 · 수전 6m 이내",
+          extra: [["폭", "450~600 권장 · 600 이상 가능(특수 시공)"], ["깊이", "600 이상 권장 · 550~600은 전면 돌출 가능"], ["걸레받이", "150~180 권장 · 150 이하/180 이상 조건부 시공"]],
+          note: "공식 도면 이미지는 따로 확보하지 못해 공식 설치 조건 수치로 정리했습니다. 공식 도면 이미지 없음 — 공식 설치 조건 기준.",
+          src: "LG전자 로봇청소기 설치가이드·제품 사양(lge.co.kr) · 2026-12-18 확인" }
+      ] },
+      { g: "LG · 프리스탠딩 (물통형)", items: [
+        { label: "HOM-BOT RONi(로니) 오브제스테이션 N95THO",
+          value: "LG HOM-BOT RONi 오브제스테이션 N95THO (타워 415×570×450mm / 로봇 349×103×349mm / 전원 플러그만 꽂아 설치)",
+          b: "LG",
+          badge: "물통형 스테이션",
+          type: "LG HOM-BOT RONi(로니) 오브제스테이션 (프리스탠딩)",
+          cap: "30W",
+          model: "N95THO",
+          yr: "2026년형",
+          sizeLabel: "타워",
+          size: "415 × 570 × 450 mm",
+          prod: "로봇 349 × 103 × 349 mm",
+          gap: "배관·가구 공사 없이 평평한 바닥에 설치 · 전원 콘센트 인근",
+          note: "공식 도면 이미지 없음 — 공식 제품 치수 기준.",
+          src: "LG전자 제품 사양(lge.co.kr) · 2026-12-18 확인" },
+        { label: "코드제로 AI 로보킹 올인원 B95AWBH (프리스탠딩)",
+          value: "LG 코드제로 AI 로보킹 올인원 B95AWBH (타워 411×497×441mm / 로봇 355×106×355mm / 전원 플러그만 꽂아 설치)",
+          b: "LG",
+          badge: "물통형 스테이션",
+          type: "코드제로 AI 로보킹 올인원 (프리스탠딩)",
+          cap: "10,000Pa",
+          model: "B95AWBH / B94AHB",
+          yr: "2024~25년형",
+          sizeLabel: "타워",
+          size: "411 × 497 × 441 mm",
+          prod: "로봇 355 × 106 × 355 mm",
+          gap: "평평한 바닥에 벽을 등지고 설치 · 전원 콘센트 인근",
+          note: "공식 도면 이미지 없음 — 공식 제품 치수 기준.",
+          src: "LG전자 제품 사양(lge.co.kr) · 2026-12-18 확인" }
+      ] },
+      { g: "삼성 · 비스포크 AI 스팀", items: [
+        { label: "비스포크 AI 스팀 울트라 VR90F01AAG (물통형)",
+          value: "삼성 비스포크 AI 스팀 울트라 VR90F01AAG (스테이션 444×520×510mm / 로봇 359×100×364mm / 좌우 0.5m·정면 0.8m)",
+          b: "삼성",
+          badge: "물통형 스테이션",
+          type: "비스포크 AI 스팀 울트라 (스팀 청정스테이션)",
+          cap: "22,000Pa",
+          model: "VR90F01AAG",
+          yr: "2026년형",
+          sizeLabel: "스테이션",
+          size: "444 × 520 × 510 mm",
+          prod: "로봇 359 × 100 × 364 mm",
+          gap: "좌우 각 0.5m · 정면 0.8m (반사되는 벽이면 1m)",
+          note: "공식 도면 이미지 없음 — 공식 제품 치수·설치 안내 기준.",
+          src: "삼성전자서비스 스스로해결(samsungsvc.co.kr) · 2026-12-18 확인" },
+        { label: "비스포크 AI 스팀 자동 급배수 VR90F01SAG (빌트인)",
+          value: "삼성 비스포크 AI 스팀 자동 급배수 VR90F01SAG (가구장 폭 420~440×높이 330~335×깊이 600mm / 도어 하단 135mm)",
+          b: "삼성",
+          badge: "직배수 빌트인",
+          type: "비스포크 AI 스팀 울트라 자동 급배수 (가구장 빌트인)",
+          cap: "자동 급배수",
+          model: "VR90F01SAG / VR80F01SDG / VR70F00SGG",
+          yr: "2026년형",
+          sizeLabel: "가구장",
+          size: "420~440 × 330~335 × 600 mm",
+          prod: "본체 359 × 100 × 364 mm · 본체+스테이션 410 × 320 × 513 mm",
+          gap: "가구장 깊이 최소 600 · 도어 하단 135 · 보조판 돌출 최대 40",
+          extra: [["폭·높이", "폭 440 이상→높이 330 / 440 미만→높이 335"], ["폭", "최소 420(또는 440) · 경첩 등 방해물 기준 측정"]],
+          note: "공식 도면 이미지 없음 — 삼성전자서비스 설치 안내 수치 기준.",
+          src: "삼성전자서비스 스스로해결(samsungsvc.co.kr) · 2026-12-18 확인" }
+      ] },
+      { g: "로보락 · 물통형 / 직배수 스테이션", items: [
+        { label: "S8 MaxV Ultra (물통형)",
+          value: "로보락 S8 MaxV Ultra 물통형 (도크 409×419×470mm / 로봇 350×353×103mm / 좌우 0.5m·전면 1.5m 여유)",
+          b: "로보락",
+          badge: "물통형 스테이션",
+          type: "Roborock S8 MaxV Ultra (RockDock Ultra)",
+          cap: "10,000Pa",
+          model: "S8 MaxV Ultra",
+          yr: "물통형",
+          sizeLabel: "도크",
+          size: "409 × 470 × 419 mm",
+          prod: "로봇 350 × 353 × 103 mm",
+          gap: "좌우 0.5m 이상 · 전면 1.5m 이상 여유 (도크 복귀용)",
+          note: "공식 도면 이미지 없음 — 공식 제품 치수 기준.",
+          src: "Roborock 공식 페이지(roborock.com) · 2026-12-18 확인" },
+        { label: "S8 MaxV Ultra 리필·배수형 (직배수)",
+          value: "로보락 S8 MaxV Ultra 리필·배수형 (설치 공간 높이 30.5×너비 100×깊이 42cm / 도크 409×419×300mm / 수압 0.1~0.4MPa)",
+          b: "로보락",
+          badge: "직배수 스테이션",
+          type: "Roborock S8 MaxV Ultra (리필 및 배수 시스템)",
+          cap: "10,000Pa",
+          model: "S8 MaxV Ultra R&D",
+          yr: "리필·배수형",
+          sizeLabel: "설치 자리",
+          size: "너비 100 × 높이 30.5 × 깊이 42 cm 이상",
+          prod: "로봇 350 × 353 × 103 mm · 도크 409 × 419 × 300 mm",
+          gap: "높이 30.5·너비 100·깊이 42cm 이상 · 양옆·전면 장애물 없음",
+          extra: [["급수", "수압 0.1~0.4MPa (초과 시 감압밸브)"], ["배수", "배수관 최고점 높이차 50cm 이내 권장 · 급수관 6m 이내"], ["바닥", "문턱·단차 2cm 이하 · 평평한 바닥·벽에 붙임"]],
+          note: "공식 도면 이미지 없음 — 공식 설치 요구 조건 기준.",
+          src: "Roborock 공식 페이지(roborock.com) · 2026-12-18 확인" },
+        { label: "Qrevo Curv",
+          value: "로보락 Qrevo Curv (설치 공간 높이 32.2×너비 120×길이 46cm / 도크 450×450×450mm / 로봇 352×347×103mm)",
+          b: "로보락",
+          badge: "물통형 스테이션",
+          type: "Roborock Qrevo Curv (다기능 도크 3.0)",
+          cap: "18,500Pa",
+          model: "Qrevo Curv",
+          yr: "2024년~",
+          sizeLabel: "설치 자리",
+          size: "너비 120 × 높이 32.2 × 길이 46 cm",
+          prod: "로봇 352 × 347 × 103 mm · 도크 450 × 450 × 450 mm",
+          gap: "높이 32.2·너비 120·길이 46cm 공간 · 단단하고 평평한 바닥·벽에 붙임",
+          note: "공식 도면 이미지 없음 — 공식 제품 치수·설치 요구 조건 기준.",
+          src: "Roborock 공식 페이지(roborock.com) · 2026-12-18 확인" }
+      ] }
     ],
     water: [
-      { label: '언더싱크 빌트인 정수기',
-        value: '언더싱크 빌트인 정수기 (하부장 폭 300×깊이 500 이상 / 전원·직수·배수)' },
-      { label: '스탠드 / 카운터탑 정수기',
-        value: '카운터탑 정수기 (상판 위 폭 250×깊이 500 이상 확보)' }
+      { g: "LG 퓨리케어 · 빌트인 (언더싱크)", items: [
+        { label: "퓨리케어 오브제컬렉션 빌트인 정수기 냉온정 WU523AWB",
+          value: "LG 퓨리케어 빌트인 정수기 냉온정 WU523AWB (본체 170×420×410mm / 하부장 벽 10·옆 100·상부 15cm, 타공 Ø28)",
+          b: "LG",
+          badge: "언더싱크 빌트인",
+          type: "언더싱크 빌트인 냉온정수기 (직수)",
+          cap: "냉온정",
+          model: "WU523AWB / WU523AS",
+          yr: "2024년형",
+          sizeLabel: "본체",
+          size: "170 × 420 × 410 mm",
+          prod: "파우셋 Ø48 × 264 × 188 mm",
+          gap: "타공 Ø28mm · 상부 15cm(총 62cm)·벽 10mm·옆 100mm · 하부장 內",
+          extra: [["싱크볼", "상판 데코링 52mm · 하판 102 × 70mm 여유"], ["연결", "출수구-본체 730mm 이내 · 냉온정은 배수 필요"], ["전원", "220V 단독 콘센트 (하부장 내 신설 시 타공 55mm)"]],
+          imgs: ["lg-water-size", "lg-water-hole"],
+          note: "공식 설치가이드의 본체·출수구 치수와 싱크볼 타공 자리 도면입니다.",
+          src: "LG전자 정수기 설치가이드·제품 사양(lge.co.kr) · 2026-12-18 확인" },
+        { label: "퓨리케어 빌트인 정수기 듀얼 냉정 WU823AS",
+          value: "LG 퓨리케어 빌트인 정수기 듀얼 냉정 WU823AS (본체 170×420×410mm / 하부장 벽 10·옆 100·상부 15cm, 타공 Ø28)",
+          b: "LG",
+          badge: "언더싱크 빌트인",
+          type: "언더싱크 빌트인 냉정수기 + 세척수 (듀얼 스윙 출수구)",
+          cap: "냉정",
+          model: "WU823AS",
+          yr: "2023년형",
+          sizeLabel: "본체",
+          size: "170 × 420 × 410 mm",
+          prod: "파우셋 Ø48 × 264 × 188 mm",
+          gap: "타공 Ø28mm · 상부 15cm(총 62cm)·벽 10mm·옆 100mm · 하부장 內",
+          extra: [["싱크볼", "상판 데코링 52mm · 하판 102 × 70mm 여유"], ["전원", "220V 단독 콘센트"]],
+          imgs: ["lg-water-size", "lg-water-hole"],
+          note: "공식 설치가이드의 본체·출수구 치수와 싱크볼 타공 자리 도면입니다.",
+          src: "LG전자 정수기 설치가이드·제품 사양(lge.co.kr) · 2026-12-18 확인" }
+      ] },
+      { g: "삼성 비스포크 · 언더싱크", items: [
+        { label: "비스포크 정수기 냉온정 RWP54421BF (RWP71411AA)",
+          value: "삼성 비스포크 정수기 냉온정 RWP54421BF (본체 170×490×405mm / 파우셋 48×185×295mm / 하부장 상하·좌우 배치 가능)",
+          b: "삼성",
+          badge: "언더싱크 빌트인",
+          type: "비스포크 언더싱크 냉온정수기 (직수)",
+          cap: "냉온정",
+          model: "RWP54421BF / RWP71411AA",
+          yr: "2023~24년형",
+          sizeLabel: "본체",
+          size: "170 × 405 × 490 mm",
+          prod: "메인 파우셋 48 × 185 × 295 mm · 보조 30 × 130 × 250 mm",
+          gap: "하부장 內 상하 또는 좌우 배치 가능 · 전용 콘센트",
+          imgs: ["ss-water-size"],
+          note: "삼성전자서비스 공식 규격 도면(490 × 170 × 405mm)입니다. 외형 치수는 실제 설치 공간과 다르므로 설치 전 삼성 서비스(1588-3366) 확인.",
+          src: "삼성전자서비스 스스로해결(samsungsvc.co.kr) · 2026-12-18 확인" },
+        { label: "비스포크 정수기 정수전용 RWP54120BF",
+          value: "삼성 비스포크 정수기 정수전용 RWP54120BF (본체 170×445×385mm / 파우셋 50×278×165mm)",
+          b: "삼성",
+          badge: "언더싱크 빌트인",
+          type: "비스포크 언더싱크 정수전용 (직수)",
+          cap: "정수전용",
+          model: "RWP54120BF",
+          yr: "2023년형",
+          sizeLabel: "본체",
+          size: "170 × 385 × 445 mm",
+          prod: "파우셋 50 × 278 × 165 mm",
+          gap: "하부장 內 · 전용 콘센트",
+          note: "공식 도면 이미지 없음 — 공식 제품 사양 기준.",
+          src: "삼성전자 제품 사양(제조사 제공) · 2026-12-18 확인" }
+      ] },
+      { g: "코웨이 · 빌트인 / 카운터탑 / 얼음", items: [
+        { label: "노블 빌트인 정수기 CHP-3140N (냉온정)",
+          value: "코웨이 노블 빌트인 정수기 CHP-3140N (본체 164×410×430mm / 파우셋 56×89×315·타공 28mm / 뒷면 벽 10cm)",
+          b: "코웨이",
+          badge: "언더싱크 빌트인",
+          type: "노블 빌트인 냉온정수기 (스마트 모션 파우셋)",
+          cap: "냉온정",
+          model: "CHP-3140N",
+          yr: "2021년형",
+          sizeLabel: "본체",
+          size: "164 × 430 × 410 mm",
+          prod: "파우셋 56 × 89 × 315 mm",
+          gap: "타공 28mm · 뒷면 방열판 벽에서 10cm 이상 · 하부장 內",
+          extra: [["연결", "냉수배관 연결 · 전용 220V 콘센트"], ["급배수", "원수 공급 어댑터 · 배수 호스 연결"]],
+          note: "공식 도면 이미지 없음 — 공식 제품 사양·설치 안내 기준.",
+          src: "코웨이 제품 사양·사용설명서(coway.com) · 2026-12-18 확인" },
+        { label: "아이콘 정수기 2 CHP-7211N_V2 (데스크탑·직수)",
+          value: "코웨이 아이콘 정수기 2 CHP-7211N_V2 (본체 180×340×385mm / 뒷면 벽 10cm 이상·전용 콘센트)",
+          b: "코웨이",
+          badge: "카운터탑 정수기",
+          type: "아이콘 정수기 2 (데스크탑·직수 냉온정)",
+          cap: "직수",
+          model: "CHP-7211N_V2",
+          yr: "2026년형",
+          sizeLabel: "본체",
+          size: "180 × 385 × 340 mm",
+          prod: "데스크탑형 · 무게 7.6kg",
+          gap: "뒷면 방열판 벽에서 10cm 이상 · 전용 콘센트 · 냉수배관",
+          note: "공식 도면 이미지 없음 — 공식 제품 사양·설치 안내 기준.",
+          src: "코웨이 제품 사양·사용설명서(coway.com) · 2026-12-18 확인" },
+        { label: "아이콘 얼음정수기 미니 CHPI-7430N",
+          value: "코웨이 아이콘 얼음정수기 미니 CHPI-7430N (본체 200×435×435mm / 뒷면·양옆 통풍 5cm·전용 콘센트·배수)",
+          b: "코웨이",
+          badge: "얼음정수기",
+          type: "아이콘 얼음정수기 미니 (데스크탑·얼음 냉온정)",
+          cap: "얼음 0.42kg",
+          model: "CHPI-7430N",
+          yr: "2025년형",
+          sizeLabel: "본체",
+          size: "200 × 435 × 435 mm",
+          prod: "데스크탑형 · 무게 14.5kg",
+          gap: "뒷면·양옆 약 5cm 이상 통풍 · 전용 220V 콘센트 · 급수·배수",
+          note: "통풍 간격은 코웨이 아이콘 얼음정수기 설명서(CHPI-7410N)의 설치 필요 공간 기준입니다. 공식 도면 이미지 없음.",
+          src: "코웨이 제품 사양·사용설명서(coway.com) · 2026-12-18 확인" }
+      ] },
+      { g: "SK매직 · 카운터탑 / 얼음", items: [
+        { label: "뉴슬림 플러스 정수기 WPUTDC104RNW (냉온정)",
+          value: "SK매직 뉴슬림 플러스 정수기 WPUTDC104RNW (본체 255×542×500mm / 냉온정 탱크형 14.2kg)",
+          b: "SK매직",
+          badge: "카운터탑 정수기",
+          type: "뉴슬림 플러스 정수기 (탱크형 냉온정)",
+          cap: "냉온정",
+          model: "WPUTDC104RNW",
+          yr: "2025년형",
+          sizeLabel: "본체",
+          size: "255 × 500 × 542 mm",
+          prod: "탱크형 · 무게 14.2kg",
+          gap: "본사 설치기사 방문 설치 · 전용 콘센트·급수·배수 위치 확인",
+          note: "공식 도면 이미지 없음 — 공식 제품 사양 기준.",
+          src: "SK매직몰 제품 사양(skmagic.com) · 2026-12-18 확인" },
+        { label: "MEGA ICE 얼음정수기 WPUIAC506SNW",
+          value: "SK매직 MEGA ICE 얼음정수기 WPUIAC506SNW (본체 240×505×492mm / 냉온정얼음 17.5kg)",
+          b: "SK매직",
+          badge: "얼음정수기",
+          type: "MEGA ICE 얼음정수기 (냉온정얼음)",
+          cap: "얼음 1.1kg",
+          model: "WPUIAC506SNW",
+          yr: "2026년형",
+          sizeLabel: "본체",
+          size: "240 × 492 × 505 mm",
+          prod: "데스크탑형 · 무게 17.5kg",
+          gap: "본사 설치기사 방문 설치 · 전용 콘센트·급수·배수 위치 확인",
+          note: "공식 도면 이미지 없음 — 공식 제품 사양 기준.",
+          src: "SK매직몰 제품 사양(skmagic.com) · 2026-12-18 확인" }
+      ] }
     ],
     rice: [
-      { label: '밥솥 인출선반 (6~10인용 표준)',
-        value: '밥솥 인출선반 표준 (내경 폭 400×높이 400×깊이 480 이상)' }
+      { g: "쿠쿠 · IH 전기압력밥솥", items: [
+        { label: "마스터셰프 트윈프레셔 IH 6인용 CRP-LHTR0610FGWM",
+          value: "쿠쿠 마스터셰프 트윈프레셔 IH 전기압력밥솥 6인용 CRP-LHTR0610FGWM (밥솥장 내경 403×260×282mm / 제품 383×260×262·취사 시 선반 빼냄)",
+          b: "쿠쿠",
+          badge: "트윈프레셔",
+          type: "마스터셰프 트윈프레셔 IH 전기압력밥솥",
+          cap: "6인용",
+          model: "CRP-LHTR0610FGWM",
+          yr: "2023년형",
+          sizeLabel: "밥솥장",
+          size: "403 × 260 × 282 mm (계산)",
+          prod: "제품 383 × 260 × 262 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠쿠 설명서: 벽·가구 가까이 사용 금지, 쌀통·다용도 선반 위 사용 금지"], ["무게", "7.0kg · 1090W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠쿠몰 제품 사양·사용설명서(cuckoo.co.kr) · 2026-12-18 확인" },
+        { label: "마스터셰프 트윈프레셔 IH 10인용 CRP-LHTR1010FGWM",
+          value: "쿠쿠 마스터셰프 트윈프레셔 IH 전기압력밥솥 10인용 CRP-LHTR1010FGWM (밥솥장 내경 445×289×321mm / 제품 425×289×301·취사 시 선반 빼냄)",
+          b: "쿠쿠",
+          badge: "트윈프레셔",
+          type: "마스터셰프 트윈프레셔 IH 전기압력밥솥",
+          cap: "10인용",
+          model: "CRP-LHTR1010FGWM",
+          yr: "2023년형",
+          sizeLabel: "밥솥장",
+          size: "445 × 289 × 321 mm (계산)",
+          prod: "제품 425 × 289 × 301 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠쿠 설명서: 벽·가구 가까이 사용 금지, 쌀통·다용도 선반 위 사용 금지"], ["무게", "8.7kg · 1455W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠쿠몰 제품 사양·사용설명서(cuckoo.co.kr) · 2026-12-18 확인" },
+        { label: "IH 전기압력밥솥 6인용 CRP-DHB0660FDM",
+          value: "쿠쿠 IH 전기압력밥솥 6인용 CRP-DHB0660FDM (밥솥장 내경 398×256×286mm / 제품 378×256×266·취사 시 선반 빼냄)",
+          b: "쿠쿠",
+          badge: "IH 압력밥솥",
+          type: "IH 전기압력밥솥",
+          cap: "6인용",
+          model: "CRP-DHB0660FDM",
+          yr: "2019년형",
+          sizeLabel: "밥솥장",
+          size: "398 × 256 × 286 mm (계산)",
+          prod: "제품 378 × 256 × 266 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠쿠 설명서: 벽·가구 가까이 사용 금지, 쌀통·다용도 선반 위 사용 금지"], ["무게", "6.2kg · 1090W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠쿠몰 제품 사양·사용설명서(cuckoo.co.kr) · 2026-12-18 확인" },
+        { label: "미식 컬렉션 IH 전기압력밥솥 10인용 CRP-JHR1060FD",
+          value: "쿠쿠 미식 컬렉션 IH 전기압력밥솥 10인용 CRP-JHR1060FD (밥솥장 내경 443×290×325mm / 제품 423×290×305·취사 시 선반 빼냄)",
+          b: "쿠쿠",
+          badge: "IH 압력밥솥",
+          type: "미식 컬렉션 IH 전기압력밥솥",
+          cap: "10인용",
+          model: "CRP-JHR1060FD",
+          yr: "2019년형",
+          sizeLabel: "밥솥장",
+          size: "443 × 290 × 325 mm (계산)",
+          prod: "제품 423 × 290 × 305 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠쿠 설명서: 벽·가구 가까이 사용 금지, 쌀통·다용도 선반 위 사용 금지"], ["무게", "8.6kg · 1455W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠쿠몰 제품 사양·사용설명서(cuckoo.co.kr) · 2026-12-18 확인" }
+      ] },
+      { g: "쿠첸 · IH 전기압력밥솥", items: [
+        { label: "123 듀얼프레셔 IH압력밥솥 6인용 CRT-XPD0640TETS",
+          value: "쿠첸 123 듀얼프레셔 IH 전기압력밥솥 (티탄 컬렉션X) 6인용 CRT-XPD0640TETS (밥솥장 내경 279×278×379mm / 제품 259×278×359·취사 시 선반 빼냄)",
+          b: "쿠첸",
+          badge: "트윈프레셔",
+          type: "123 듀얼프레셔 IH 전기압력밥솥 (티탄 컬렉션X)",
+          cap: "6인용",
+          model: "CRT-XPD0640TETS",
+          yr: "2026년형",
+          sizeLabel: "밥솥장",
+          size: "279 × 278 × 379 mm (계산)",
+          prod: "제품 259 × 278 × 359 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠첸 설명서: 제품 상측 1.5m 이상 공간 확보"], ["전력", "1400W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠첸몰 제품 사양·사용설명서(cuchenmall.co.kr) · 2026-12-18 확인" },
+        { label: "123 듀얼프레셔 IH압력밥솥 10인용 CRT-XPD1040TETS",
+          value: "쿠첸 123 듀얼프레셔 IH 전기압력밥솥 (티탄 컬렉션X) 10인용 CRT-XPD1040TETS / CRT-XPD1070IEGI (밥솥장 내경 318×307×428mm / 제품 298×307×408·취사 시 선반 빼냄)",
+          b: "쿠첸",
+          badge: "트윈프레셔",
+          type: "123 듀얼프레셔 IH 전기압력밥솥 (티탄 컬렉션X)",
+          cap: "10인용",
+          model: "CRT-XPD1040TETS / CRT-XPD1070IEGI",
+          yr: "2025~26년형",
+          sizeLabel: "밥솥장",
+          size: "318 × 307 × 428 mm (계산)",
+          prod: "제품 298 × 307 × 408 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠첸 설명서: 제품 상측 1.5m 이상 공간 확보"], ["무게", "9.1kg · 1700W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠첸몰 제품 사양·사용설명서(cuchenmall.co.kr) · 2026-12-18 확인" },
+        { label: "그레인 IH전기압력밥솥 10인용 CRT-UPDS1070B",
+          value: "쿠첸 그레인 IH 전기압력밥솥 10인용 CRT-UPDS1070B (밥솥장 내경 321×294×417mm / 제품 301×294×397·취사 시 선반 빼냄)",
+          b: "쿠첸",
+          badge: "IH 압력밥솥",
+          type: "그레인 IH 전기압력밥솥",
+          cap: "10인용",
+          model: "CRT-UPDS1070B",
+          yr: "2023년형",
+          sizeLabel: "밥솥장",
+          size: "321 × 294 × 417 mm (계산)",
+          prod: "제품 301 × 294 × 397 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠첸 설명서: 제품 상측 1.5m 이상 공간 확보"], ["무게", "8.4kg · 1500W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠첸몰 제품 사양·사용설명서(cuchenmall.co.kr) · 2026-12-18 확인" },
+        { label: "티탄 컬렉션R 121 듀얼프레셔 IH압력밥솥 10인용 CRT-RPD1010TEI",
+          value: "쿠첸 티탄 컬렉션R 121 듀얼프레셔 IH 전기압력밥솥 10인용 CRT-RPD1010TEI (밥솥장 내경 321×294×417mm / 제품 301×294×397·취사 시 선반 빼냄)",
+          b: "쿠첸",
+          badge: "트윈프레셔",
+          type: "티탄 컬렉션R 121 듀얼프레셔 IH 전기압력밥솥",
+          cap: "10인용",
+          model: "CRT-RPD1010TEI",
+          yr: "2026년형",
+          sizeLabel: "밥솥장",
+          size: "321 × 294 × 417 mm (계산)",
+          prod: "제품 301 × 294 × 397 mm",
+          gap: "상단 증기 개방 — 취사 시 선반을 앞으로 빼고 사용",
+          extra: [["증기", "상부 개방 — 쿠첸 설명서: 제품 상측 1.5m 이상 공간 확보"], ["무게", "8.4kg · 1500W"]],
+          note: "밥솥장 내경은 제품 가로·깊이에 +20mm(좌우 10·뒤 20)를 더한 블룸 계산값입니다.",
+          src: "쿠첸몰 제품 사양·사용설명서(cuchenmall.co.kr) · 2026-12-18 확인" }
+      ] }
     ],
     etc: [
       { label: '빌트인 식기세척기 14인용 (삼성·LG)',
@@ -1289,6 +1877,37 @@ pre#specPreview{
   var gear = {};
   /* 냉장고 칸 손잡이 (모델 선택 → 설치도면 카드) — GEAR 목록을 만들 때 채운다 */
   var FRIDGE = { el: null, field: null, input: null, picker: null, gnote: null, mdlBtn: null, entry: null };
+
+  /* 오븐렌지 · 로봇청소기 · 정수기 · 밥솥 — 냉장고와 같은 모양의 「📐 모델·도면(치수) 보기」 팝업과 설치치수 카드 */
+  var APPL_BASE = 'images/appliances/';
+  var BRAND_BG = { 'LG': '#A50034', '삼성': '#1428A0', '로보락': '#1f2937', '코웨이': '#0f766e', 'SK매직': '#c0392b', '쿠쿠': '#b91c1c', '쿠첸': '#374151' };
+  var APPL = {
+    oven: { label: '오븐렌지', kicker: 'OVEN MODEL & DRAWING', title: '오븐렌지 모델 · 설치치수·도면', btn: '📐 모델·도면 보기',
+            ph: '모델명·용량으로 찾기 (예: MZO38EBT, 38L, 76L)',
+            note: '브랜드·종류로 좁힌 뒤 모델을 누르면 설치치수와 공식 도면이 바로 뜨고, 이 팝업은 닫힙니다.',
+            empty: '찾는 오븐 모델이 없습니다. 모델명(예: MZO38EBT)이나 용량(예: 38L)으로 다시 찾아보세요.',
+            items: [], ctrl: {}, sel: { brand: 'all', tag: '', term: '' } },
+    robot: { label: '로봇청소기', kicker: 'ROBOT VACUUM MODEL & DIMENSION', title: '로봇청소기 모델 · 설치치수', btn: '📐 모델·치수 보기',
+            ph: '모델명·키워드로 찾기 (예: S8 MaxV, Qrevo, 히든, 스팀)',
+            note: '브랜드·종류로 좁힌 뒤 모델을 누르면 설치치수(가구장·전면 여유·배수 조건)가 바로 뜨고, 이 팝업은 닫힙니다. 도면이 확보된 모델만 도면이 함께 보입니다.',
+            empty: '찾는 로봇청소기 모델이 없습니다. 모델명(예: S8 MaxV)이나 종류(예: 빌트인)로 다시 찾아보세요.',
+            items: [], ctrl: {}, sel: { brand: 'all', tag: '', term: '' } },
+    water: { label: '정수기', kicker: 'WATER PURIFIER MODEL & DRAWING', title: '정수기 모델 · 설치치수·도면', btn: '📐 모델·도면 보기',
+            ph: '모델명·키워드로 찾기 (예: WU523, CHP-3140N, 얼음)',
+            note: '브랜드·종류로 좁힌 뒤 모델을 누르면 설치치수(타공·하부장·여유)와 공식 도면이 바로 뜨고, 이 팝업은 닫힙니다.',
+            empty: '찾는 정수기 모델이 없습니다. 모델명(예: WU523AWB)이나 종류(예: 빌트인)로 다시 찾아보세요.',
+            items: [], ctrl: {}, sel: { brand: 'all', tag: '', term: '' } },
+    rice: { label: '밥솥', kicker: 'RICE COOKER MODEL & DIMENSION', title: '밥솥 모델 · 설치치수', btn: '📐 모델·치수 보기',
+            ph: '모델명·인용으로 찾기 (예: CRP-LHTR, 6인용, 10인용)',
+            note: '브랜드·종류로 좁힌 뒤 모델을 누르면 제품 치수와 밥솥장 권장 내경(계산)·증기 여유가 바로 뜨고, 이 팝업은 닫힙니다.',
+            empty: '찾는 밥솥 모델이 없습니다. 모델명(예: CRP-LHTR0610)이나 인용(예: 6인용)으로 다시 찾아보세요.',
+            items: [], ctrl: {}, sel: { brand: 'all', tag: '', term: '' } }
+  };
+  ['oven', 'robot', 'water', 'rice'].forEach(function (id) {
+    (GEAR_PRESETS[id] || []).forEach(function (gr) {
+      (gr.items || []).forEach(function (it) { APPL[id].items.push(it); });
+    });
+  });
   var previewEl = $('#preview');
   var previewState = $('#previewState');
   var progEl = $('#prog');
@@ -1502,6 +2121,7 @@ pre#specPreview{
       gear[g.id] = input.value;
       gnote.hidden = true;          /* 직접 고치면 불러온 모델 안내는 감춘다 */
       if (g.id === 'fridge') hideFridgeDraw();   /* 직접 고치면 설치도면 카드도 감춘다 */
+      else if (APPL[g.id]) hideApplDraw(g.id);
       refresh();
     });
 
@@ -1540,6 +2160,7 @@ pre#specPreview{
       if (!preset) return;
       /* 냉장고는 고른 모델의 공식 설치도면까지 같이 띄운다 */
       if (g.id === 'fridge') { applyFridgeEntry(preset); return; }
+      if (APPL[g.id]) { applyApplEntry(g.id, preset); return; }
       input.value = preset.value;
       gear[g.id] = preset.value;
       gnote.textContent = preset.value;
@@ -1553,7 +2174,7 @@ pre#specPreview{
     });
     head.appendChild(picker);
 
-    /* 냉장고 라벨 옆 「📐 모델·도면 보기」 — LG·삼성 모델을 사진 카드처럼 한번에 본다 */
+    /* 라벨 옆 「📐 모델·도면 보기」(냉장고) · 「📐 모델·도면/치수 보기」(오븐렌지·로봇청소기·정수기·밥솥) */
     var mdlBtn = null;
     if (g.id === 'fridge') {
       mdlBtn = document.createElement('button');
@@ -1564,6 +2185,16 @@ pre#specPreview{
       mdlBtn.setAttribute('aria-label', '냉장고 모델과 설치도면 한번에 보기');
       mdlBtn.textContent = '📐 모델·도면 보기';
       mdlBtn.addEventListener('click', openFridgeModels);
+      head.appendChild(mdlBtn);
+    } else if (APPL[g.id]) {
+      mdlBtn = document.createElement('button');
+      mdlBtn.type = 'button';
+      mdlBtn.className = 'gear-mdl';
+      mdlBtn.id = g.id + 'ModelsBtn';
+      mdlBtn.setAttribute('aria-haspopup', 'dialog');
+      mdlBtn.setAttribute('aria-label', APPL[g.id].label + ' 모델과 설치치수 한번에 보기');
+      mdlBtn.textContent = APPL[g.id].btn;
+      mdlBtn.addEventListener('click', (function (id) { return function () { openApplModels(id); }; })(g.id));
       head.appendChild(mdlBtn);
     }
 
@@ -1586,6 +2217,14 @@ pre#specPreview{
       FRIDGE.picker = picker;
       FRIDGE.gnote = gnote;
       FRIDGE.mdlBtn = mdlBtn;
+    } else if (APPL[g.id]) {
+      var aDrawEl = document.createElement('div');
+      aDrawEl.className = 'fridge-draw';
+      aDrawEl.id = 'draw-' + g.id;
+      aDrawEl.hidden = true;
+      gearFieldsEl.appendChild(aDrawEl);
+
+      APPL[g.id].ctrl = { el: aDrawEl, field: field, input: input, picker: picker, gnote: gnote, mdlBtn: mdlBtn, entry: null };
     }
   });
 
@@ -1957,6 +2596,329 @@ pre#specPreview{
     window.addEventListener('popstate', function () {
       if (FM.histSkip) { FM.histSkip = false; return; }
       if (FM.open) closeFridgeModels(true);
+    });
+  }
+
+  /* ============================================================
+     오븐렌지 · 로봇청소기 · 정수기 · 밥솥 — 모델·치수(도면) 팝업
+     · 데이터: GEAR_PRESETS.oven / robot / water / rice
+     · 도면 파일: images/appliances/*.webp (제조사 공식 설치가이드에서 확보한 것만)
+     ============================================================ */
+  var APM = { id: '', open: false, hist: false, histSkip: false, lastFocus: null };
+  var amEl = document.getElementById('applModels');
+  var amTitle = document.getElementById('applModelsTitle');
+  var amKicker = document.getElementById('applModelsKicker');
+  var amSearch = document.getElementById('applModelsSearch');
+  var amChips = document.getElementById('applModelsChips');
+  var amCount = document.getElementById('applModelsCount');
+  var amClose = document.getElementById('applModelsClose');
+  var amNote = document.getElementById('applModelsNote');
+  var amList = document.getElementById('applModelsList');
+
+  function applEntryByValue(id, v) {
+    v = (v || '').trim();
+    if (!v) return null;
+    var list = APPL[id] ? APPL[id].items : [];
+    for (var i = 0; i < list.length; i++) if (list[i].value === v) return list[i];
+    return null;
+  }
+
+  function renderApplDraw(id, entry) {
+    var ap = APPL[id];
+    if (!ap || !ap.ctrl.el || !entry) return;
+    var box = ap.ctrl.el;
+    ap.ctrl.entry = entry;
+    box.innerHTML = '';
+    box.classList.remove('fold');
+
+    var head = fdEl('div', 'fd-head');
+    var bg = BRAND_BG[entry.b] || '#14213D';
+    var badge = fdEl('span', 'fd-badge', entry.b + ' · ' + entry.badge);
+    badge.style.background = bg;
+    head.appendChild(badge);
+    var nameTxt = (entry.model || entry.label) + (entry.cap ? ' · ' + entry.cap : '') + (entry.yr ? ' · ' + entry.yr : '');
+    head.appendChild(fdEl('span', 'fd-name', nameTxt));
+    var fold = fdEl('button', 'fd-fold', '접기');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', '설치치수 카드 접기');
+    var close = fdEl('button', 'fd-x', '닫기');
+    close.type = 'button';
+    close.setAttribute('aria-label', '설치치수 카드 닫기');
+    var hbtns = fdEl('span', 'fd-btns');
+    hbtns.style.cssText = 'display:flex;gap:4px;margin-left:auto;flex:none';
+    hbtns.appendChild(fold);
+    hbtns.appendChild(close);
+    head.appendChild(hbtns);
+    box.appendChild(head);
+
+    var body = fdEl('div', 'fd-body');
+    var specs = fdEl('div', 'fd-specs');
+    function specRow(label, value) {
+      var s = fdEl('span');
+      s.appendChild(fdEl('b', null, label));
+      s.appendChild(fdEl('i', null, value));
+      specs.appendChild(s);
+    }
+    specRow(entry.sizeLabel || '가구장', entry.size);
+    if (entry.prod) specRow('제품', entry.prod);
+    specRow('여유', entry.gap);
+    (entry.extra || []).forEach(function (r) { specRow(r[0], r[1]); });
+    body.appendChild(specs);
+
+    var imgs = entry.imgs || [];
+    if (imgs.length) {
+      var grid = fdEl('div', 'fd-imgs');
+      imgs.forEach(function (fn, i) {
+        var cap = (imgs.length === 1) ? '공식 도면 · 눌러서 확대' : (i === 0 ? '공식 도면 ① · 눌러서 확대' : '공식 도면 ② · 눌러서 확대');
+        var b = fdEl('button', 'fd-img' + (imgs.length === 1 ? ' wide' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-label', (entry.model || ap.label) + ' ' + cap);
+        b.appendChild(fdEl('span', 'fd-cap', cap));
+        var im = fdEl('img');
+        im.src = APPL_BASE + fn + '.webp';
+        im.alt = (entry.model || ap.label) + ' 공식 설치도면';
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        b.appendChild(im);
+        b.addEventListener('click', function () { openDrawZoom(im.src, im.alt); });
+        grid.appendChild(b);
+      });
+      body.appendChild(grid);
+    }
+
+    if (entry.note) body.appendChild(fdEl('p', 'fd-note', entry.note));
+    body.appendChild(fdEl('p', 'fd-note', '출처: ' + (entry.src || '제조사 공식 스펙')));
+    box.appendChild(body);
+
+    box.hidden = false;
+    if (ap.ctrl.mdlBtn) ap.ctrl.mdlBtn.classList.add('on');
+
+    fold.addEventListener('click', function () {
+      box.classList.toggle('fold');
+      fold.textContent = box.classList.contains('fold') ? '펼치기' : '접기';
+    });
+    close.addEventListener('click', function () { hideApplDraw(id); });
+  }
+
+  function hideApplDraw(id) {
+    var ap = APPL[id];
+    if (!ap || !ap.ctrl.el) return;
+    var box = ap.ctrl.el;
+    box.hidden = true;
+    box.innerHTML = '';
+    box.classList.remove('fold');
+    ap.ctrl.entry = null;
+    if (ap.ctrl.mdlBtn) ap.ctrl.mdlBtn.classList.remove('on');
+  }
+
+  function applyApplEntry(id, entry, silent) {
+    var ap = APPL[id];
+    if (!ap || !ap.ctrl.input || !entry) return;
+    var c = ap.ctrl;
+    c.input.value = entry.value;
+    gear[id] = entry.value;
+    c.gnote.textContent = entry.value;
+    c.gnote.hidden = false;
+    if (c.picker) c.picker.selectedIndex = 0;
+    c.input.classList.remove('gear-filled');
+    void c.input.offsetWidth;
+    c.input.classList.add('gear-filled');
+    renderApplDraw(id, entry);
+    refresh();
+    try { c.input.setSelectionRange(0, 0); } catch (e) { }
+    if (!silent) showToast(ap.label + ' ' + (entry.model || '') + ((entry.imgs && entry.imgs.length) ? ' 설치치수와 공식 도면을 넣었습니다.' : ' 설치치수를 넣었습니다.'));
+  }
+
+  function scrollToApplField(id) {
+    var el = APPL[id] && APPL[id].ctrl.field;
+    if (!el) return;
+    window.setTimeout(function () {
+      var y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 70;
+      window.scrollTo({ top: y > 0 ? y : 0, behavior: 'smooth' });
+    }, 240);
+  }
+
+  /* 필터 칩 : 브랜드는 하나만, 종류(badge)는 하나만. 브랜드를 누르면 종류는 풀리고, 종류를 누르면 브랜드는 '전체'로 돌아간다. */
+  function applBrands(ap) {
+    var out = [], seen = {};
+    ap.items.forEach(function (it) { if (!seen[it.b]) { seen[it.b] = 1; out.push(it.b); } });
+    return out;
+  }
+  function applTags(ap) {
+    var out = [], seen = {};
+    ap.items.forEach(function (it) { if (it.badge && !seen[it.badge]) { seen[it.badge] = 1; out.push(it.badge); } });
+    return out;
+  }
+  function applMatches(ap, it) {
+    if (ap.sel.brand !== 'all' && it.b !== ap.sel.brand) return false;
+    if (ap.sel.tag && it.badge !== ap.sel.tag) return false;
+    var t = (ap.sel.term || '').replace(/\s+/g, '').toLowerCase();
+    if (!t) return true;
+    var hay = [it.label, it.model, it.type, it.cap, it.badge, it.yr, it.sizeLabel, it.size, it.prod, it.gap, it.note, it.b]
+      .concat((it.extra || []).map(function (r) { return r[0] + ' ' + r[1]; })).join(' ')
+      .replace(/\s+/g, '').toLowerCase();
+    return hay.indexOf(t) !== -1;
+  }
+
+  function renderApplChips() {
+    if (!amChips || !APM.id) return;
+    var ap = APPL[APM.id];
+    amChips.innerHTML = '';
+    var chips = [{ key: 'all', label: '전체', kind: 'all' }];
+    applBrands(ap).forEach(function (b) { chips.push({ key: 'b:' + b, label: b, kind: 'brand', value: b }); });
+    applTags(ap).forEach(function (tg) { chips.push({ key: 't:' + tg, label: tg, kind: 'tag', value: tg }); });
+
+    function isOn(c) {
+      if (c.kind === 'all') return ap.sel.brand === 'all' && !ap.sel.tag;
+      if (c.kind === 'brand') return !ap.sel.tag && ap.sel.brand === c.value;
+      return ap.sel.tag === c.value;
+    }
+    chips.forEach(function (c) {
+      var b = fdEl('button', 'fmodal-chip' + (c.kind === 'tag' ? ' cat' : '') + (isOn(c) ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-key', c.key);
+      b.setAttribute('aria-pressed', isOn(c) ? 'true' : 'false');
+      b.appendChild(document.createTextNode(c.label));
+      b.addEventListener('click', function () {
+        if (c.kind === 'all') { ap.sel.brand = 'all'; ap.sel.tag = ''; }
+        else if (c.kind === 'brand') { ap.sel.brand = (ap.sel.brand === c.value && !ap.sel.tag) ? 'all' : c.value; ap.sel.tag = ''; }
+        else { ap.sel.tag = (ap.sel.tag === c.value) ? '' : c.value; ap.sel.brand = 'all'; }
+        renderApplChips();
+        renderApplList();
+      });
+      amChips.appendChild(b);
+    });
+  }
+
+  function renderApplList() {
+    if (!amList || !APM.id) return;
+    var ap = APPL[APM.id];
+    amList.innerHTML = '';
+    var list = ap.items.filter(function (it) { return applMatches(ap, it); });
+    if (amCount) {
+      amCount.innerHTML = '';
+      amCount.appendChild(fdEl('b', null, list.length + '개 모델'));
+      var scope = ap.sel.term && ap.sel.term.trim() ? ' 검색' : '';
+      var who = [ap.sel.brand !== 'all' ? ap.sel.brand : '', ap.sel.tag].filter(Boolean).join(' · ');
+      amCount.appendChild(document.createTextNode(' / 전체 ' + ap.items.length + '개' + (who ? ' · ' + who : scope ? ' 검색 결과' : '')));
+    }
+    if (!list.length) {
+      amList.appendChild(fdEl('div', 'fm-empty', ap.empty));
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    list.forEach(function (it) {
+      var card = fdEl('button', 'fm-card' + (ap.ctrl.entry && ap.ctrl.entry.value === it.value ? ' on' : ''));
+      card.type = 'button';
+      card.setAttribute('data-model', it.model || it.label);
+
+      var left = fdEl('span', 'fm-left');
+      var top = fdEl('span', 'fm-top');
+      var br = fdEl('span', 'fm-brand', it.b);
+      br.style.background = BRAND_BG[it.b] || '#14213D';
+      top.appendChild(br);
+      top.appendChild(fdEl('span', 'fm-brand', it.badge));
+      if (it.cap) top.appendChild(fdEl('span', 'fm-cap', it.cap));
+      left.appendChild(top);
+      left.appendChild(fdEl('span', 'fm-type', it.type));
+
+      var mrow = fdEl('span', 'fm-model');
+      mrow.appendChild(document.createTextNode('모델명 '));
+      mrow.appendChild(fdEl('b', null, it.model || '-'));
+      if (it.yr) mrow.appendChild(document.createTextNode(' · ' + it.yr));
+      left.appendChild(mrow);
+
+      function row(label, value) {
+        var r = fdEl('span', 'fm-row');
+        r.appendChild(fdEl('i', null, label));
+        r.appendChild(fdEl('b', null, value));
+        return r;
+      }
+      left.appendChild(row(it.sizeLabel || '가구장', it.size));
+      left.appendChild(row('여유', it.gap));
+      card.appendChild(left);
+
+      if (it.imgs && it.imgs.length) {
+        var th = fdEl('span', 'fm-thumb');
+        var tim = fdEl('img');
+        tim.src = APPL_BASE + it.imgs[0] + '.webp';
+        tim.alt = (it.model || ap.label) + ' 공식 도면 미리보기';
+        tim.loading = 'lazy';
+        tim.decoding = 'async';
+        th.appendChild(tim);
+        card.appendChild(th);
+      }
+
+      card.addEventListener('click', function () {
+        applyApplEntry(APM.id, it, false);
+        closeApplModels(false);
+        scrollToApplField(APM.id);
+      });
+      frag.appendChild(card);
+    });
+    amList.appendChild(frag);
+  }
+
+  function openApplModels(id) {
+    var ap = APPL[id];
+    if (!ap || !amEl || APM.open) return;
+    APM.lastFocus = document.activeElement;
+    APM.id = id;
+    ap.sel.brand = 'all'; ap.sel.tag = ''; ap.sel.term = '';
+    if (amTitle) amTitle.textContent = ap.title;
+    if (amKicker) amKicker.textContent = ap.kicker;
+    if (amSearch) { amSearch.value = ''; amSearch.placeholder = ap.ph; amSearch.setAttribute('aria-label', ap.label + ' 모델 검색'); }
+    if (amNote) amNote.textContent = ap.note;
+    renderApplChips();
+    renderApplList();
+    amEl.hidden = false;
+    window.setTimeout(function () { amEl.classList.add('open'); if (amList) amList.scrollTop = 0; }, 10);
+    document.body.classList.add('lock');
+    APM.open = true;
+    if (!APM.hist) {
+      try { window.history.pushState({ bloomApplModels: id }, ''); APM.hist = true; } catch (e) { APM.hist = false; }
+    }
+  }
+
+  function closeApplModels(fromBack) {
+    if (!APM.open) return;
+    APM.open = false;
+    if (amEl) {
+      amEl.classList.remove('open');
+      window.setTimeout(function () { if (!APM.open) amEl.hidden = true; }, 300);
+    }
+    document.body.classList.remove('lock');
+    if (fromBack) {
+      APM.hist = false;
+    } else if (APM.hist) {
+      APM.hist = false;
+      APM.histSkip = true;
+      try { window.history.back(); } catch (e) { }
+    }
+    var lf = APM.lastFocus;
+    if (lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) { } }
+  }
+
+  if (amEl) {
+    if (amClose) amClose.addEventListener('click', function () { closeApplModels(false); });
+    amEl.addEventListener('click', function (e) { if (e.target === amEl) closeApplModels(false); });
+    if (amSearch) {
+      amSearch.addEventListener('input', function () {
+        if (!APM.id) return;
+        APPL[APM.id].sel.term = amSearch.value || '';
+        renderApplList();
+        if (amList) amList.scrollTop = 0;
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (ZOOM.open) return;
+      if (FM.open) return;
+      if (APM.open) closeApplModels(false);
+    });
+    window.addEventListener('popstate', function () {
+      if (APM.histSkip) { APM.histSkip = false; return; }
+      if (APM.open) closeApplModels(true);
     });
   }
 
@@ -3024,21 +3986,30 @@ pre#specPreview{
     });
   });
 
-  /* 링크 공유 */
-  $('#shareBtn').addEventListener('click', function () {
-    var url = window.location.href;
-    if (navigator.share) {
-      navigator.share({
-        title: '(주)블룸 시공 전 사양 체크',
-        text: '가구 시공 전 필수 사양을 간편하게 체크해 보내주세요.',
-        url: url
-      }).catch(function () {});
-    } else {
-      copyText(url, function (ok) {
-        showToast(ok ? '링크가 복사됐어요!' : '주소창의 주소를 복사해 주세요.');
-      });
-    }
-  });
+  /* 링크 공유 — 거래처 화면에서는 숨기고, 대표님 전용 관리자 모드의 공유 바에서만 거래처용 기본 주소를 보낸다 */
+  var IS_ADMIN = document.body.classList.contains('admin-mode');
+  var adminBar = document.getElementById('adminBar');
+  var partnerBadge = document.getElementById('partnerBadge');
+  if (adminBar) adminBar.hidden = !IS_ADMIN;
+  if (partnerBadge) partnerBadge.hidden = IS_ADMIN;
+  var adminShareBtn = document.getElementById('adminShareBtn');
+  if (adminShareBtn) {
+    adminShareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({
+          title: '(주)블룸 시공 전 사양 체크',
+          text: '가구 시공 전 필수 사양을 간편하게 체크해 보내주세요.',
+          url: PARTNER_URL
+        }).catch(function () {});
+      } else {
+        copyText(PARTNER_URL, function (ok) {
+          showToast(ok ? '거래처용 링크가 복사됐어요: ' + PARTNER_URL : '거래처용 링크: ' + PARTNER_URL);
+        });
+      }
+    });
+  }
+  var oldShareBtn = document.getElementById('shareBtn');
+  if (oldShareBtn) oldShareBtn.addEventListener('click', function () { });
 
   /* 4) 도면 우측용 사양표 복사 */
   $('#specCopyBtn').addEventListener('click', function () {
@@ -3169,6 +4140,11 @@ pre#specPreview{
     /* 불러온 냉장고 값이 모델 목록에 있으면 설치도면 카드도 같이 되살린다 */
     var fe = fridgeEntryByValue(gear.fridge || '');
     if (fe) renderFridgeDraw(fe); else hideFridgeDraw();
+    /* 오븐렌지·로봇청소기·정수기·밥솥도 모델 목록에 있는 값이면 치수(도면) 카드를 되살린다 */
+    ['oven', 'robot', 'water', 'rice'].forEach(function (id) {
+      var e = applEntryByValue(id, gear[id] || '');
+      if (e) renderApplDraw(id, e); else hideApplDraw(id);
+    });
 
     ['door', 'himacs', 'ceramic'].forEach(function (k) {
       var c = d.c && d.c[k];
