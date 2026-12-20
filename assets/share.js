@@ -16,8 +16,7 @@
   var hideTimer = null;
 
   var SITE_URL = 'https://cnm9762-ux.github.io/';
-  var SHARE_TITLE = '(주)블룸 · 주방·맞춤가구';
-  var SHARE_TEXT = '(주)블룸 공식 홈페이지입니다. 링크를 열어 폰 바탕화면에 앱으로 저장해 보세요.';
+  var SHARE_TITLE = '(주) 블룸 홈페이지';
   var COPIED_MSG = '홈페이지 주소가 복사됐어요! 카톡 대화창에 붙여넣기 하세요.';
 
   /* ---------- 안내 토스트 ---------- */
@@ -76,7 +75,7 @@
 
   function share() {
     if (!canNativeShare()) { copyLink(); return; }
-    var data = { title: SHARE_TITLE, text: SHARE_TEXT, url: SITE_URL };
+    var data = { title: SHARE_TITLE, url: SITE_URL };
     try {
       navigator.share(data).then(function () {
         /* 공유 창에서 카톡 등을 골라 전달한 경우 */
