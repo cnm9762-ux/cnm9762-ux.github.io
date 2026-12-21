@@ -928,7 +928,7 @@ body.admin-mode .partner-badge{display:none}
     <div class="cboard-head">
       <div class="cboard-ttl">
         <span class="cboard-kicker">COLOR SAMPLE</span>
-        <h3 id="cboardTitle">한솔스토리보드 샘플 115종</h3>
+        <h3 id="cboardTitle">한솔스토리보드 샘플 34종</h3>
       </div>
       <button type="button" class="cboard-x" id="cboardClose" aria-label="샘플 팝업 닫기">×</button>
     </div>
@@ -1008,7 +1008,7 @@ body.admin-mode .partner-badge{display:none}
   </div>
 </div>
 
-<script src="assets/check-colors.js"></script>
+<script src="assets/check-colors.js?v=20261221"></script>
 <script>
 (function () {
   'use strict';
@@ -2943,7 +2943,7 @@ body.admin-mode .partner-badge{display:none}
   var BOARD_BASE = 'https://cnm9762-ux.github.io/';
 
   var PICKERS = [
-    { id: 'door',    title: '한솔스토리보드', tag: '도어 115종',      mat: 'door',    find: true },
+    { id: 'door',    title: '한솔스토리보드', tag: '도어 34종',      mat: 'door',    find: true },
     { id: 'himacs',  title: 'LX 하이막스',   tag: '인조대리석 38종', mat: 'himacs',  find: false },
     { id: 'ceramic', title: '블룸세라믹',     tag: '세라믹 18종',      mat: 'ceramic', find: false }
   ];
@@ -2952,8 +2952,8 @@ body.admin-mode .partner-badge{display:none}
   function boardHref(mat) { return BOARD_BASE + '?v=' + mat + '#products'; }
 
   /* 드롭다운 안의 묶음
-     · 한솔스토리보드: 소재 분류 5가지(스폐셜·앤트리·우드·스톤·아뜰리에)로 나눈다.
-       분류는 서로 겹치지 않으므로 115종이 한 번씩만 들어간다.
+     · 한솔스토리보드: 소재 분류 4가지(스페셜·엔트리·우드·스톤)로 나눈다.
+       분류는 서로 겹치지 않으므로 34종이 한 번씩만 들어간다.
        (시그니처는 라인업이라 드롭다운 묶움으로는 쓰지 않고, 샘풀 팝업의 '시그니처' 탭에서 본다)
      · LX 하이막스·세라믹: 원래 묶음 그대로 */
   function pickerGroups(p) {
@@ -3039,7 +3039,7 @@ body.admin-mode .partner-badge{display:none}
     if (board) head.appendChild(board);
     item.appendChild(head);
 
-    /* 한솔스토리보드 115종은 이름으로 좁혀서 고를 수 있게 */
+    /* 한솔스토리보드 34종은 이름으로 좁혀서 고를 수 있게 */
     var find = null;
     if (p.find) {
       find = document.createElement('input');
@@ -3240,7 +3240,7 @@ body.admin-mode .partner-badge{display:none}
     if (!set) return { title: '', groups: [], all: [] };
     var groups = [];
     var all = [];
-    /* 한솔스토리보드: 스폐셜 · 앤트리 · 시그니처 · 우드 · 스톤 · 아뜰리에 6개 탭 */
+    /* 한솔스토리보드: 스페셜 · 엔트리 · 시그니처 · 우드 · 스톤 5개 탭 */
     if (mat === 'door' && set.items && set.filters) {
       set.items.forEach(function (it) {
         all.push({
@@ -3258,7 +3258,7 @@ body.admin-mode .partner-badge{display:none}
         title: set.label + ' 샘플 ' + (set.total || all.length) + '종',
         groups: groups,
         all: all,
-        hint: '시그니처는 한솔 공식 라인업 기준(56종)이라 우드·스톤·아뜰리에와 겹쳐 보입니다.'
+        hint: '시그니처는 한솔 공식 라인업 기준(' + all.filter(function (it) { return it.line === '시그니처'; }).length + '종)이라 우드·스톤과 겹쳐 보입니다.'
       };
     }
     set.groups.forEach(function (g) {
@@ -3371,7 +3371,7 @@ body.admin-mode .partner-badge{display:none}
       nm.textContent = it.n;
       card.appendChild(nm);
 
-      /* 라인업 / 분류 (예: 시그니처 · 우드 / 스페셜 / 앤트리 / 틴타 · 아뜰리에) */
+      /* 라인업 / 분류 (예: 시그니처 · 우드 / 스페셜 / 엔트리) */
       if (it.cat || it.line) {
         var lineRow = document.createElement('span');
         lineRow.className = 'cboard-sub';
