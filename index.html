@@ -40,7 +40,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="(주)블룸">
 <meta name="application-name" content="(주)블룸">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261226">
 <script>
 /* 앱 설치 신호는 페이지가 뜨는 즉시 와야 놓치지 않는다 */
 window.addEventListener('beforeinstallprompt', function (e) {
@@ -274,7 +274,7 @@ window.addEventListener('beforeinstallprompt', function (e) {
     <div class="sec-head">
       <p class="eyebrow rv">Products</p>
       <h2 class="h2 rv d1">전체 제품 <em>1,512종</em></h2>
-      <p class="lead rv d2">블룸이 직접 시공하는 세라믹 상판 18종과 주방가구 하드웨어 1,494종입니다. 사진을 누르면 규격과 모델코드를 확인하고 그대로 견적 문의로 이어가실 수 있습니다.</p>
+      <p class="lead rv d2">블룸이 직접 시공하는 세라믹 상판 18종과 주방가구 하드웨어 1,494종입니다. 사진을 누르면 판매가와 규격, 모델코드를 확인하고 그대로 견적 문의로 이어가실 수 있습니다.</p>
     </div>
 
     <div class="filterbar" id="filterBar">
@@ -312,7 +312,7 @@ window.addEventListener('beforeinstallprompt', function (e) {
 
         <div class="resbar">
           <p class="txt" id="resText">전체</p>
-          <p class="hint">사진을 누르면 규격·모델코드가 열립니다</p>
+          <p class="hint">사진을 누르면 판매가·규격·모델코드가 열립니다</p>
         </div>
 
         <div class="grid" id="grid"></div>
@@ -323,7 +323,7 @@ window.addEventListener('beforeinstallprompt', function (e) {
       </div>
     </div>
 
-    <p class="prod-note">※ 제품 정보와 사진은 제조사가 제공한 자료를 (주)블룸이 거래처 자격으로 사용합니다. 제품의 색상·사이즈·부속은 제조사 사정에 따라 달라질 수 있으며, 재고와 납기·단가는 견적 문의 시 확인해 드립니다. 세라믹 상판 사진은 블룸이 직접 시공한 현장입니다.</p>
+    <p class="prod-note">※ 제품 정보와 사진은 제조사가 제공한 자료를 (주)블룸이 거래처 자격으로 사용합니다. 제품의 색상·사이즈·부속은 제조사 사정에 따라 달라질 수 있으며, 재고와 납기는 견적 문의 시 확인해 드립니다. 표시된 판매가는 부가세 포함 금액이며 배송비는 별도입니다. '가격 문의'로 표시된 품목은 견적 문의 시 안내해 드립니다. 세라믹 상판 사진은 블룸이 직접 시공한 현장입니다.</p>
   </div>
 </section>
 
@@ -423,7 +423,7 @@ window.addEventListener('beforeinstallprompt', function (e) {
     <div class="ftr-min">
       <p class="ftr-co">(주)블룸 <em>Bloom built-in</em></p>
       <p class="ftr-sub">대표이사 임경민 · 사업자등록번호 181-88-00587 · 경남 창원시 의창구 동읍 동읍로19번길 14 · <a href="tel:0552748989">T. 055-274-8989</a></p>
-      <p class="ftr-note">실제 색상·사이즈는 모니터 환경에 따라 다를 수 있습니다. 재고·납기·단가는 견적 문의 시 확인해 드립니다.</p>
+      <p class="ftr-note">실제 색상·사이즈는 모니터 환경에 따라 다를 수 있습니다. 재고·납기는 견적 문의 시 확인해 드립니다.</p>
       <p class="ftr-copy">COPYRIGHT © (주)블룸. ALL RIGHTS RESERVED.</p>
     </div>
   </div>
@@ -465,6 +465,7 @@ window.addEventListener('beforeinstallprompt', function (e) {
       <h3 class="m-name" id="pName"></h3>
       <p class="m-en" id="pEn"></p>
       <div class="m-codes" id="pCodes"></div>
+      <div class="m-price" id="pPrice"><span class="m-price-k">판매가</span><strong id="pPriceVal">가격 문의</strong><span class="m-price-note" id="pPriceNote"></span></div>
       <div class="m-gal" id="pGal" hidden></div>
       <p class="m-desc" id="pDesc"></p>
       <ul class="m-points" id="pPoints"></ul>
@@ -512,8 +513,8 @@ window.addEventListener('beforeinstallprompt', function (e) {
   <span class="toast-txt" id="shareToastTxt"></span>
 </div>
 
-<script src="assets/products.js" charset="utf-8"></script>
-<script src="assets/site.js" charset="utf-8"></script>
+<script src="assets/products.js?v=20261226" charset="utf-8"></script>
+<script src="assets/site.js?v=20261226" charset="utf-8"></script>
 <script src="assets/pwa-install.js" charset="utf-8"></script>
 <script src="assets/share.js" charset="utf-8"></script>
 <script>
