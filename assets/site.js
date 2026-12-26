@@ -222,6 +222,8 @@
     return e;
   }
 
+  function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+
   function card(p, idx) {
     var b = el('button', 'card' + (p.k !== 'hamann' ? ' paint' : ''));
     b.type = 'button';
@@ -250,6 +252,8 @@
     meta.appendChild(el('span', 'nm', p.n));
     if (p.c) meta.appendChild(el('span', 'cd', p.c));
     else if (p.d) meta.appendChild(el('span', 'sub', p.d));
+    var hasPrice = typeof p.price === 'number' && p.price > 0;
+    meta.appendChild(el('span', 'pr' + (hasPrice ? '' : ' ask'), hasPrice ? won(p.price) : '가격 문의'));
     b.appendChild(meta);
     return b;
   }
@@ -689,6 +693,15 @@
     cw.innerHTML = '';
     codes.slice(0, 3).forEach(function (c) { cw.appendChild(el('span', null, c)); });
     cw.hidden = codes.length === 0;
+
+    /* 판매가 — 부가세 포함 · 배송비 별도. 단가가 없는 품목은 '가격 문의' */
+    var prBox = $('#pPrice');
+    if (prBox) {
+      var priced = typeof p.price === 'number' && p.price > 0;
+      prBox.classList.toggle('ask', !priced);
+      $('#pPriceVal').textContent = priced ? won(p.price) : '가격 문의';
+      $('#pPriceNote').textContent = priced ? '부가세 포함 · 배송비 별도' : '정확한 금액은 견적 문의 시 안내해 드립니다';
+    }
 
     /* 상세 사진이 있는 제품은 작은 사진을 눌러 크게 본다 */
     var gal = $('#pGal');
